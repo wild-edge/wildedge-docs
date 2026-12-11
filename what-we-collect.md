@@ -59,7 +59,7 @@ Compare calls with similar models, input sizes, and output sizes. Longer output 
 
 ## Usage and cost
 
-**Applies to:** LiteLLM, OpenRouter, and Bifrost for reported cost. SDK integrations can supply token usage.
+**Applies to:** every cloud API call that reports tokens, from the SDK or a gateway. LiteLLM, OpenRouter, and Bifrost can also report their own cost.
 
 Compare usage by requested model and the model that served the call. Check missing prices before interpreting totals.
 
@@ -70,9 +70,10 @@ Compare usage by requested model and the model that served the call. Check missi
 | `requested_model_id`, `model_name`, `model_provider` | Gateway routing and model selection |
 | `reported_cost_amount`, `reported_cost_currency` | Gateway-reported cost |
 | `reported_cost_is_estimated` | Whether that cost is an estimate |
+| `cost_usd`, `estimated_cost_usd` | Cost in USD: the gateway's reported cost when it is in USD, otherwise an estimate from tokens and list prices |
 | `request_id` | Related gateway attempts, where supported |
 
-The cost fields above come from gateway exports. LiteLLM and Bifrost report estimated prices. OpenRouter reports the amount charged. Missing cost does not mean a free call. [Gateway fields and query examples](/llm-gateways#query-gateway-events) cover these differences.
+WildEdge estimates the cost of each cloud API call from its tokens and the model's list price, and shows it on the [Overview](/monitoring/overview#estimated-cost) and model pages. The `reported_cost_*` fields come from gateway exports: LiteLLM and Bifrost report estimated prices, and OpenRouter reports the amount charged. Missing cost does not mean a free call. [Gateway fields and query examples](/llm-gateways#query-gateway-events) cover these differences.
 
 If the gateway exports a cloud call, disable SDK tracking for that call to avoid counting it twice. SDK tracking for on-device models and gateway tracking for cloud models do not overlap. See [app and gateway setup](/setup/sdk-and-gateway).
 
