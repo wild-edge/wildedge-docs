@@ -6,6 +6,22 @@ description: Connect Codex, Claude Code, Gemini CLI, ChatGPT, or Claude to WildE
 
 Connect your agent to WildEdge to inspect events, follow traces, and investigate failures.
 
+## Connect from WildEdge
+
+The quickest way is from the app. Select **Connect agent** at the bottom of the sidebar, or **Set up with your coding agent** on a new project's Overview.
+
+1. Pick Claude Code, Codex, Cursor, Gemini CLI, or Claude / ChatGPT.
+2. Select **Create token**. Choose **Read + Write** if the agent should set up projects for you.
+3. Copy the setup command into your terminal. Cursor also offers an install link.
+4. Paste the **Check it works** prompt into your agent. The dialog shows **Connected** as soon as the agent's first call arrives.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/connect-agent-dialog.png"><img src="/images/workflows/connect-agent-dialog.png" alt="Connect your coding agent dialog with Claude Code selected: step 1 Create an access token, step 2 a claude mcp add-json command for app.wildedge.dev/mcp, and step 3 a prompt asking the agent to summarize the project's 25 most recent events." width="824" height="614" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>The check prompt already names your company and project.</figcaption>
+</figure>
+
+Once an agent with write access is connected, the setup prompt under **Add an integration** tells it to create the project key and confirm the first event itself, so you don't paste the key by hand.
+
 ## Choose your client {#choose-your-agent}
 
 ### Terminal

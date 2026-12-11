@@ -90,6 +90,57 @@ The suggested labels are the most common predictions in the dataset. A label you
 
 Use **Copy link to this item** to send a teammate straight to an item.
 
+### Review text and chat responses
+
+For text and chat outputs, the panel asks whether you would accept the response for that input:
+
+| Key | Action |
+| --- | --- |
+| <kbd>P</kbd> | **Pass** and go to the next item |
+| <kbd>F</kbd> | **Fail** |
+| <kbd>U</kbd> | **Unscorable**, when the item can't be judged either way |
+| <kbd>1</kbd>-<kbd>8</kbd> | Say why: Wrong, Made up, Ignored context, Too long, Truncated, Refused, Bad format, or Bad input |
+
+Under **Ideal answer**, save the response you wanted. **Use response as draft** starts from the model's reply. Ideal answers are kept with the item for later evaluation or training.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/dataset-text-review.webp"><img src="/images/workflows/dataset-text-review.webp" alt="Item 1 of 3: the customer asked for a desk lamp they ordered, the assistant said the lookup kept returning the same page, the ideal answer says to stop when search_orders returns no next cursor, and the review is set to Fail." width="853" height="480" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>A failed support reply, saved with the answer the assistant should have given.</figcaption>
+</figure>
+
+## Score a dataset
+
+Open **Analysis** to see a scorecard for each kind of output. It shows how many items were reviewed and the pass rate, or accuracy for classifications, with the counts that passed, failed, or were unscorable. Select a count to filter the items.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/dataset-scorecard.jpg"><img src="/images/workflows/dataset-scorecard.jpg" alt="Order pagination loops dataset with 12 items. The Analysis scorecard for text shows a 75% pass rate from human review, 12 of 12 reviewed, 9 passed and 3 failed, above the reviewed items." width="1440" height="900" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>Nine of twelve support replies passed human review. The three failures are the pagination loop.</figcaption>
+</figure>
+
+**Checks** score every item automatically, next to human review. Select **Add check** and pick one that fits your outputs:
+
+| Check | Fails an item when |
+| --- | --- |
+| **Output complete** | A text output stopped at the model's token limit. On by default for datasets with text. |
+| **Valid JSON** | A text output is not a JSON object or array. |
+| **Latency budget** | The call took longer than the budget you set. |
+| **Minimum confidence** | A classification or detection is below the confidence you set. |
+| **Exact match** | A text output differs from the item's expected answer, ignoring case, spaces, and punctuation. |
+| **JSON field match** | Any field of the expected JSON differs from the output. |
+| **Word error rate** and **Character error rate** | A transcript differs from its reference by more than the maximum rate. |
+
+Checks that compare against a reference use the expected answer, JSON, or transcript saved in the item panel. Items without one show **no reference yet**.
+
+### Judge chat responses with an LLM
+
+An **LLM judge** scores chat responses against a rubric, using a model through an OpenRouter integration from the **LLM Integrations** card in company **Settings**. Company admins can set up one judge per dataset.
+
+1. Select **Add check**, then **LLM judge**. Choose the provider and model, and edit the rubric.
+2. Run a **Pilot** first. It compares the judge with recent human Pass and Fail reviews and reports how many it agreed with, with each disagreement listed.
+3. When the agreement looks right, run it on the **Entire dataset** or on **Selected items**. **Estimate cost** shows the number of items and the expected cost first.
+
+Running a judge sends each item's saved input, response, and ideal answer to the provider. Human verdicts stay in WildEdge.
+
 ## Change many items at once
 
 Select rows with their checkboxes, or use **Select all matching** to select every item that matches the current filters. Then choose **Set label**, **Clear label** or **Remove**. Each change shows a notice with **Undo**.

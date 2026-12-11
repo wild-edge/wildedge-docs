@@ -71,7 +71,7 @@ GROUP BY ALL
 ORDER BY cost_usd DESC
 ```
 
-Calls without a reported cost have no currency, so the filter leaves them out. Count them separately with `reported_cost_amount IS NULL`.
+Calls without a reported cost have no currency, so the filter leaves them out. Count them separately with `reported_cost_amount IS NULL`. To include them, sum `cost_usd` instead: it falls back to WildEdge's estimate from tokens and list prices. See [cost columns](/monitoring/query#cost-columns).
 
 ## Troubleshooting
 

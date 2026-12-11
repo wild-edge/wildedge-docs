@@ -95,6 +95,7 @@ export default withMermaid(
               sidebarItem('Connect your AI agent', '/connect-agent', 'robot'),
             ] },
             { text: 'Monitoring', items: [
+              sidebarItem('Overview', '/monitoring/overview', 'th-large'),
               sidebarItem('Events', '/monitoring/events', 'bolt'),
               sidebarItem('Runs', '/monitoring/runs', 'sitemap'),
               sidebarItem('Query', '/monitoring/query', 'chart-line'),

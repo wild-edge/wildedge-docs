@@ -5,6 +5,44 @@ description: What has changed recently
 
 # Changelog
 
+## December 2026
+
+**Overview and cost**
+
+- The [Overview](/monitoring/overview) tiles now follow what a project runs on. Cloud and hybrid projects show **Model Calls** and **Est. Cost** with tokens, and hybrid projects split calls into on-device and cloud.
+- Every tile shows the change from the previous period of the same length. Latency, cost and error rate turn red or green; counts stay grey.
+- Cloud API calls are priced from their token counts and list prices, including cached input and cache writes, when a gateway does not report the cost. The cost is on the Overview, on each model page and per call, and in SQL as [`cost_usd` and `estimated_cost_usd`](/monitoring/query#cost-columns).
+- Time charts on the Overview and model pages mark the point where each new app version first reported.
+- Model pages have an [App versions](/monitoring/models#compare-app-versions) table with calls, errors, latency, tokens and cost per call for each release. Select a version to filter the page.
+
+**Time range**
+
+- Drag across any time chart to zoom every chart on the page into that window. Undo, Back, or a double-click returns. Arrows step the range earlier or later.
+- Custom ranges take times as well as dates, follow your timezone, and keep it in shared links. Type a span such as `2h` for the last two hours.
+- Refresh a page from the time picker, or turn on auto-refresh, which follows the range and pauses in background tabs.
+- Models, Events, Runs, Analytics and Model Details stay on screen while new data loads.
+
+**Dashboards**
+
+- [Edit a dashboard](/monitoring/dashboards#arrange-panels) in place: drag panels to move them, drag a corner to resize them, rename and save in one step.
+- Show a dashboard full screen, or open it as a kiosk with `kiosk=on` for a wall display.
+- Chart panels share one compact frame, and charts and tables on the monitoring pages expand to full view.
+
+**Datasets**
+
+- [Review text and chat responses](/datasets-and-training/datasets#review-text-and-chat-responses) as Pass, Fail or Unscorable, say why, and save an ideal answer.
+- Each dataset has a scorecard with pass rate or accuracy per kind of output.
+- [Checks](/datasets-and-training/datasets#score-a-dataset) score every item automatically: output complete, valid JSON, latency budget, minimum confidence, exact match, JSON field match, and word and character error rate.
+- Company admins can run an LLM judge on chat responses, piloted against human reviews first.
+
+**Platform**
+
+- Connect your coding agent from the app: the [Connect agent](/connect-agent#connect-from-wildedge) dialog creates a token, gives the setup command for Claude Code, Codex, Cursor, Gemini CLI or Claude and ChatGPT, and shows when the agent has connected.
+- Project Settings has an [Add an integration](/administration/projects#add-another-integration) card for connecting another app or gateway after the first event.
+- Company admins can add OpenAI and OpenRouter LLM integrations under company **Settings**, for the AI Assistant and the LLM judge.
+- The Gateways page shows the response cache hit rate.
+- The company project list is sorted by most recent event.
+
 ## November 2026
 
 **Datasets**
@@ -20,6 +58,8 @@ description: What has changed recently
 **Platform**
 
 - Added beta [Bifrost](/gateways/bifrost) gateway support over OpenTelemetry, with token use, latency, failures, retries, fallbacks, and estimated cost.
+- Agents can read one event's stored data over MCP with `get_raw_event`.
+- Dashboard cards show what is on each dashboard, who made it and when it last changed.
 - Gateway traces now include MCP tool calls from LiteLLM and Bifrost.
 - LiteLLM streams your app cancels are now recorded as failed.
 

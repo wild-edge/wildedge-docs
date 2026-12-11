@@ -54,4 +54,27 @@ ORDER BY p95_ms DESC;
 
 Select **Table** to compare latency and call count side by side. Save the result as a chart to reuse it in a dashboard.
 
+## Query cost {#cost-columns}
+
+Two columns price cloud API calls in US dollars:
+
+| Column | Value |
+| --- | --- |
+| `cost_usd` | The cost a gateway reported, when it is in USD. Otherwise the estimate. |
+| `estimated_cost_usd` | Always the estimate: token counts times the model's current list price, with cached input and cache writes priced separately. |
+
+Both are empty for on-device models, for models without a known list price, and for calls that reported no tokens. This query returns the cost of each model's calls and the share of calls it could price:
+
+```sql
+SELECT model_name,
+       sum(cost_usd) AS cost_usd,
+       count(cost_usd) / count(*) AS priced_share
+FROM events
+WHERE event_type = 'inference'
+GROUP BY model_name
+ORDER BY cost_usd DESC NULLS LAST;
+```
+
+The estimate uses list prices, so discounts, batch pricing, and free tiers are not included.
+
 [Explore Dashboards](/monitoring/dashboards) · [Look up telemetry fields](/telemetry)

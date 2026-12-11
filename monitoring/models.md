@@ -80,6 +80,26 @@ Use **Time to First Token** and **Token Throughput** to see where generation slo
 
 Prompt-cache tokens describe work reported by the model provider for an inference. A gateway response-cache hit serves a stored response and can skip the provider call altogether. Check response-cache hit rate on the Gateways page.
 
+## Compare app versions
+
+When your app reports its version, the model page shows how each release behaved.
+
+A triangle under each time chart's axis marks the bucket where a version first reported. Hover over that bucket to see **New version** and its name, then check whether volume, latency, or errors changed from that point.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/models-release-marker.jpg"><img src="/images/workflows/models-release-marker.jpg" alt="Model calls chart with a triangle under 13:00. The tooltip for that bucket reads New version: 2.4.0, and calls per five minutes rise from about 20 to over 90 shortly after." width="1206" height="312" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>Release 2.4.0 appears at 13:00. Within fifteen minutes the model handles four to five times as many calls.</figcaption>
+</figure>
+
+**App versions** lists one row per version, newest first, with when it first appeared, its calls, call error rate, average and p95 latency, and average tokens in and out for models that report tokens. Cloud API models also show the estimated cost per call. Select a row to filter the whole page to that version.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/models-app-versions.png"><img src="/images/workflows/models-app-versions.png" alt="App versions table: 2.4.0, first seen Dec 11 13:00, 680 calls, 680 average input tokens and $0.000127 per call; 2.3.1, first seen 08:00, 1,000 calls, 426 average input tokens and $0.0000891 per call. Both have 0% errors and 720 ms latency." width="1194" height="318" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>Version 2.4.0 sends 60% more input tokens per call than 2.3.1, so each call costs more although latency and errors are unchanged.</figcaption>
+</figure>
+
+Versions come from the `app_version` your SDK reports with each batch. See the [telemetry reference](/telemetry). The Overview charts show the same release markers.
+
 ## Read the signals for your workload
 
 The charts depend on the telemetry reported in the selected scope. A model can show both **Prediction signals** and **Generation** if it reports both kinds of telemetry.

@@ -348,6 +348,7 @@
   font: 400 14px/1 'PrimeIcons';
 }
 
+.panel-nav-icon-th-large::before { content: '\e918'; }
 .panel-nav-icon-bolt::before { content: '\e9db'; }
 .panel-nav-icon-sitemap::before { content: '\e96e'; }
 .panel-nav-icon-chart-line::before { content: '\e98b'; }
