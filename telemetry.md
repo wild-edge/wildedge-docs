@@ -250,7 +250,7 @@ The batch validator requires the corresponding payload block. Every event except
 
 | Field | Type | Presence | Meaning or unit |
 | --- | --- | --- | --- |
-| `source_url` | `str` | Required | Download source. URLs may contain application-supplied content. |
+| `source_url` | `str` | Required | Download source. Ingest keeps only the URL origin when it can extract one. |
 | `source_type` | `str` | Required | huggingface|s3|gcs|azure|cdn|local_server |
 | `file_size_bytes` | `int` | Required | Bytes. |
 | `downloaded_bytes` | `int` | Required | Bytes. |
@@ -399,6 +399,8 @@ The batch validator requires the corresponding payload block. Every event except
 ## Content and identifiers
 
 Input measurements such as token count, image size, or brightness are metadata. Labels, URLs, errors, attributes, summaries, custom JSON, and attachments can contain content. Do not treat telemetry as inherently free of personal or application data.
+
+See [Ingest redaction](/what-we-collect#ingest-redaction) for the fields WildEdge scrubs and what it stores.
 
 Attachments upload separately. Events carry their references, not file bytes. See [Captured content](/what-we-collect#captured-content) for collection controls.
 
