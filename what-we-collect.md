@@ -147,6 +147,18 @@ WildEdge keeps prompt and response text from gateway traces as event summaries, 
 
 Review summaries, attributes, error messages, and attachments for sensitive content. Disabling attachments does not remove content supplied in other fields.
 
+## Ingest redaction
+
+WildEdge automatically redacts supported fields in SDK and OpenTelemetry events after receiving them and before storing them. Trace details and downstream exports show the redacted values. For example, an email address in an error message appears as `[email]`.
+
+| Field | What WildEdge keeps |
+| --- | --- |
+| Inference and span input and output summaries, error messages, and event and span text attributes | The surrounding text, with placeholders for detected email addresses, phone numbers, payment card numbers, IP addresses, and recognized credentials such as bearer tokens and private keys. |
+| Attributes with known sensitive keys, such as `user_email` or `ssn` | The attribute is removed. |
+| Model download URL | The scheme, host, and optional port. WildEdge removes credentials, paths, query strings, and fragments. If it cannot extract an origin, it stores `[url]`. |
+
+Pattern matching can miss names, postal addresses, and unrecognized identifiers or secrets. Coverage is limited to the fields above. Filter custom JSON, attachment contents, and other application-supplied values before sending them. To keep sensitive values within your environment, filter in your application or OpenTelemetry Collector, or leave content capture off. Redaction applies to newly received events. Historical events retain their existing values.
+
 ## Missing events or fields
 
 1. Confirm that events are going to the intended project.

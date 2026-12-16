@@ -18,7 +18,7 @@ Each event records:
 
 When the gateway runs MCP tools, each tool call appears in the trace as a tool span, with the tool name, the MCP server, its duration and whether it failed. Tool arguments and results are never kept.
 
-When a gateway includes prompt and response text in its traces, WildEdge keeps it as the event's input and output summaries. Each gateway's setup says how to leave it out.
+When a gateway includes prompt and response text in its traces, WildEdge applies [ingest redaction](/what-we-collect#ingest-redaction) before storing the event's input and output summaries. To keep prompt and response text out of the export, follow your gateway's setup guide.
 
 WildEdge accepts traces only. Don't send OpenTelemetry metrics or logs to it.
 
