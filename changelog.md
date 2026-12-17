@@ -43,6 +43,12 @@ description: What has changed recently
 - The Gateways page shows the response cache hit rate.
 - The company project list is sorted by most recent event.
 
+**Docs**
+
+- New guide: [Send traces with OpenTelemetry](/setup/opentelemetry) from your app, with no SDK or gateway. It covers the exporter setup, sending through an OpenTelemetry Collector, and the tested instrumentations: OpenAI, Anthropic, Ollama, the OpenAI Agents SDK and OpenLLMetry in Python, and OpenAI in JavaScript.
+- The guide explains what you get: agent, workflow, tool and retrieval steps grouped into a run with the model calls, error codes such as `RATE_LIMITED` for failed calls, and prompt and response summaries with how to turn capture off.
+- New section: [Ingest redaction](/what-we-collect#ingest-redaction) explains which fields WildEdge redacts before storing events, such as email addresses, phone numbers, card numbers and credentials, and what it can miss.
+
 ## November 2026
 
 **Datasets**
