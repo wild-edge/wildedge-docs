@@ -190,6 +190,19 @@
 .vp-doc a.we-node { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg); color: var(--vp-c-text-1); text-decoration: none; transition: border-color .15s, transform .15s; }
 .vp-doc a.we-node:hover { border-color: var(--we-accent-border); transform: translateY(-1px); }
 .we-node strong { font-size: 14px; line-height: 1.35; }
+.we-node-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.we-node-title > .VPBadge {
+  margin-left: 0;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 15px;
+  transform: none;
+}
 .we-node > span { font-size: 12.5px; line-height: 1.5; color: var(--vp-c-text-2); }
 .vp-doc .we-node code { font-size: 11px; padding: 1px 5px; }
 .vp-doc a.we-node-core { padding: 16px 18px; border-color: var(--we-accent-border); background: var(--vp-c-brand-soft); }

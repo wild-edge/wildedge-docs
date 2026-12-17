@@ -3,7 +3,7 @@ title: Training
 description: Track dataset exports to Edge Impulse from your project.
 ---
 
-# Training <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/news-reader/training?hours=168" aria-label="Open Training in the demo">See Demo</a>
+# Training <Badge type="tip" text="Beta" /> <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/news-reader/training?hours=168" aria-label="Open Training in the demo">See Demo</a>
 
 Send a reviewed image dataset to Edge Impulse, then use Training to check which images arrived and which labels the export used.
 

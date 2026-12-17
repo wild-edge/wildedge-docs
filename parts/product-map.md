@@ -26,7 +26,7 @@
 <a class="we-node" href="/datasets-and-training/datasets.html"><strong>Datasets</strong><span>Curate captured inputs and outputs.</span></a>
 <div class="we-outcomes">
 <a class="we-node" href="/datasets-and-training/datasets.html#score-a-dataset"><strong>Evaluation</strong><span>Code checks, LLM judge, human review</span></a>
-<a class="we-node we-node-out" href="/datasets-and-training/training.html"><strong>Training export</strong><span>Export reviewed examples for training.</span></a>
+<a class="we-node we-node-out" href="/datasets-and-training/training.html"><strong class="we-node-title"><span>Training export</span><Badge type="tip" text="Beta" /></strong><span>Export reviewed examples for training.</span></a>
 </div>
 </div>
 </div>
