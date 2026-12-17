@@ -23,7 +23,7 @@ Field availability depends on the SDK, integration, runtime, and provider. The f
 
 ## Failures
 
-**Applies to:** OpenAI and Anthropic SDK integrations, LiteLLM, OpenRouter, and Bifrost.
+**Applies to:** WildEdge SDK integrations, direct OpenTelemetry traces and gateway exports.
 
 Start with the failed inference or error event. Compare the error code, model, and elapsed time before opening the surrounding run.
 
@@ -35,7 +35,7 @@ Start with the failed inference or error event. Compare the error code, model, a
 | `error_message`, `stack_trace_hash` | Error details and repeated failures, when supplied |
 | `related_event_id` | The event linked to an SDK error |
 
-SDK integrations can report inference failures and separate error events. Gateways report the failures they export. For example, OpenRouter does not export requests rejected before routing. See [gateway limitations](/llm-gateways).
+WildEdge SDK integrations can report inference failures and separate error events. Direct OpenTelemetry traces record failures on inference events and map recognized Python OpenAI and Anthropic exceptions to error codes. WildEdge skips OpenTelemetry exception messages and stack traces. Gateways report the failures they export. For example, [OpenRouter](/gateways/openrouter#known-limitations) sends no trace for an unknown model ID.
 
 Error text can contain content from your code or a provider. Review what your integration sends before treating error messages as content-free telemetry.
 
@@ -59,7 +59,7 @@ Compare calls with similar models, input sizes, and output sizes. Longer output 
 
 ## Usage and cost
 
-**Applies to:** every cloud API call that reports tokens, from the SDK or a gateway. LiteLLM, OpenRouter, and Bifrost can also report their own cost.
+**Applies to:** every cloud API call that reports tokens, from a WildEdge SDK, OpenTelemetry or a gateway. LiteLLM, OpenRouter, and Bifrost can also report their own cost.
 
 Compare usage by requested model and the model that served the call. Check missing prices before interpreting totals.
 
@@ -75,7 +75,7 @@ Compare usage by requested model and the model that served the call. Check missi
 
 WildEdge estimates the cost of each cloud API call from its tokens and the model's list price, and shows it on the [Overview](/monitoring/overview#estimated-cost) and model pages. The `reported_cost_*` fields come from gateway exports: LiteLLM and Bifrost report estimated prices, and OpenRouter reports the amount charged. Missing cost does not mean a free call. [Gateway fields and query examples](/llm-gateways#query-gateway-events) cover these differences.
 
-If the gateway exports a cloud call, disable SDK tracking for that call to avoid counting it twice. SDK tracking for on-device models and gateway tracking for cloud models do not overlap. See [app and gateway setup](/setup/sdk-and-gateway).
+If the gateway exports a model call, exclude that call from app telemetry. See [SDK and gateway together](/setup/sdk-and-gateway).
 
 ## Device performance
 
@@ -126,7 +126,7 @@ Start with one failed or slow event, then follow its run or trace to inspect pre
 | Span name, kind, duration, status | Which application step failed or took time |
 | `conversation_id`, `step_index` | Conversation or execution position, when supplied |
 
-SDK correlation depends on the instrumentation and context passed between steps. SDK and gateway events are not automatically linked into one trace.
+Run and trace relationships depend on the context passed between steps. WildEdge groups agent, workflow, tool and retrieval spans from direct OpenTelemetry exports by trace ID.
 
 [Investigate events and traces](/investigate) provides prompts for a first investigation.
 
@@ -141,7 +141,9 @@ Measurements can identify a problem without showing the original input or output
 | Custom context | Values supplied in `attributes` |
 | Error details | Error messages supplied by your code or integration |
 
-Input and output capture is opt-in. Follow your SDK guide to configure capture or supply attachments. Support and upload limits depend on the integration and project configuration.
+Capture in WildEdge SDKs is opt-in. Follow your SDK guide to configure capture or supply attachments. Support and upload limits depend on the integration and project configuration.
+
+For direct OpenTelemetry traces, WildEdge extracts text from exported GenAI messages and stores truncated summaries. Some libraries capture text by default. Check your [OpenTelemetry capture settings](/setup/opentelemetry#before-you-start) before exporting.
 
 WildEdge keeps prompt and response text from gateway traces as event summaries, when the gateway exports it. LiteLLM leaves it out by default, Bifrost with `disable_content_logging`, and OpenRouter in Privacy Mode.
 
@@ -150,11 +152,11 @@ Review summaries, attributes, error messages, and attachments for sensitive cont
 ## Missing events or fields
 
 1. Confirm that events are going to the intended project.
-2. Check that your SDK integration or gateway exports the signal you need.
+2. Check that your SDK integration, OpenTelemetry instrumentation or gateway exports the signal you need.
 3. Run one inference and find its event before expanding the time range.
 4. Check exporter or SDK logs if the event does not arrive.
 
-Follow [app setup](/setup/sdk) or [gateway troubleshooting](/llm-gateways#troubleshooting) for connection checks. Use the [API reference](https://app.wildedge.dev/api/docs) for endpoint schemas.
+For connection checks, see [WildEdge SDK setup](/setup/sdk) or [Troubleshoot OTLP exports](/setup/otlp-troubleshooting). Use the [API reference](https://app.wildedge.dev/api/docs) for endpoint schemas.
 
 ## Next
 

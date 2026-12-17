@@ -72,7 +72,7 @@ export default withMermaid(
         lang: 'en-US',
         title: 'WildEdge Docs',
         description:
-          'Set up inference telemetry from your app or LLM gateway and investigate it in WildEdge or with your AI agent.',
+          'Set up inference telemetry from a WildEdge SDK, OpenTelemetry or an LLM gateway and investigate it in WildEdge or with your AI agent.',
         themeConfig: {
           logo: '/wildedge-logo-text.svg',
           siteTitle: 'WildEdge Docs',
@@ -81,17 +81,24 @@ export default withMermaid(
           ],
           sidebar: [
             { text: 'Get started', items: [
+              sidebarItem('Introduction', '/', 'book'),
               sidebarItem('Send your first event', undefined, 'rocket', [
                 { text: 'On-device model', link: '/quickstart/on-device' },
                 { text: 'Cloud API call', link: '/quickstart/cloud' },
               ]),
-              sidebarItem('Instrument your app', '/setup/sdk', 'code'),
-              sidebarItem('Connect an LLM gateway', '/llm-gateways', 'link', [
+            ] },
+            { text: 'Collect telemetry', items: [
+              sidebarItem('WildEdge SDK', '/setup/sdk', 'code'),
+              sidebarItem('OpenTelemetry SDK', '/setup/opentelemetry', 'send'),
+              sidebarItem('LLM gateways', '/llm-gateways', 'link', [
                 { text: 'LiteLLM', link: '/gateways/litellm' },
                 { text: 'OpenRouter', link: '/gateways/openrouter' },
                 { text: 'Bifrost', link: '/gateways/bifrost' },
               ]),
-              sidebarItem('Combine app and gateway telemetry', '/setup/sdk-and-gateway', 'share-alt'),
+              sidebarItem('SDK and gateway together', '/setup/sdk-and-gateway', 'share-alt'),
+            ] },
+            { text: 'Investigate', items: [
+              sidebarItem('Find events and traces', '/investigate', 'compass'),
               sidebarItem('Connect your AI agent', '/connect-agent', 'robot'),
             ] },
             { text: 'Monitoring', items: [
@@ -125,7 +132,7 @@ export default withMermaid(
               sidebarItem('Telemetry reference', '/telemetry', 'list'),
               sidebarItem('Integration coverage', '/integration-coverage', 'table'),
               sidebarItem('Gateway fields', '/llm-gateways#query-gateway-events', 'database'),
-              sidebarItem('Troubleshooting gateways', '/llm-gateways#troubleshooting', 'wrench'),
+              sidebarItem('Troubleshoot OTLP exports', '/setup/otlp-troubleshooting', 'wrench'),
               sidebarItem('API reference', 'https://app.wildedge.dev/api/docs', 'book'),
               sidebarItem('Changelog', '/changelog', 'history'),
             ] },
@@ -149,7 +156,7 @@ export default withMermaid(
           domain: docsOrigin,
           title: 'WildEdge',
           description:
-            'Inference observability for on-device and cloud AI. Collect telemetry from your app (Python, iOS / macOS, Android SDKs) or LLM gateway (LiteLLM, OpenRouter, Bifrost), then investigate it in WildEdge or with your AI agent over MCP.',
+            'Inference observability for on-device and cloud AI. Collect telemetry from a WildEdge SDK, OpenTelemetry or an LLM gateway, then investigate it in WildEdge or with your AI agent over MCP.',
           ignoreFiles: ['parts/**'],
         }),
       ],

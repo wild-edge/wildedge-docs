@@ -7,8 +7,8 @@ The DSN looks like this:
 https://<secret>@ingest.wildedge.dev/<key>
 ```
 
-The part between `https://` and `@` is your project secret. You need only the secret.
+Copy the part between `https://` and `@`. This is your project secret.
 
 ::: warning Protect the secret
-Anyone with the secret can send events to your project. Keep it in your secret store, not in source control. Use a separate project key for the gateway, so you can revoke it without affecting your apps.
+Anyone with the secret can send events to your project. Keep it out of source control and load it from your secret store. Use a separate project key for each integration, so you can revoke one without affecting the others.
 :::

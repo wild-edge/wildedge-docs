@@ -1,18 +1,18 @@
 ---
 title: Get started with WildEdge
-description: Collect inference telemetry from your app or LLM gateway, with optional capture of model inputs and outputs. Investigate the results in WildEdge or with your AI agent.
+description: Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate events and traces in WildEdge or with your AI agent.
 ---
 
 <div class="docs-intro">
 
 # Get started with WildEdge
 
-Collect inference telemetry from your app or LLM gateway, with optional capture of model inputs and outputs. Investigate the results in WildEdge or with your AI agent.
+Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate events and traces in WildEdge or with your AI agent.
 
 </div>
 
 - **Try a Python quickstart** for [an on-device model](/quickstart/on-device) or [a cloud API call](/quickstart/cloud).
-- **Set up telemetry** for [an app](/setup/sdk), [a gateway](/llm-gateways), or [both](/setup/sdk-and-gateway).
+- **Set up telemetry** with a [WildEdge SDK](/setup/sdk), [OpenTelemetry](/setup/opentelemetry) or an [LLM gateway](/llm-gateways).
 - **[Explore the demo](https://wildedge.dev/demo/)** with sample events, traces, and dashboards.
 
 ## Where your inference data goes {#how-wildedge-works}
@@ -26,10 +26,10 @@ Collect inference telemetry from your app or LLM gateway, with optional capture 
 | Problem | What to inspect |
 | --- | --- |
 | [OpenAI or Anthropic calls fail](/monitoring/events#find-an-event) | Provider error codes, HTTP status, and time until failure |
-| [llama.cpp responses start slowly](/monitoring/models#investigate-one-model) | Time to first token, model load time, and quantization |
+| [llama.cpp responses start slowly](/monitoring/models#investigate-a-model) | Time to first token, model load time, and quantization |
 | [Core ML or TensorFlow Lite slows on some phones](/monitoring/hardware#find-the-affected-devices) | Device model, thermal state, memory, and actual accelerator |
 | [Gateway costs increase](/monitoring/gateways#read-the-gateway-overview) | Requested and served models, token use, and reported cost |
-| [ONNX Runtime or Transformers results change](/monitoring/models#what-can-appear-in-model-details) | Model versions, input measurements, predictions, and feedback |
+| [ONNX Runtime or Transformers results change](/monitoring/models#read-the-signals-for-your-workload) | Model versions, input measurements, predictions, and feedback |
 
 See [what WildEdge collects](/what-we-collect) for signal availability by integration.
 

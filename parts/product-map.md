@@ -1,12 +1,13 @@
 <div class="we-map-fit">
-<div class="we-map" role="figure" aria-label="WildEdge data flow: your app SDK or LLM gateway sends events to your project. You use events as runs and traces, SQL charts and dashboards, and datasets you export for training. Your AI agent works across all of it over MCP.">
+<div class="we-map" role="figure" aria-label="WildEdge data flow: the WildEdge SDK, an OpenTelemetry SDK in your app, or an LLM gateway sends events to your project. You use events as runs and traces, SQL charts and dashboards, and datasets you export for training. Your AI agent works across all of it over MCP.">
 <div class="we-step"><span>01</span> Collect</div>
-<div class="we-row we-row-2">
-<a class="we-node" href="/setup/sdk"><strong>App SDK</strong><span>Python, Swift, Kotlin. Cloud / on-device model calls, with device context.</span></a>
-<a class="we-node" href="/llm-gateways"><strong>LLM gateway</strong><span>LiteLLM, OpenRouter, Bifrost over OTLP. Cloud calls only, no app changes.</span></a>
+<div class="we-row we-row-3">
+<a class="we-node" href="/setup/sdk"><strong>WildEdge SDK</strong><span>Python, Swift, Kotlin, with no dependencies. On-device and cloud model calls, with device context.</span></a>
+<a class="we-node" href="/setup/opentelemetry"><strong>OpenTelemetry SDK</strong><span>The GenAI instrumentation you already use, for OpenAI, Anthropic, Ollama and more.</span><span class="we-chips"><code>OTLP</code></span></a>
+<a class="we-node" href="/llm-gateways"><strong>LLM gateway</strong><span>LiteLLM, OpenRouter, Bifrost. Cloud calls, no app changes.</span><span class="we-chips"><code>OTLP</code></span></a>
 </div>
 <div></div>
-<div class="we-merge" aria-hidden="true"><i></i><i></i></div>
+<div class="we-merge we-merge-3" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="we-step"><span>02</span> Store</div>
 <a class="we-node we-node-core" href="/monitoring/events.html"><strong>Events in your project</strong><span class="we-chips"><code>inference</code><code>model_load</code><code>error</code><code>feedback</code><code>span</code></span></a>
 <div></div>
@@ -14,7 +15,7 @@
 <div class="we-step"><span>03</span> Use</div>
 <div class="we-row we-row-3">
 <div class="we-lane">
-<a class="we-node" href="/monitoring/runs.html"><strong>Runs and traces</strong><span>One execution's spans and model calls, from SDK tracing.</span></a>
+<a class="we-node" href="/monitoring/runs.html"><strong>Runs and traces</strong><span>Follow model calls, agent steps and tools within a run.</span></a>
 </div>
 <div class="we-lane">
 <a class="we-node" href="/monitoring/query.html"><strong>SQL and charts</strong><span>Sandboxed read-only SQL on the <code>events</code> table. Save results as charts.</span></a>

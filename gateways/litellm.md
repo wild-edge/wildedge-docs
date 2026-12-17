@@ -13,27 +13,27 @@ The LiteLLM proxy sends traces with its OpenTelemetry export. Verified on LiteLL
 
 ## 2. Configure the LiteLLM proxy
 
-Set these environment variables on the LiteLLM proxy, then restart it:
+Load the project secret into `WILDEDGE_PROJECT_SECRET` from your secret store. Set these variables in the environment that starts the LiteLLM proxy, then restart it.
 
 ```sh
-LITELLM_OTEL_V2=true
-OTEL_EXPORTER=http/protobuf
-OTEL_EXPORTER_OTLP_ENDPOINT=https://ingest.wildedge.dev/api/otlp
-OTEL_EXPORTER_OTLP_HEADERS=X-Project-Secret=<secret>
-OTEL_SERVICE_NAME=litellm
+export LITELLM_OTEL_V2=true
+export OTEL_EXPORTER=http/protobuf
+export OTEL_EXPORTER_OTLP_ENDPOINT=https://ingest.wildedge.dev/api/otlp
+export OTEL_EXPORTER_OTLP_HEADERS="X-Project-Secret=${WILDEDGE_PROJECT_SECRET}"
+export OTEL_SERVICE_NAME=litellm
 ```
 
 - `LITELLM_OTEL_V2=true` turns on LiteLLM's OpenTelemetry export. It follows the OpenTelemetry GenAI conventions, which WildEdge reads.
 - `OTEL_EXPORTER` picks the encoding. `http/json` works too.
 - The exporter adds `/v1/traces` to the endpoint itself. Don't add it yourself.
-- If your setup can only set an `Authorization` header, use `Authorization=Bearer <secret>` in place of `X-Project-Secret=<secret>`.
+- If your setup can only set an `Authorization` header, use `export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer ${WILDEDGE_PROJECT_SECRET}"`.
 - `OTEL_SERVICE_NAME` names the gateway in your traces. Use any name you like.
 
 LiteLLM leaves prompt and response text out of the export unless you set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`.
 
 You don't need to change the LiteLLM config file.
 
-## 3. Check that events arrive
+## 3. Verify your first event
 
 Send one request through the proxy:
 
@@ -71,7 +71,7 @@ LiteLLM retries `429`, `502`, `503`, `504` and connection errors with backoff, f
 
 ## Troubleshooting
 
-LiteLLM logs export failures, for example `Failed to export spans batch`, with the HTTP status. See [status codes](/llm-gateways#troubleshooting).
+LiteLLM logs export failures, for example `Failed to export spans batch`, with the HTTP status. See [status codes](/setup/otlp-troubleshooting).
 
 - `404`: check that the endpoint is `https://ingest.wildedge.dev/api/otlp`, without `/v1/traces`.
 - `413`: lower `OTEL_BSP_MAX_EXPORT_BATCH_SIZE`.
@@ -82,4 +82,4 @@ If requests succeed but no events appear, check that your LiteLLM version is sup
 ## Next
 
 - [Investigate events and traces](/investigate), or [connect your AI agent](/connect-agent) to do it for you.
-- Also using a WildEdge SDK? Follow [App + gateway](/setup/sdk-and-gateway) so each call is recorded once.
+- If your app also exports telemetry, see [SDK and gateway together](/setup/sdk-and-gateway).

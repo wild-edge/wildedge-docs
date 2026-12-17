@@ -194,6 +194,8 @@
 .vp-doc a.we-node-core { padding: 16px 18px; border-color: var(--we-accent-border); background: var(--vp-c-brand-soft); }
 .we-node-core strong { font-size: 16px; }
 .we-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+/* chips sit at the bottom, so boxes in one row line them up */
+.we-node > .we-chips { margin-top: auto; padding-top: 4px; }
 .vp-doc a.we-node-out { border-style: dashed; }
 /* Connectors: --we-line is the stroke, arrowheads are CSS triangles */
 .we-map { --we-line: var(--vp-c-border); }
@@ -215,6 +217,10 @@
 .we-fan i::after, .we-down::after { content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -5px; border: 5px solid transparent; border-top: 6px solid var(--we-line); border-bottom: 0; }
 /* the second drop column starts at the centre, so its left edge is where the stem lands */
 .we-merge i:nth-child(2)::after { content: ""; position: absolute; left: -5px; bottom: 0; border: 5px solid transparent; border-top: 6px solid var(--we-line); border-bottom: 0; }
+/* three-way merge: columns match .we-fan, the middle column holds the stem */
+.we-merge-3 { grid-template-columns: repeat(3, 1fr); column-gap: 10px; }
+.we-merge-3::before { left: calc((100% - 20px) / 6); right: calc((100% - 20px) / 6); }
+.we-merge-3 i:nth-child(2)::after { left: 50%; margin-left: -5px; }
 .vp-doc a.we-agent { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border: 1px dashed var(--vp-c-border); border-radius: 10px; color: var(--vp-c-text-2); font-size: 13px; line-height: 1.5; text-decoration: none; }
 .vp-doc a.we-agent:hover { border-color: var(--we-accent-border); }
 .we-agent strong { color: var(--vp-c-text-1); }
