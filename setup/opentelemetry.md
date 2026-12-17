@@ -11,7 +11,7 @@ If your app already uses OpenTelemetry, send its GenAI traces to WildEdge. For o
 
 **Choose one source per model call.** If your app and gateway both export the same call, WildEdge can record it twice. See [SDK and gateway together](/setup/sdk-and-gateway).
 
-**Check content capture before exporting.** WildEdge stores prompt and response text from exported GenAI messages as summaries. OpenLLMetry includes this text by default. To omit it, set `TRACELOOP_TRACE_CONTENT=false` before starting your app. For other libraries, check their content capture settings.
+**Check content capture before exporting.** WildEdge stores prompt and response text from exported GenAI messages as summaries. To omit that text, disable content capture in your instrumentation.
 
 **Using Anthropic in Python?** The tested Anthropic Python SDK emits its own spans. Adding `opentelemetry-instrumentation-genai-anthropic` can record each call twice.
 
@@ -83,7 +83,7 @@ WildEdge reads model spans that follow the [OpenTelemetry GenAI conventions](htt
 | Python | Anthropic | Built into the `anthropic` SDK | `anthropic` 2.22.0 |
 | Python | Ollama | `opentelemetry-instrumentation-genai-ollama` | 1.4b0 |
 | Python | OpenAI Agents SDK | `opentelemetry-instrumentation-genai-openai-agents` for agent and tool spans. Add the OpenAI instrumentation for model calls. | 1.4b0 with `openai-agents` 0.27.0 |
-| Python | OpenAI via OpenLLMetry | `opentelemetry-instrumentation-openai` | 0.64.1 |
+| Python | OpenAI via OpenLLMetry | `opentelemetry-instrumentation-openai`<br>Captures prompt and response text by default. Set `TRACELOOP_TRACE_CONTENT=false` before starting your app to disable capture. | 0.64.1 |
 | JavaScript | OpenAI | `@opentelemetry/instrumentation-openai` | 0.25.0 with `openai` 4 to 6 |
 
 ## Known limitations
