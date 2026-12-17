@@ -77,4 +77,6 @@ ORDER BY cost_usd DESC NULLS LAST;
 
 The estimate uses list prices, so discounts, batch pricing, and free tiers are not included.
 
+To chart cost without SQL, choose **Cost (USD)** in the [query builder](#build-a-query-visually). It sums `cost_usd`, and you can add the chart to a dashboard like any other query.
+
 [Explore Dashboards](/monitoring/dashboards) · [Look up telemetry fields](/telemetry)

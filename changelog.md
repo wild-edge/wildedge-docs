@@ -11,7 +11,7 @@ description: What has changed recently
 
 - The [Overview](/monitoring/overview) tiles now follow what a project runs on. Cloud and hybrid projects show **Model Calls** and **Est. Cost** with tokens, and hybrid projects split calls into on-device and cloud.
 - Every tile shows the change from the previous period of the same length. Latency, cost and error rate turn red or green; counts stay grey.
-- Cloud API calls are priced from their token counts and list prices, including cached input and cache writes, when a gateway does not report the cost. The cost is on the Overview, on each model page and per call, and in SQL as [`cost_usd` and `estimated_cost_usd`](/monitoring/query#cost-columns).
+- Cloud API calls are priced from their token counts and list prices, including cached input and cache writes, when a gateway does not report the cost. The cost is on the Overview, on each model page and per call, as a **Cost (USD)** metric in the [query builder](/monitoring/query#build-a-query-visually) for dashboard panels, and in SQL as [`cost_usd` and `estimated_cost_usd`](/monitoring/query#cost-columns).
 - Time charts on the Overview and model pages mark the point where each new app version first reported.
 - Model pages have an [App versions](/monitoring/models#compare-app-versions) table with calls, errors, latency, tokens and cost per call for each release. Select a version to filter the page.
 
