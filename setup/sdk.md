@@ -4,7 +4,7 @@ description: Record inference calls in your application with the Python, iOS / m
 ---
 # Set up app telemetry
 
-Use a WildEdge SDK to record inference calls in your application, including on-device models. Choose your platform, configure your project credentials, then confirm that events arrive.
+Use a WildEdge SDK to record inference calls in your application, including on-device models. Choose your platform, configure your project credentials, then confirm that events arrive. If your app already emits OpenTelemetry GenAI spans, see [Send traces with OpenTelemetry](/setup/opentelemetry).
 
 Trying WildEdge for the first time? The Python quickstarts for an [on-device model](/quickstart/on-device) or a [cloud API](/quickstart/cloud) get you to a first event in a few minutes.
 

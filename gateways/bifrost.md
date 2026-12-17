@@ -40,7 +40,7 @@ Add the plugin to the `plugins` list in Bifrost's `config.json`, then restart Bi
 - `service_name` names the gateway in your traces. Use any name you like.
 - Leave `metrics_enabled` off. WildEdge accepts traces only.
 
-## 3. Check that events arrive
+## 3. Verify your first event
 
 Send one request through Bifrost:
 
@@ -77,9 +77,9 @@ Bifrost doesn't retry. It sends each request's trace once, with a 5 second timeo
 
 ## Troubleshooting
 
-If Bifrost requests succeed but no events appear, look for `failed to emit trace` in Bifrost's logs. See [status codes](/llm-gateways#troubleshooting) for what each HTTP status means.
+If Bifrost requests succeed but no events appear, look for `failed to emit trace` in Bifrost's logs. See [status codes](/setup/otlp-troubleshooting) for what each HTTP status means.
 
 ## Next
 
 - [Investigate events and traces](/investigate), or [connect your AI agent](/connect-agent) to do it for you.
-- Also using a WildEdge SDK? Follow [App + gateway](/setup/sdk-and-gateway) so each call is recorded once.
+- If your app also exports telemetry, see [SDK and gateway together](/setup/sdk-and-gateway).

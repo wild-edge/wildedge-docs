@@ -1,50 +1,47 @@
 ---
 title: Set up app and gateway telemetry
-description: Record on-device inference with an SDK and cloud calls through your LLM gateway without counting the same call twice.
+description: Collect telemetry from your app and an LLM gateway while recording each model call once.
 ---
 # Set up app and gateway telemetry
 
-Use both when your application runs models itself and also sends remote calls through an LLM gateway. Decide which source records each call before enabling telemetry.
-
-::: tip Avoid duplicate cloud events
-If your gateway exports cloud model calls, disable SDK tracking for those calls to avoid counting them twice. Keep SDK tracking enabled for on-device models and calls the gateway does not export.
-
-SDK tracking for on-device models and gateway tracking for cloud models do not overlap.
-:::
+Use app telemetry for local models, direct API calls or agent steps. Use gateway telemetry for the model calls you want to monitor at the gateway.
 
 ## 1. Decide which source records each call
 
-For apps with local and remote inference:
-
 | Inference path | Record with |
 | --- | --- |
-| On-device or local model | WildEdge SDK |
-| Remote model through LiteLLM, OpenRouter, or Bifrost | Gateway export |
+| On-device model with device context | WildEdge SDK |
+| Direct model API call | WildEdge SDK or OpenTelemetry |
+| Model call through LiteLLM, OpenRouter or Bifrost | Gateway export |
 
-Enable only the SDK integrations that cover calls your gateway does not already record.
+If the gateway already exports a call, exclude that call from app telemetry.
 
-For example, in Python, enable only the llama.cpp integration:
+### WildEdge SDK
+
+In Python, `wildedge run` enables all integrations by default. To record only local llama.cpp calls, run:
 
 ```sh
 wildedge run --integrations llama_cpp
 ```
 
-`wildedge run` enables every integration by default, including OpenAI and Anthropic. Do not leave those enabled for calls that your gateway also exports. For other platforms, configure SDK tracking so it does not record calls exported by the gateway.
+On other platforms, enable tracking only for calls the gateway leaves to your app.
+
+### OpenTelemetry SDK
+
+If the app uses different clients for direct and gateway calls, enable model instrumentation only on the direct path. If both paths share a client, filter gateway-bound model spans before exporting to WildEdge when your instrumentation or Collector can distinguish them. Keep the agent and tool spans you want to inspect.
 
 ## 2. Configure both sources
 
-1. Follow [Set up app telemetry](/setup/sdk) for your application's platform.
+1. Set up the [WildEdge SDK](/setup/sdk) or [OpenTelemetry](/setup/opentelemetry) in your app.
 2. Follow [Set up gateway telemetry](/llm-gateways) for LiteLLM, OpenRouter, or Bifrost.
 3. Use the same WildEdge project if you want to inspect both sources there, with separate project keys so you can revoke either independently.
 
-SDK capture is opt-in. Gateway prompt and response text is kept only when the gateway exports it. See [Set up gateway telemetry](/llm-gateways).
+Check content capture before enabling exports. WildEdge SDK capture is opt-in. OpenTelemetry and gateway capture depends on the exporter.
 
 ## 3. Verify each inference path
 
-Run one local inference and one remote request through the gateway. Open **Events** in your project and confirm that each path produces its expected event. Gateway events populate the `gateway` field. SDK events leave it empty.
+Make a call on each path you configured. In **Events**, check that each call appears once. Gateway events populate the `gateway` field. Events sent directly from your app leave it empty.
 
-Check that each cloud call exported by the gateway produces one event. If the SDK also records it, disable SDK tracking for that call.
+## Next
 
-## Next: investigate
-
-[Connect your AI agent](/connect-agent) and ask it to inspect local and gateway events separately. Do not expect a single linked trace across both sources.
+[Investigate events and traces](/investigate) or [connect your AI agent](/connect-agent).

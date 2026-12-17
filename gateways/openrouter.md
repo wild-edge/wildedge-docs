@@ -27,12 +27,12 @@ OpenRouter sends traces with its Broadcast feature. You set it up in the OpenRou
    {"X-Project-Secret": "<secret>"}
    ```
 
-5. Turn on **Privacy Mode**. Without it, each export carries the full prompt and response, which WildEdge keeps as the event's summaries. WildEdge also rejects exports over 2 MB.
+5. Turn on **Privacy Mode**. Without it, exports can include the full prompt and response. WildEdge stores truncated summaries. WildEdge also rejects exports over 2 MB.
 6. Select **Test Connection**, then save. The test doesn't create an event.
 
-## 3. Check that events arrive
+## 3. Verify your first event
 
-Send one request through OpenRouter with the API key you use in your app. Open **Events** in WildEdge. Events appear within a few minutes, one inference event per request.
+Send one request through OpenRouter with the API key you use in your app. Open **Events** in WildEdge. Events appear within a few minutes, one inference event for that request.
 
 ## What you get
 
@@ -46,8 +46,8 @@ See [Query gateway events](/llm-gateways#query-gateway-events) for the columns a
 
 ## Known limitations
 
-- **Fallbacks.** Each request is one event, for the model and provider that answered. Attempts that failed before a fallback aren't recorded.
-- **Requests OpenRouter rejects before routing,** for example with an unknown model ID. OpenRouter sends no trace for them.
+- **Fallbacks.** WildEdge records one event per OpenRouter request. Earlier attempts aren't shown separately.
+- **Unknown models.** OpenRouter sends no trace when it rejects a request with an unknown model ID.
 
 ## Retries
 
@@ -55,9 +55,9 @@ OpenRouter retries failed deliveries from a queue. It doesn't document for how l
 
 ## Troubleshooting
 
-OpenRouter saves a destination only after **Test Connection** passes. If it fails, check that the endpoint ends in `/v1/traces` and that the header is valid JSON. See [status codes](/llm-gateways#troubleshooting) for what each HTTP status means.
+OpenRouter saves a destination only after **Test Connection** passes. If it fails, check that the endpoint ends in `/v1/traces` and that the header is valid JSON. See [status codes](/setup/otlp-troubleshooting) for what each HTTP status means.
 
 ## Next
 
 - [Investigate events and traces](/investigate), or [connect your AI agent](/connect-agent) to do it for you.
-- Also using a WildEdge SDK? Follow [App + gateway](/setup/sdk-and-gateway) so each call is recorded once.
+- If your app also exports telemetry, see [SDK and gateway together](/setup/sdk-and-gateway).
