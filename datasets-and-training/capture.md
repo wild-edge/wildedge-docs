@@ -41,6 +41,8 @@ Set the time range and filters in **Events**, then click **Add all to dataset** 
 
 ## Capture content in your app
 
-Input and output capture is opt-in. Follow your SDK guide to enable capture or supply attachments. The integration and project configuration determine which files you can upload and the applicable limits. If you only need a short text preview, send an input or output summary.
+File capture in WildEdge SDKs is opt-in. Follow your SDK guide to enable capture or supply attachments. Supported files and upload limits depend on the integration and project configuration. For a short text preview, you can send an input or output summary without uploading a file.
+
+Direct OpenTelemetry and gateway traces can include prompt and response text even when you upload no files. WildEdge can store that text as truncated summaries. Some instrumentation captures text by default. Check your [OpenTelemetry settings](/setup/opentelemetry#before-you-start) or [gateway setup](/llm-gateways) before sending sensitive content.
 
 [See what content WildEdge collects](/what-we-collect#captured-content) · [Work with datasets](/datasets-and-training/datasets)

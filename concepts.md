@@ -94,7 +94,7 @@ A **dataset** is a curated set of events with their inputs and outputs, for eval
 
 Each item carries the event's predicted label. You can set a different label inside the dataset, one item at a time from the keyboard or in bulk, without changing the original event. Each item keeps a saved copy of its event, so the dataset outlives the project's retention.
 
-Files need attachment capture. Input and output summaries work without it. See [Build evaluation datasets](/what-we-collect#model-behavior).
+Files need attachment capture. Input and output summaries work without it. See [Build your first dataset](/datasets-and-training/first-dataset).
 
 **[Review examples in a dataset →](/datasets-and-training/datasets#review-items-one-at-a-time)**
 

@@ -1,5 +1,5 @@
 <div class="we-map-fit">
-<div class="we-map" role="figure" aria-label="WildEdge data flow: the WildEdge SDK, an OpenTelemetry SDK in your app, or an LLM gateway sends events to your project. You use events as runs and traces, SQL charts and dashboards, and datasets. Evaluate dataset outputs with code checks, an LLM judge, or human review, or export datasets for training. Your AI agent works across all of it over MCP.">
+<div class="we-map" role="figure" aria-label="WildEdge data flow: the WildEdge SDK, an OpenTelemetry SDK in your app, or an LLM gateway sends events to your project. You use events as runs and traces, SQL charts and dashboards, and datasets. Score saved dataset outputs with code checks, an LLM judge, or human review, or export datasets for training. Your AI agent works across all of it over MCP.">
 <div class="we-step"><span>01</span> Collect</div>
 <div class="we-row we-row-3">
 <a class="we-node" href="/setup/sdk"><strong>WildEdge SDK</strong><span>Python, Swift, Kotlin, with no dependencies. On-device and cloud model calls, with device context.</span></a>
@@ -25,7 +25,7 @@
 <div class="we-lane">
 <a class="we-node" href="/datasets-and-training/datasets.html"><strong>Datasets</strong><span>Curate captured inputs and outputs.</span></a>
 <div class="we-outcomes">
-<a class="we-node" href="/datasets-and-training/datasets.html#score-a-dataset"><strong>Evaluation</strong><span>Code checks, LLM judge, human review</span></a>
+<a class="we-node" href="/datasets-and-training/datasets.html#score-a-dataset"><strong>Dataset scoring</strong><span>Code checks, LLM judge, human review</span></a>
 <a class="we-node we-node-out" href="/datasets-and-training/training.html"><strong class="we-node-title"><span>Training export</span><Badge type="tip" text="Beta" /></strong><span>Export reviewed examples for training.</span></a>
 </div>
 </div>

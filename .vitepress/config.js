@@ -113,8 +113,9 @@ export default withMermaid(
               sidebarItem('Notifications', '/monitoring/notifications', 'bell'),
             ] },
             { text: 'Datasets & Training', items: [
-              sidebarItem('Capture', '/datasets-and-training/capture', 'paperclip'),
               sidebarItem('Datasets', '/datasets-and-training/datasets', 'folder'),
+              sidebarItem('First dataset', '/datasets-and-training/first-dataset', 'rocket'),
+              sidebarItem('Capture', '/datasets-and-training/capture', 'paperclip'),
               sidebarItem('Training', '/datasets-and-training/training', 'send'),
             ] },
             { text: 'Administration', items: [

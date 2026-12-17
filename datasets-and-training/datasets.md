@@ -3,23 +3,25 @@ title: Datasets
 description: Collect production inferences with their inputs and outputs, review and label them one at a time or in bulk, and export them for evaluation or training. Works for images, audio, video, documents, text, chat and sensor data.
 ---
 
-# Datasets <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/car-classifier/datasets/car-review-sample?hours=168" aria-label="Open Car review sample in the demo">See Demo</a>
+# Datasets
 
-Monitoring tells you that a model is wrong more often than it should be. A dataset shows you the cases where it was wrong.
+Turn production inferences into a set of examples your team can inspect, label, check, and export. Start with a question such as *Which car photos does our model struggle with?* Filter the events, save the examples together, and review the predictions against the original photos.
 
-A dataset is a list of real inferences from your app. Each item holds the input your app gave the model (a photo, a recording, a document, a prompt), what the model answered, and any feedback the user left. You choose which inferences go in, for example every low-confidence prediction from last week, or every answer a user rated thumbs down.
+[Walk through your first dataset](/datasets-and-training/first-dataset) · [Open the car classifier demo](https://wildedge.dev/demo/wildedge-demolabs/car-classifier/datasets/car-review-sample?hours=168)
 
-Use a dataset to:
-
-- **See why a model fails.** Look at the inputs behind low confidence or bad feedback, instead of guessing from a chart.
-- **Build an evaluation set.** Correct the wrong answers, then test the next model version on the inputs your users actually send.
-- **Collect training data.** Export the labelled items to retrain or fine-tune the model.
-
-Items keep their own copy of the event, so a dataset stays complete after the original events expire.
-
-<figure class="workflow-shot">
-  <a href="/images/workflows/dataset-detail.jpg"><img src="/images/workflows/dataset-detail.jpg" alt="A car photo dataset shows its row counts, modality, model and device breakdown, three analysis charts and the item table with image thumbnails." width="1536" height="1067"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+<figure class="dataset-example">
+  <img src="/images/workflows/car-review-example.webp" alt="Rear view of a white SUV from the car classifier demo." width="768" height="452">
+  <figcaption>
+    <strong>Honda CR-V · 98% confidence</strong>
+    <span>Compare the captured photo with the prediction in the <a href="https://wildedge.dev/demo/wildedge-demolabs/car-classifier/events?hasAttachments=true&amp;show-details=true&amp;highlighted-event=demo-car-event-33&amp;attachment-id=demo-car-attachment-33&amp;hours=168">source event</a>.</span>
+  </figcaption>
 </figure>
+
+1. **[Collect examples](#create-a-dataset)** from filtered events or save them one at a time.
+2. **[Review and score](#review-items-one-at-a-time)** by correcting labels, writing reference answers, and running checks on saved outputs.
+3. **[Use the results](#download-or-export)** by downloading a ZIP, reading the manifest, or sending labelled images to Edge Impulse.
+
+Dataset items keep a saved copy of the event and retain access to its captured files after the source event expires. Only content captured with the original event is available to review.
 
 ## What a dataset can hold
 
@@ -45,21 +47,16 @@ Files need [attachment capture](/datasets-and-training/capture#capture-content-i
 
 ## Create a dataset
 
-There are three ways to fill a dataset:
+In **Events**, filter the Event Explorer and select **Add all to dataset**, or open a single event and select **Add to dataset**. Choose an existing dataset or create one in the picker. You can also start with **New dataset** in **Datasets** and add events later.
 
-- **From Events.** Filter the Event Explorer and select **Add all to dataset**, or add a single event from its details. See [Capture](/datasets-and-training/capture#add-captured-events-to-a-dataset).
-- **From a dataset page.** Select **New dataset** in **Datasets** and add events to it later.
-- **Through MCP.** An agent connected over [MCP](/mcp) can list datasets and read their items.
+For a batch, check the estimate before you add it. The dataset shows **Adding** while the background job runs. See the [walkthrough](/datasets-and-training/first-dataset#build-a-dataset-in-your-project) for the full flow.
 
-Large batches are added in the background. The dataset shows **Adding** while that runs, and you can keep working in it.
-
-<figure class="workflow-shot">
-  <a href="/images/workflows/datasets-list.jpg"><img src="/images/workflows/datasets-list.jpg" alt="The dataset list shows cards with item counts, how many items were reviewed, what each dataset was built from and when it changed." width="1536" height="960" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-</figure>
+An agent connected over [MCP](/mcp) can inspect saved datasets with `list_datasets` and `list_dataset_events`. Use the dashboard to create a dataset and add items.
 
 ## Find the items to review
 
 - **Analysis charts.** **Confidence distribution**, **Top predictions** and **Feedback signals** show where the model was unsure, what it predicted and how users rated the results. Select a bar to filter the items.
+- **Review queues.** Start in **Needs review**, return to **Reviewed**, or look for **Failed checks** and **Missing output** when those queues appear.
 - **Filters.** Narrow by prediction, feedback, confidence, model, device, input modality, event type or who added the item.
 - **Search.** Find items by text, label or event ID.
 - **Sort.** Order by newest or oldest event, recently added, or least or most confident. **Least confident** is a good place to start reviewing.
@@ -68,12 +65,7 @@ Filters, search and sort are kept in the URL, so you can share a filtered view.
 
 ## Review items one at a time
 
-Click a row to open it in the item panel. The panel shows the input and output side by side, the label, user feedback, and the event's details. Use **Open in Event Explorer** to see the original event and the run it belongs to.
-
-<figure class="workflow-shot">
-  <a href="/images/workflows/dataset-item-panel.jpg"><img src="/images/workflows/dataset-item-panel.jpg" alt="The item panel shows a Mercedes-Benz photo the model predicted as Nissan at 35%, with numbered label choices above it." width="1536" height="1067" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>Sorted by least confident, the first item is a Mercedes-Benz the model read as a Nissan. Press <kbd>5</kbd> to label it and move to the next item.</figcaption>
-</figure>
+Click a row to open it in the item panel. The panel shows the input and output side by side, the label, user feedback, and the event's details. Use **Open in Event Explorer** to see the original event and its run while the source event is still available.
 
 The panel is built for going through items quickly from the keyboard:
 
@@ -86,7 +78,7 @@ The panel is built for going through items quickly from the keyboard:
 | <kbd>J</kbd> / <kbd>K</kbd> or the arrow keys | Next or previous item |
 | <kbd>Esc</kbd> | Close the panel |
 
-The suggested labels are the most common predictions in the dataset. A label you set replaces the prediction for this item in the dataset and in exports. The original event is not changed, and the panel still shows the prediction next to your label.
+The suggested labels are the most common predictions in the dataset. For classification, accepting the prediction sets it as the reviewed label. Setting a different label records a Fail and saves the correction. The item retains the original prediction alongside the reviewed label. Press <kbd>?</kbd> in the item panel for the shortcuts available for the current item.
 
 Use **Copy link to this item** to send a teammate straight to an item.
 
@@ -101,7 +93,7 @@ For text and chat outputs, the panel asks whether you would accept the response 
 | <kbd>U</kbd> | **Unscorable**, when the item can't be judged either way |
 | <kbd>1</kbd>-<kbd>8</kbd> | Say why: Wrong, Made up, Ignored context, Too long, Truncated, Refused, Bad format, or Bad input |
 
-Under **Ideal answer**, save the response you wanted. **Use response as draft** starts from the model's reply. Ideal answers are kept with the item for later evaluation or training.
+Under **Ideal answer**, save the response you wanted. **Use response as draft** starts from the model's reply. For structured extraction, save expected JSON for **JSON field match**. For audio transcription, save a corrected transcript for the error-rate checks. Marking a transcript **Pass** uses the saved output as its reference.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/dataset-text-review.webp"><img src="/images/workflows/dataset-text-review.webp" alt="Item 1 of 3: the customer asked for a desk lamp they ordered, the assistant said the lookup kept returning the same page, the ideal answer says to stop when search_orders returns no next cursor, and the review is set to Fail." width="853" height="480" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
@@ -110,14 +102,14 @@ Under **Ideal answer**, save the response you wanted. **Use response as draft** 
 
 ## Score a dataset
 
-Open **Analysis** to see a scorecard for each kind of output. It shows how many items were reviewed and the pass rate, or accuracy for classifications, with the counts that passed, failed, or were unscorable. Select a count to filter the items.
+Open **Analysis** to see a scorecard for each kind of output. It shows how many items were reviewed and the pass rate, or accuracy for classifications, with the counts that passed, failed, or were unscorable. Select a count to filter the items. Pass rate and classification accuracy divide passes by the number of items marked Pass or Fail. Unscorable items count toward review coverage but are excluded from the rate. For example, 9 passes, 3 fails, and 2 unscorable items give a 75% pass rate and 14 reviewed items.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/dataset-scorecard.jpg"><img src="/images/workflows/dataset-scorecard.jpg" alt="Order pagination loops dataset with 12 items. The Analysis scorecard for text shows a 75% pass rate from human review, 12 of 12 reviewed, 9 passed and 3 failed, above the reviewed items." width="1440" height="900" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Nine of twelve support replies passed human review. The three failures are the pagination loop.</figcaption>
 </figure>
 
-**Checks** score every item automatically, next to human review. Select **Add check** and pick one that fits your outputs:
+**Checks** score eligible items automatically, alongside human review. Select **Add check** and pick one that fits your outputs:
 
 | Check | Fails an item when |
 | --- | --- |
@@ -125,11 +117,11 @@ Open **Analysis** to see a scorecard for each kind of output. It shows how many 
 | **Valid JSON** | A text output is not a JSON object or array. |
 | **Latency budget** | The call took longer than the budget you set. |
 | **Minimum confidence** | A classification or detection is below the confidence you set. |
-| **Exact match** | A text output differs from the item's expected answer, ignoring case, spaces, and punctuation. |
+| **Exact match** | A text output differs from the item's expected answer, after case folding, removing punctuation, and normalizing whitespace between words. |
 | **JSON field match** | Any field of the expected JSON differs from the output. |
 | **Word error rate** and **Character error rate** | A transcript differs from its reference by more than the maximum rate. |
 
-Checks that compare against a reference use the expected answer, JSON, or transcript saved in the item panel. Items without one show **no reference yet**.
+Checks that compare against a reference use the expected answer, JSON, or transcript saved in the item panel. Items without a required reference show **no reference yet**. A check can also mark an item unscorable when evidence is missing, such as a stop reason for **Output complete** or full output text for **Valid JSON**.
 
 ### Judge chat responses with an LLM
 
@@ -139,20 +131,31 @@ An **LLM judge** scores chat responses against a rubric, using a model through a
 2. Run a **Pilot** first. It compares the judge with recent human Pass and Fail reviews and reports how many it agreed with, with each disagreement listed.
 3. When the agreement looks right, run it on the **Entire dataset** or on **Selected items**. **Estimate cost** shows the number of items and the expected cost first.
 
-Running a judge sends each item's saved input, response, and ideal answer to the provider. Human verdicts stay in WildEdge.
+Use saved text chat or generation items with both an input and a response. Runs accept up to 1,000 items at a time. Items with missing text or requests that exceed the size limit are skipped. Use **Skip scored items** to avoid rescoring items with results.
+
+Running a judge sends the saved input, response, and ideal answer, when present, to the provider. Human verdicts stay in WildEdge.
 
 ## Change many items at once
 
-Select rows with their checkboxes, or use **Select all matching** to select every item that matches the current filters. Then choose **Set label**, **Clear label** or **Remove**. Each change shows a notice with **Undo**.
-
-<figure class="workflow-shot">
-  <a href="/images/workflows/dataset-bulk-actions.jpg"><img src="/images/workflows/dataset-bulk-actions.jpg" alt="25 selected items with Select all 64 matching, Set label, Clear label and Remove above the table." width="1536" height="648" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-</figure>
+Select rows with their checkboxes, or use **Select all matching** to select all items that match your filters within the 1,000-item limit. You can set or clear verdicts, set or clear labels, or remove selected items. Use **Undo** in the confirmation notice to reverse a change.
 
 ## Download or export
 
 | Option | What you get |
 | --- | --- |
-| **Download ZIP** | A metadata file per item plus its input files, prepared in your browser. The dialog shows progress, the file types included and any files that could not be downloaded. Up to 128 MB per ZIP. |
+| **Download ZIP** | A metadata file per item plus its input files, prepared in your browser. The dialog shows progress, the file types included and any files that could not be downloaded. The browser caps the input payload at 128 MiB. |
 | **API access** | A paginated manifest endpoint that returns every item with presigned file URLs, for scripts and training pipelines. |
-| **Export to training** | Sends image inputs and their labels to Edge Impulse. [Track training exports](/datasets-and-training/training). |
+| **Export to training** | Sends input images and their labels to Edge Impulse. [Track training exports](/datasets-and-training/training). |
+
+
+A ZIP can contain partial results if it reaches the size limit or a page fails to load. Check the completion status before using the archive. Look for `_missing_input_files.json` for files that failed to download and `_export_incomplete.json` if a manifest page failed to load.
+
+### Read the manifest
+
+Open **Export → API access** and copy the manifest URL. Sign in with an account that can access the project. While signed in, open a page in your browser to inspect the JSON:
+
+```text
+/api/company/<company>/projects/<project>/datasets/<dataset>/manifest?page=1&page_size=25
+```
+
+The response contains `rows`, `total`, `page`, and `page_size`. Increment `page` until you have read all `total` rows. Rows carry the source event ID, any review fields, and file links where available. Download the files promptly because presigned URLs expire after one hour.

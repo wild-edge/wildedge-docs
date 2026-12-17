@@ -14,9 +14,11 @@ Send a reviewed image dataset to Edge Impulse, then use Training to check which 
 
 ## Export a dataset
 
+If **Training** is missing, your project may need the integration enabled.
+
 1. In **Training**, select **New training project** and enter the API key for your Edge Impulse project. Check that the integration shows **OK**.
-2. Open a ready [dataset with input images](/datasets-and-training/datasets), select **Export to training**, and choose the destination.
-3. Leave **Forced label** blank to use the dataset’s labels, including any row-level overrides. Enter a label to apply it to every image in this export.
+2. Open a ready [dataset with input images](/datasets-and-training/datasets), select **Export → Export to training**, and choose the destination.
+3. Choose how images will be labelled. By default, every input image needs a label set by a person. Select **Use model predictions for unlabelled items** to fall back to the top prediction where no human label exists. Any image still missing a label blocks the export. To apply one label to every image in this job, enter a **Forced label**. This leaves the dataset labels unchanged.
 
 ## Verify the export
 

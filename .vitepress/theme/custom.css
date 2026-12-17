@@ -433,3 +433,38 @@
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-default-soft);
 }
+
+.vp-doc .dataset-example {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  overflow: hidden;
+  margin: 24px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc .dataset-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.vp-doc .dataset-example figcaption {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  line-height: 1.5;
+}
+
+.vp-doc .dataset-example figcaption span {
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+@media (max-width: 550px) {
+  .vp-doc .dataset-example {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

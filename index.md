@@ -1,19 +1,19 @@
 ---
 title: Get started with WildEdge
-description: Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate production behavior, build datasets, and evaluate model outputs with code checks, LLM judges, or human reviewers.
+description: Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate production behavior, build datasets, and score saved outputs with code checks, LLM judges, or human reviewers.
 ---
 
 <div class="docs-intro">
 
 # Get started with WildEdge
 
-Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate production behavior, build datasets, and evaluate model outputs with code checks, LLM judges, or human reviewers.
+Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate production behavior, build datasets, and score saved outputs with code checks, LLM judges, or human reviewers.
 
 </div>
 
 - **Try a Python quickstart** for [an on-device model](/quickstart/on-device) or [a cloud API call](/quickstart/cloud).
 - **Set up telemetry** with a [WildEdge SDK](/setup/sdk), [OpenTelemetry](/setup/opentelemetry) or an [LLM gateway](/llm-gateways).
-- **[Explore the demo](https://wildedge.dev/demo/)** with sample events, traces, and dashboards.
+- **[Explore the demo](https://wildedge.dev/demo/)** with sample events, traces, and dashboards. For a hands-on example, [walk through your first dataset](/datasets-and-training/first-dataset).
 
 ## Where your inference data goes {#how-wildedge-works}
 
