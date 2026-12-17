@@ -186,6 +186,7 @@
 .we-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; row-gap: 0; }
 /* lanes share the row tracks, so boxes on the same row get the same height */
 .we-lane { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.we-down + .we-node { align-self: start; }
 .vp-doc a.we-node { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg); color: var(--vp-c-text-1); text-decoration: none; transition: border-color .15s, transform .15s; }
 .vp-doc a.we-node:hover { border-color: var(--we-accent-border); transform: translateY(-1px); }
 .we-node strong { font-size: 14px; line-height: 1.35; }
@@ -212,6 +213,14 @@
 .we-fan::before { top: 0; height: 15px; }
 .we-fan::after { content: ""; position: absolute; left: calc((100% - 20px) / 6); right: calc((100% - 20px) / 6); top: 13px; height: 2px; background: var(--we-line); }
 .we-fan i::before { content: ""; position: absolute; left: 50%; top: 13px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--we-line); }
+/* Both outcomes branch from Datasets, even in a narrow lane. */
+.we-outcomes { position: relative; grid-row: 3; }
+.we-outcomes::before { content: ""; position: absolute; top: -22px; left: 6px; right: calc(50% - 1px); height: 12px; box-sizing: border-box; border: solid var(--we-line); border-width: 0 2px 2px 0; }
+.we-outcomes > a { position: relative; margin-left: 18px; }
+.we-outcomes > a + a { margin-top: 10px; }
+.we-outcomes > a::before { content: ""; position: absolute; left: -13px; top: -13px; bottom: 50%; width: 11px; border: solid var(--we-line); border-width: 0 0 2px 2px; }
+.we-outcomes > a:first-child::before { top: -13px; bottom: -13px; border-bottom: 0; }
+.we-outcomes > a:first-child::after { content: ""; position: absolute; left: -13px; bottom: 50%; height: 2px; width: 13px; background: var(--we-line); }
 .we-down { position: relative; height: 22px; }
 .we-down::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 6px; width: 2px; margin-left: -1px; background: var(--we-line); }
 .we-fan i::after, .we-down::after { content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -5px; border: 5px solid transparent; border-top: 6px solid var(--we-line); border-bottom: 0; }

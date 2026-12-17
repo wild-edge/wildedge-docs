@@ -1,13 +1,13 @@
 ---
 title: Get started with WildEdge
-description: Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate events and traces in WildEdge or with your AI agent.
+description: Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate production behavior, build datasets, and evaluate model outputs with code checks, LLM judges, or human reviewers.
 ---
 
 <div class="docs-intro">
 
 # Get started with WildEdge
 
-Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate events and traces in WildEdge or with your AI agent.
+Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway. Investigate production behavior, build datasets, and evaluate model outputs with code checks, LLM judges, or human reviewers.
 
 </div>
 
