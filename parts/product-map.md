@@ -1,5 +1,5 @@
 <div class="we-map-fit">
-<div class="we-map" role="figure" aria-label="WildEdge data flow: the WildEdge SDK, an OpenTelemetry SDK in your app, or an LLM gateway sends events to your project. You use events as runs and traces, SQL charts and dashboards, and datasets you export for training. Your AI agent works across all of it over MCP.">
+<div class="we-map" role="figure" aria-label="WildEdge data flow: the WildEdge SDK, an OpenTelemetry SDK in your app, or an LLM gateway sends events to your project. You use events as runs and traces, SQL charts and dashboards, and datasets. Evaluate dataset outputs with code checks, an LLM judge, or human review, or export datasets for training. Your AI agent works across all of it over MCP.">
 <div class="we-step"><span>01</span> Collect</div>
 <div class="we-row we-row-3">
 <a class="we-node" href="/setup/sdk"><strong>WildEdge SDK</strong><span>Python, Swift, Kotlin, with no dependencies. On-device and cloud model calls, with device context.</span></a>
@@ -23,9 +23,11 @@
 <a class="we-node" href="/monitoring/dashboards.html"><strong>Dashboards</strong><span>Related charts in one time window.</span></a>
 </div>
 <div class="we-lane">
-<a class="we-node" href="/datasets-and-training/datasets.html"><strong>Datasets</strong><span>Curated events with their captured inputs and outputs.</span></a>
-<div class="we-down" aria-hidden="true"></div>
-<a class="we-node we-node-out" href="/datasets-and-training/training.html"><strong>Training export</strong><span>Training vendor of choice</span></a>
+<a class="we-node" href="/datasets-and-training/datasets.html"><strong>Datasets</strong><span>Curate captured inputs and outputs.</span></a>
+<div class="we-outcomes">
+<a class="we-node" href="/datasets-and-training/datasets.html#score-a-dataset"><strong>Evaluation</strong><span>Code checks, LLM judge, human review</span></a>
+<a class="we-node we-node-out" href="/datasets-and-training/training.html"><strong>Training export</strong><span>Send images to Edge Impulse.</span></a>
+</div>
 </div>
 </div>
 <div></div>
