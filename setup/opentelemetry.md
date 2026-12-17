@@ -11,7 +11,7 @@ If your app already uses OpenTelemetry, send its GenAI traces to WildEdge. For o
 
 **Choose one source per model call.** If your app and gateway both export the same call, WildEdge can record it twice. See [SDK and gateway together](/setup/sdk-and-gateway).
 
-**Check content capture before exporting.** WildEdge stores prompt and response text from exported GenAI messages as summaries. To omit that text, disable content capture in your instrumentation.
+**Check content capture before exporting.** WildEdge stores prompt and response text from exported GenAI messages as summaries. To omit that text, disable content capture in your instrumentation. WildEdge applies [ingest redaction](/what-we-collect#ingest-redaction) to the summaries it stores.
 
 **Using Anthropic in Python?** The tested Anthropic Python SDK emits its own spans. Adding `opentelemetry-instrumentation-genai-anthropic` can record each call twice.
 
