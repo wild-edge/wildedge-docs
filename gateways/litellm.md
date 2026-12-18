@@ -66,7 +66,7 @@ In your app, send `agent_id`, `agent_name` or both in `metadata`:
 {
   "model": "<model name>",
   "messages": [{"role": "user", "content": "What's the weather in Riga?"}],
-  "metadata": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}
+  "metadata": {"agent_id": "weather-agent", "agent_name": "Weather agent"}
 }
 ```
 
@@ -76,12 +76,12 @@ With the OpenAI Python SDK, pass it in `extra_body`:
 client.chat.completions.create(
     model="<model name>",
     messages=messages,
-    extra_body={"metadata": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}},
+    extra_body={"metadata": {"agent_id": "weather-agent", "agent_name": "Weather agent"}},
 )
 ```
 
 - `agent_id` becomes the event's agent. Without it, `agent_name` is used.
-- Keep the value the same for every call the agent makes, for example its name or version. A new ID per run shows each run as a separate agent.
+- Use a short, readable ID that stays the same for every call the agent makes, such as `weather-agent`. WildEdge shows it and filters by it. A new ID per run shows each run as a separate agent, and a version in the ID starts a new agent with each release.
 - Without the proxy setting, LiteLLM drops these keys from the export.
 - Session IDs, from `litellm_session_id` or the `x-litellm-session-id` header, aren't stored yet.
 
