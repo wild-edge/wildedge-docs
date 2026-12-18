@@ -45,7 +45,7 @@ Use a built-in function when you can specify an exact rule. These checks run wit
 | **Length check** | The output contains fewer than 1,000 characters. |
 | **Latency budget** | The recorded duration is at or below your limit in milliseconds. |
 
-For a summary endpoint, even `{"title":"Library news"}` passes **Valid JSON**. To require a nonempty `summary` string, choose **JSON schema check** and paste this into **JSON Schema (draft 7)**.
+For a summary endpoint, even `{"title":"Library news"}` passes **Valid JSON**. To require a nonempty `summary` string, choose **JSON schema check** and paste this into **JSON Schema (Draft 2020-12)**.
 
 ```json
 {
