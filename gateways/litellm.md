@@ -48,11 +48,49 @@ Use your proxy's address, one of your LiteLLM keys and a model name from your Li
 
 Open **Events** in WildEdge. Events appear within a few minutes. You should see an inference event for the provider model that served the request. It carries the request's token counts and latency.
 
+## Name the agent
+
+LiteLLM doesn't know which agent in your app sent a request. To group calls by agent in WildEdge, the proxy has to export two keys from the request's `metadata`, and your app has to send them.
+
+On the proxy, add the keys to `LITELLM_OTEL_BAGGAGE_METADATA_KEYS`, then restart it:
+
+```sh
+export LITELLM_OTEL_BAGGAGE_METADATA_KEYS=user_api_key_org_id,user_api_key_user_id,user_api_key_alias,user_api_key_end_user_id,requester_ip_address,requester_metadata.agent_id,requester_metadata.agent_name
+```
+
+Setting the variable replaces LiteLLM's default list. The first five keys are those defaults. Keep them if you rely on them elsewhere.
+
+In your app, send `agent_id`, `agent_name` or both in `metadata`:
+
+```json
+{
+  "model": "<model name>",
+  "messages": [{"role": "user", "content": "What's the weather in Riga?"}],
+  "metadata": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}
+}
+```
+
+With the OpenAI Python SDK, pass it in `extra_body`:
+
+```python
+client.chat.completions.create(
+    model="<model name>",
+    messages=messages,
+    extra_body={"metadata": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}},
+)
+```
+
+- `agent_id` becomes the event's agent. Without it, `agent_name` is used.
+- Keep the value the same for every call the agent makes, for example its name or version. A new ID per run shows each run as a separate agent.
+- Without the proxy setting, LiteLLM drops these keys from the export.
+- Session IDs, from `litellm_session_id` or the `x-litellm-session-id` header, aren't stored yet.
+
 ## What you get
 
 - `gateway` is `litellm`, and `model_provider` is the provider that served the call, for example `openai`.
 - `requested_model_id` is the model name your app sent, and `model_name` is the provider model LiteLLM routed it to.
 - `request_id` is LiteLLM's call ID. A failed attempt and its fallback share it.
+- `agent_id` is the agent your app names in the request's `metadata`. See [Name the agent](#name-the-agent).
 - `reported_cost_amount` is LiteLLM's estimate from its price list, in USD, so `reported_cost_is_estimated` is `true`. Models missing from the price list and failed calls have no cost.
 - When the provider doesn't report usage, LiteLLM exports zero tokens. WildEdge records these token counts as unknown, not as zero.
 - A stream your app cancels is recorded as failed, with error code `STREAM_CANCELLED` and no token counts.

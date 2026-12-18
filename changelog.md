@@ -40,6 +40,7 @@ description: What has changed recently
 - Connect your coding agent from the app: the [Connect agent](/connect-agent#connect-from-wildedge) dialog creates a token, gives the setup command for Claude Code, Codex, Cursor, Gemini CLI or Claude and ChatGPT, and shows when the agent has connected.
 - Project Settings has an [Add an integration](/administration/projects#add-another-integration) card for connecting another app or gateway after the first event.
 - Company admins can add OpenAI and OpenRouter LLM integrations under company **Settings**, for the AI Assistant and the LLM judge.
+- Calls through a gateway can name the agent that sent them: in the request's `trace` object for [OpenRouter](/gateways/openrouter#name-the-agent), in `metadata` for [LiteLLM](/gateways/litellm#name-the-agent), and as body fields for [Bifrost](/gateways/bifrost#name-the-agent).
 - The Gateways page shows the response cache hit rate.
 - The company project list is sorted by most recent event.
 
