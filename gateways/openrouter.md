@@ -34,12 +34,42 @@ OpenRouter sends traces with its Broadcast feature. You set it up in the OpenRou
 
 Send one request through OpenRouter with the API key you use in your app. Open **Events** in WildEdge. Events appear within a few minutes, one inference event for that request.
 
+## Name the agent
+
+OpenRouter doesn't know which agent in your app sent a request. To group calls by agent in WildEdge, add `agent_id`, `agent_name` or both to the request's `trace` object:
+
+```json
+{
+  "model": "openai/gpt-4o-mini",
+  "messages": [{"role": "user", "content": "What's the weather in Riga?"}],
+  "trace": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}
+}
+```
+
+With the OpenAI Python SDK, pass it in `extra_body`:
+
+```python
+client.chat.completions.create(
+    model="openai/gpt-4o-mini",
+    messages=messages,
+    extra_body={"trace": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}},
+)
+```
+
+- `agent_id` becomes the event's agent. Without it, `agent_name` is used.
+- Keep the value the same for every call the agent makes, for example its name or version. A new ID per run shows each run as a separate agent.
+- Set it on each request. OpenRouter doesn't carry it from one request to the next.
+- Keys in OpenAI's top-level `metadata` field aren't read as the agent. Use `trace`.
+- `trace.trace_name` names the trace in OpenRouter. WildEdge doesn't read it as the agent.
+- `session_id` and `user` aren't stored yet.
+
 ## What you get
 
 - `gateway` and `model_provider` are both `openrouter`, because OpenRouter is the API you call and pay. The provider that served the call, for example `azure`, isn't a column yet.
 - `model_name` is OpenRouter's model ID, for example `openai/gpt-4o-mini`.
 - `reported_cost_amount` is what OpenRouter charged, in USD, so `reported_cost_is_estimated` is `false`. A stream your app cancels is charged, and its event is marked as failed.
 - `request_id` is OpenRouter's generation ID, the one shown in its activity log.
+- `agent_id` is the agent you name in the request's `trace` object. See [Name the agent](#name-the-agent).
 - Time to first token is recorded on every call, streamed or not. It's how long the model took to start answering, measured by OpenRouter.
 
 See [Query gateway events](/llm-gateways#query-gateway-events) for the columns and an example query.
