@@ -42,7 +42,7 @@ OpenRouter doesn't know which agent in your app sent a request. To group calls b
 {
   "model": "openai/gpt-4o-mini",
   "messages": [{"role": "user", "content": "What's the weather in Riga?"}],
-  "trace": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}
+  "trace": {"agent_id": "weather-agent", "agent_name": "Weather agent"}
 }
 ```
 
@@ -52,12 +52,12 @@ With the OpenAI Python SDK, pass it in `extra_body`:
 client.chat.completions.create(
     model="openai/gpt-4o-mini",
     messages=messages,
-    extra_body={"trace": {"agent_id": "weather-agent-v2", "agent_name": "weather-agent"}},
+    extra_body={"trace": {"agent_id": "weather-agent", "agent_name": "Weather agent"}},
 )
 ```
 
 - `agent_id` becomes the event's agent. Without it, `agent_name` is used.
-- Keep the value the same for every call the agent makes, for example its name or version. A new ID per run shows each run as a separate agent.
+- Use a short, readable ID that stays the same for every call the agent makes, such as `weather-agent`. WildEdge shows it and filters by it. A new ID per run shows each run as a separate agent, and a version in the ID starts a new agent with each release.
 - Set it on each request. OpenRouter doesn't carry it from one request to the next.
 - Keys in OpenAI's top-level `metadata` field aren't read as the agent. Use `trace`.
 - `trace.trace_name` names the trace in OpenRouter. WildEdge doesn't read it as the agent.
