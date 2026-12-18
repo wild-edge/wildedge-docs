@@ -252,6 +252,13 @@
 .we-map-fit { container-type: inline-size; overflow-x: auto; }
 @container (max-width: 599px) {
   .we-map { width: 600px; box-sizing: border-box; zoom: tan(atan2(100cqw, 600px)); }
+  /* Stack the three checks so their scores stay legible on phones. */
+  .we-map.we-evaluation { width: auto; zoom: 1; grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .we-evaluation .we-step { padding: 0 0 6px; }
+  .we-evaluation .we-step span { display: inline; }
+  .we-evaluation .we-row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .we-evaluation :is(.we-fan, .we-merge) { height: 22px; margin-block: 4px; }
+  .we-evaluation .we-fan::after, .we-evaluation .we-merge::before, .we-evaluation i:not(:nth-child(2)) { visibility: hidden; }
 }
 
 /* Top bar: a wide search pill centered between the logo and the nav links */

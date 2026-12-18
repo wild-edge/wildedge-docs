@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="506" viewBox="0 0 544 400" role="img" aria-labelledby="title description">
+  <title id="title">Six criterion scores for the library summary</title>
+  <desc id="description">Only date accuracy fails. That gives factuality 40 out of 100. Language quality and response format each earn 100 out of 100.</desc>
+  <style>
+    text { font: 17px Arial, sans-serif; fill: #192f48; }
+    .label { font-size: 13px; font-weight: bold; letter-spacing: .6px; fill: #516681; }
+    .rating { text-anchor: middle; font-weight: bold; fill: #00644f; }
+    .score { text-anchor: end; font-weight: bold; }
+    .failed { fill: #ad3241; }
+    .rubric { text-anchor: middle; font-weight: bold; fill: white; }
+    .total { font-size: 24px; }
+  </style>
+  <defs>
+    <g id="pair">
+      <rect width="303" height="104" rx="10" stroke="#c4d2e0" fill="white"/>
+      <path d="M12 52H291" stroke="#d8e2eb"/>
+      <path d="M303 26H314Q322 26 322 34V36Q322 44 330 44H339M303 78H314Q322 78 322 70V68Q322 60 330 60H339" stroke="#8296aa" stroke-width="2" fill="none"/>
+      <path d="M338 39l7 5-7 5zM338 55l7 5-7 5z" fill="#8296aa"/>
+      <rect x="347" y="10" width="169" height="84" rx="11" fill="#024079"/>
+    </g>
+  </defs>
+  <rect width="544" height="400" rx="12" fill="#f3f7fb"/>
+  <text class="label" x="26" y="29">CRITERION</text>
+  <text class="label" x="193" y="29" text-anchor="middle">RATING</text>
+  <text class="label" x="303" y="29" text-anchor="end">SCORE</text>
+  <text class="label" x="445" y="29" text-anchor="middle">RUBRIC SCORE</text>
+  <g transform="translate(14 44)">
+    <use href="#pair"/>
+    <text x="12" y="32">Clarity</text>
+    <text class="rating" x="179" y="32">True</text>
+    <text class="score" x="289" y="32">100/100</text>
+    <text x="12" y="84">Grammar</text>
+    <text class="rating" x="179" y="84">True</text>
+    <text class="score" x="289" y="84">100/100</text>
+    <text class="rubric" x="431" y="42">Language quality</text>
+    <text class="rubric total" x="431" y="76">100/100</text>
+  </g>
+  <g transform="translate(14 162)">
+    <use href="#pair"/>
+    <text x="12" y="32">Date accuracy</text>
+    <text class="rating failed" x="179" y="32">False</text>
+    <text class="score failed" x="289" y="32">0/100</text>
+    <text x="12" y="84">Main event</text>
+    <text class="rating" x="179" y="84">True</text>
+    <text class="score" x="289" y="84">100/100</text>
+    <text class="rubric" x="431" y="42">Factuality</text>
+    <text class="rubric total" x="431" y="76">40/100</text>
+  </g>
+  <g transform="translate(14 280)">
+    <use href="#pair"/>
+    <text x="12" y="32">Valid JSON</text>
+    <text class="rating" x="179" y="32">True</text>
+    <text class="score" x="289" y="32">100/100</text>
+    <text x="12" y="84">Length check</text>
+    <text class="rating" x="179" y="84">True</text>
+    <text class="score" x="289" y="84">100/100</text>
+    <text class="rubric" x="431" y="42">Response format</text>
+    <text class="rubric total" x="431" y="76">100/100</text>
+  </g>
+</svg>
