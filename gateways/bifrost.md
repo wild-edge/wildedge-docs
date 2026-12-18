@@ -54,6 +54,35 @@ Use your Bifrost address and a provider and model you configured in it.
 
 Open **Events** in WildEdge. Events appear within a few minutes, one inference event per provider attempt.
 
+## Name the agent
+
+Bifrost doesn't know which agent in your app sent a request. To group calls by agent in WildEdge, add `gen_ai.agent.id`, `gen_ai.agent.name` or both as top-level fields in the request body:
+
+```json
+{
+  "model": "openai/gpt-4o-mini",
+  "messages": [{"role": "user", "content": "What's the weather in Riga?"}],
+  "gen_ai.agent.id": "weather-agent-v2",
+  "gen_ai.agent.name": "weather-agent"
+}
+```
+
+With the OpenAI Python SDK, pass them in `extra_body`:
+
+```python
+client.chat.completions.create(
+    model="openai/gpt-4o-mini",
+    messages=messages,
+    extra_body={"gen_ai.agent.id": "weather-agent-v2", "gen_ai.agent.name": "weather-agent"},
+)
+```
+
+- `gen_ai.agent.id` becomes the event's agent. Without it, `gen_ai.agent.name` is used.
+- Keep the value the same for every call the agent makes, for example its name or version. A new ID per run shows each run as a separate agent.
+- Bifrost exports extra body fields with the trace and doesn't send them to the provider. Bifrost doesn't document this. It was checked on v2.5.1, with content logging on and off.
+- `user`, `metadata` and the `x-bf-agent-correlation-id` header don't reach the export.
+- Session IDs from the `x-bf-session-id` header aren't stored yet.
+
 ## What you get
 
 - `gateway` is `bifrost`, and `model_provider` is the provider that served the attempt, for example `openai`.
@@ -61,6 +90,7 @@ Open **Events** in WildEdge. Events appear within a few minutes, one inference e
 - `reported_cost_amount` is Bifrost's estimate from its price table, in USD, so `reported_cost_is_estimated` is `true`. Bifrost reports a cost of 0 for models missing from that table, and no cost for failed calls. WildEdge records both as unknown.
 - Failed attempts record the provider's HTTP status and error code, for example a `429` when the provider rate limits.
 - Time to first token is recorded on streamed calls.
+- `agent_id` is the agent your app names in the request body. See [Name the agent](#name-the-agent).
 - MCP tool calls, from Agent Mode, `/v1/mcp/tool/execute` or the `/mcp` gateway, appear in the trace as tool spans.
 
 See [Query gateway events](/llm-gateways#query-gateway-events) for the columns and an example query.
