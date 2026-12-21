@@ -33,8 +33,10 @@ At **5%**, expect about 50 evaluations per 1,000 eligible events. The actual cou
   <figcaption>News Reader evaluates all four eligible events. The demo resamples the same events when you change the percentage. In your project, changes apply to new events.</figcaption>
 </figure>
 
-::: warning Estimate judge costs before enabling sampling
-At 5% sampling, 1,000 eligible events and two different LLM criteria can generate about 100 judge requests. Each request sends the captured input and output to your provider and may incur a charge. Built-in functions make no LLM calls.
+::: warning Consider additional LLM judge costs before enabling sampling
+When you use an LLM as a judge, WildEdge sends the captured input and output to your provider for each judging request. Your provider may charge for each request in addition to the original model call.
+
+For example, at 5% sampling, WildEdge selects about 50 of every 1,000 eligible events. Two different LLM criteria per event can generate about 100 additional requests. Built-in functions make no LLM calls.
 :::
 
 ## Read scores over time
