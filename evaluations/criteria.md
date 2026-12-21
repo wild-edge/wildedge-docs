@@ -57,14 +57,16 @@ For a summary endpoint, even `{"title":"Library news"}` passes **Valid JSON**. T
 }
 ```
 
+Use a self-contained schema. The editor rejects references such as `$ref`, regular expressions such as `pattern` and `patternProperties`, and asynchronous schemas.
+
 Set **Preferred** to **True** to reward a match. If a check needs metadata the event lacks, such as a stop reason, the result is **Not scorable**.
 
 ## LLM as judge
 
-Use an LLM for questions that depend on meaning, such as factuality, vulgarity, or language style. In company **Settings → LLM integrations**, use **Add integration** to connect OpenRouter if needed. When creating the criterion, choose an active **LLM integration** and the **Model** that will judge the response.
+Use an LLM for questions that depend on meaning, such as factuality, vulgarity, or language style. In company **Settings → LLM integrations**, use **Add integration** to connect OpenRouter if needed. When creating the criterion, choose an active **LLM integration** and the **Model** that will judge the response. The list includes only models that support structured outputs.
 
 ::: warning Provider charges and data sharing
-WildEdge sends the captured input and output to your selected provider. Each judging request can incur additional LLM charges. Set a [daily call limit](/evaluations/live-evals#configure-sampling) before running the judge.
+WildEdge sends the captured input and output to your selected provider. Each judging request can incur additional LLM charges. [Start with a low sampling rate](/evaluations/live-evals#configure-sampling) to control the number of requests.
 :::
 
 Your instructions and scale form part of the judge’s system prompt. WildEdge sends the input and output separately and asks for a rating with a short explanation grounded in the event. If the captured input or output appears truncated, WildEdge skips the LLM call and marks the result **Not scorable**.
@@ -100,3 +102,9 @@ Here’s how the judge would apply these instructions to a request for a library
 > The summary says the library reopens on 21 May, but the article says 12 May.
 
 This check measures agreement with the supplied article. It cannot establish whether the article itself is accurate. [See how the date error affects the rubric score](/evaluations/overview#how-an-event-gets-a-score).
+
+## Archive or restore a criterion
+
+In **Live Evals → Criteria**, select **Archive** and confirm. If an active rubric uses the criterion, [archive that rubric](/evaluations/rubrics#archive-or-restore-a-rubric) first. This applies even if monitoring is off.
+
+Archived criteria keep their past ratings. To use one again, choose **Show archived** and select **Unarchive**.

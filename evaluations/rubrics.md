@@ -11,9 +11,9 @@ Suppose you ask a model to summarize a library announcement in JSON. The announc
 
 You can use three rubrics to score the same response.
 
-- **Language quality** — Is the summary clear and grammatically correct?
-- **Factuality** — Does it describe the right event and give the correct date?
-- **Response format** — Is the output valid JSON under 1,000 characters?
+- **Language quality** - Is the summary clear and grammatically correct?
+- **Factuality** - Does it describe the right event and give the correct date?
+- **Response format** - Is the output valid JSON under 1,000 characters?
 
 Each rubric gives you a separate score. The wrong date lowers **Factuality** without affecting **Language quality** or **Response format**.
 
@@ -47,10 +47,18 @@ The effective weight is the weight you entered divided by the sum of all weights
 | Main event | 0.6 | 40% | 100 | 40 |
 | **Factuality** | **1.5** | **100%** | | **40/100** |
 
-WildEdge converts each rating to a 0–100 score, with higher scores closer to the preferred result. For example, a vulgarity rating of 8 on a 0–10 scale becomes 20/100 when **Lower** is preferred. Each score contributes its effective share to the total.
+WildEdge converts each rating to a 0-100 score, with higher scores closer to the preferred result. For example, a vulgarity rating of 8 on a 0-10 scale becomes 20/100 when **Lower** is preferred. Each score contributes its effective share to the total.
 
 A missing rating for a criterion with a positive weight leaves the rubric score unavailable. A zero-weight criterion still runs and can incur LLM charges, but contributes no points.
 
 ## Adjust weights
 
 Open **Rubrics → Adjust weights**, update the values, and select **Save weights**. WildEdge recalculates historical scores using the original ratings without calling the judges again. To add or remove a criterion, create a new rubric.
+
+## Archive or restore a rubric
+
+To stop scoring new events but keep the rubric in the active list, clear **Monitor in Live Evals**. To remove it from the active list, open **Live Evals → Rubrics** and select **Archive** or **Archive and stop monitoring**. Archiving the last monitored rubric sets sampling to **0%**.
+
+Archived rubrics disappear from the chart and score columns. Open a previously evaluated event to see its past scores.
+
+To restore a rubric, choose **Show archived** and select **Unarchive**. Restore any [archived criteria](/evaluations/criteria#archive-or-restore-a-criterion) it uses first. Turn **Monitor in Live Evals** back on and check the [sampling rate](/evaluations/live-evals#configure-sampling).

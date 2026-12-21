@@ -26,7 +26,7 @@ Use Events to find a slow inference, investigate a failure, or check what a mode
 </figure>
 
 - **Input and Output** show captured content when available. Use **Raw** to inspect the underlying value, or expand **Attachments** for a captured image.
-- **[Evaluate now](/evaluations/manual-evaluations)** runs the project’s monitored rubrics on an eligible gateway response. Company admins can start an evaluation even when sampling is paused.
+- **[Evaluate now](/evaluations/manual-evaluations)** runs the project’s monitored rubrics on an [eligible inference event](/evaluations/live-evals#what-gets-sampled). Company admins can start an evaluation even when sampling is paused.
 - **Only this session** narrows Events to calls that share the selected event’s session ID.
 - **View run trace** opens the associated run so you can compare this call with the other steps.
 

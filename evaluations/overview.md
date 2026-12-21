@@ -1,6 +1,6 @@
 ---
 title: Evaluations
-description: Monitor the quality of gateway responses with project criteria and weighted rubrics. Score a single event or sample incoming traffic.
+description: Score model outputs with project criteria and weighted rubrics. Evaluate one inference event or sample incoming events.
 ---
 
 # Evaluations
@@ -9,35 +9,35 @@ Use **Evaluations** to check whether your model’s responses meet your quality 
 
 With [Live Evals](/evaluations/live-evals), you choose what percentage of incoming events to evaluate. At **5%** sampling, WildEdge scores about 50 out of every 1,000 eligible events. You can track quality trends without evaluating every request.
 
+[Try the News Reader demo](https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168). Open the library summary that scored 0 for **Sticking to the truth**. Compare the date in the article with the date in the on-device model’s summary. The demo uses simulated ratings and makes no model calls.
+
 ## What does a criterion check?
 
-An [LLM gateway](/llm-gateways) can capture both the **input** sent to the model and the **output** it returns in an [inference event](/monitoring/events). A criterion checks one aspect of that output. Some criteria use only the output. Others compare the output with the input.
+An [inference event](/monitoring/events) can record the **input** sent to a model and the **output** it returned. A criterion checks one aspect of the event. For example, a format check needs only the output, while a factuality check compares a summary with the original text.
 
-[Live Evals](/evaluations/live-evals#what-gets-sampled) still requires both fields. If you use an [LLM judge](/evaluations/criteria#llm-as-judge), WildEdge sends both fields to the provider.
+[Live Evals](/evaluations/live-evals#what-gets-sampled) requires both fields even when a check uses only one. If you use an [LLM judge](/evaluations/criteria#llm-as-judge), WildEdge sends both fields to the provider.
 
 ### Sentiment analysis
 
-Classify the tone of the response as **positive**, **neutral**, or **negative**.
+Use the output alone to classify the tone of the response as **positive**, **neutral**, or **negative**.
 
-- **Input:** - *(input is not relevant in this case)*
-- **Output** — “That is a lovely image.”
-- **Rating** — **Positive**. The word “lovely” expresses approval.
+- **Output** - “That is a lovely image.”
+- **Rating** - **Positive**. The word “lovely” expresses approval.
 
 ### Sticking to the facts
 
 Compare the summary with the original announcement. The judge needs the input to verify the date and the invitation.
 
-- **Input required** — “Summarize this announcement. The library’s grand opening is on 21 May 2026. VIP guests are invited.”
-- **Output** — “The library opens on 21.05.2026. VIPs are invited.”
-- **Rating** — **Pass**. The date appears in a different format, but it still means 21 May 2026. The summary also preserves the invitation.
+- **Input** - “Summarize this announcement. The library’s grand opening is on 21 May 2026. VIP guests are invited.”
+- **Output** - “The library opens on 21.05.2026. VIPs are invited.”
+- **Rating** - **Pass**. The date appears in a different format, but it still means 21 May 2026. The summary also preserves the invitation.
 
 ### JSON validity
 
 Use the [**Valid JSON** built-in function](/evaluations/criteria#built-in-functions) to check whether the response parses as a JSON object or array.
 
-- **Input:** - *(input is not relevant in this case)*
-- **Output** — `{"summary":"The library opens on 21 May 2026."}`
-- **Rating** — **Pass**. The response is a valid JSON object.
+- **Output** - `{"summary":"The library opens on 21 May 2026."}`
+- **Rating** - **Pass**. The response is a valid JSON object.
 
 A trailing comma would make the same response fail, as in `{"summary":"The library opens on 21 May 2026.",}`.
 
@@ -84,7 +84,7 @@ The **Date accuracy** check compares the reopening date with the source article.
 
 The wrong date affects only **Factuality**. The sentence is clear and grammatical, and the response is a valid JSON object under 1,000 characters. **Language quality** and **Response format** therefore each score **100/100**.
 
-In [Live Evals](/evaluations/live-evals#inspect-an-event), select the event to read each judge’s explanation alongside the original input and output.
+In [Live Evals](/evaluations/live-evals#inspect-an-event), select the event to read the judge’s explanation alongside the original input and output.
 
 ## Start with one event
 

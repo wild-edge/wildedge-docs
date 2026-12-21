@@ -1,11 +1,11 @@
 ---
 title: Live Evals
-description: Sample incoming gateway events, monitor rolling rubric scores over time, and inspect the responses behind unusual scores.
+description: Sample incoming inference events, track rubric scores over time, and inspect the model outputs behind unusual scores.
 ---
 
 # Live Evals
 
-Use **Live Evals** to monitor the quality of incoming gateway responses. Choose which [rubrics](/evaluations/rubrics) to run and what percentage of traffic to check. WildEdge scores selected events in the background as traffic arrives.
+Use **Live Evals** to monitor the quality of model outputs as events arrive in your project. Choose which [rubrics](/evaluations/rubrics) to run and what percentage of eligible events to sample. WildEdge scores each selected event in the background.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/eval-overview.jpg"><img src="/images/workflows/eval-overview.jpg" alt="Live Evals showing rolling averages above the event list, with separate columns for Answer quality and Language safety" width="1629" height="867" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
@@ -14,7 +14,9 @@ Use **Live Evals** to monitor the quality of incoming gateway responses. Choose 
 
 ## What gets sampled?
 
-The sample is the subset of eligible events WildEdge selects for evaluation. An eligible event records a model call through an [LLM gateway](/llm-gateways) with both **input** and **output** text. Cache hits, requests with missing text, and parent spans that group provider attempts are excluded.
+Live Evals checks individual [inference events](/monitoring/events) with both **input** and **output** text. It skips cache hits, events with missing or blank text, and parent spans that group multiple attempts.
+
+To check whether an event qualifies for sampling or **Evaluate now**, inspect its [event fields](/telemetry#event-envelope). Both currently require an event ID, a timestamp, `span_role` set to `provider_attempt`, and a nonempty `gateway` field.
 
 At **5%**, expect about 50 evaluations per 1,000 eligible events. The actual count varies. Each selected event runs through all monitored rubrics, so you can compare their scores on the same responses.
 
@@ -23,16 +25,16 @@ At **5%**, expect about 50 evaluations per 1,000 eligible events. The actual cou
 1. Open your project’s **Live Evals → Events** tab. Select **Configure sampling** during setup or the **Sampling** button showing the current percentage.
 2. Under **Rubrics to monitor**, choose the rubrics to run.
 3. Set **Percentage of eligible events**. Start with **5%** for a sample, use **100%** for every eligible event, or set **0%** to pause automatic sampling and [evaluate events manually](/evaluations/manual-evaluations).
-4. If any selected criterion uses an LLM, set **Daily LLM judge calls** above zero and check that its integration is active.
+4. If a criterion uses an LLM judge, check that its OpenRouter integration is active.
 5. Select **Apply**. Changes apply to new events. Increasing the percentage won’t score past traffic.
 
-::: warning The daily limit counts calls
-One event with two different LLM criteria can use two calls. Your provider can charge for each request. The project limit covers automatic and manual evaluations and resets at midnight UTC. A limit of **0** blocks new LLM calls. Built-in functions use no LLM calls.
+::: warning Estimate judge costs before enabling sampling
+At 5% sampling, 1,000 eligible events and two different LLM criteria can generate about 100 judge requests. Each request sends the captured input and output to your provider and may incur a charge. Built-in functions make no LLM calls.
 :::
 
 ## Read scores over time
 
-Open **Live Evals → Events** and choose **6h**, **24h**, **7d**, or **30d**. The chart at the top plots event time on the horizontal axis and score on the vertical axis. The counts above the plot show how many eligible events were sampled and how many evaluations you started manually.
+Open **Live Evals → Events** and choose a time range that includes the original events. The chart at the top plots event time on the horizontal axis and score on the vertical axis. The counts above the plot show how many eligible events were sampled and how many evaluations you started manually.
 
 - **All rubrics** shows a different color for each rubric. Each line averages up to the 10 most recent available scores for that rubric.
 - Select a **rubric** or **criterion** under **Scores over time** to see individual events, the rolling average, and reference lines for the minimum, average, and maximum in the selected range.
@@ -47,6 +49,13 @@ For example, if **Factuality** dips, select **Date accuracy** and open a low poi
 
 ## Inspect an event
 
-The list below the chart shows a column for each monitored rubric, with the weighted score and individual ratings. **Pending** means scoring is still in progress. **Not scorable** means a required rating is unavailable.
+The list below the chart shows weighted scores and individual ratings by rubric. If you see a status instead of a score, open the event to check the individual criteria.
 
-Select a row to compare the captured input and output, inspect the weights, and read any explanations. Expand **Scale and instructions** to see what the judge was asked to do. Choose **Open original event** to investigate timing, model, and trace details in [Events](/monitoring/events).
+| Status | What it means |
+| --- | --- |
+| **Pending** | Scoring is still in progress. |
+| **Not requested** | The project wasn’t monitoring this rubric when it evaluated the event. |
+| **Not scorable** | A required rating is unavailable. For example, the captured output may be incomplete. |
+| **Failed** | A check failed to run. A company admin can select **Retry** when available. WildEdge blocks retries when the provider may already have charged for the attempt. |
+
+In the event details, compare the captured input and output, inspect the weights, and read any explanations. Expand **Scale and instructions** to see what the judge was asked to do. Choose **Open original event** to investigate timing, model, and trace details in [Events](/monitoring/events).

@@ -1,6 +1,6 @@
 ---
 title: Manual evaluations
-description: Run the monitored rubrics on one recorded gateway response from Events, even when automatic sampling is paused.
+description: Run your project’s monitored rubrics on a single inference event, even when automatic sampling is paused.
 ---
 
 # Manual evaluations
@@ -9,7 +9,7 @@ Use **Evaluate now** to check a response someone reported or to test a new rubri
 
 ## Evaluate a single event
 
-1. Open the project’s main [Events](/monitoring/events#find-an-event) page. Select a gateway inference with captured input and output.
+1. Open the project’s main [Events](/monitoring/events#find-an-event) page. Select an [eligible inference event](/evaluations/live-evals#what-gets-sampled) with captured input and output.
 2. In the event details, select **Evaluate now**. WildEdge queues all rubrics marked **Monitor in Live Evals** for that project. You can do this even at **0%** sampling.
 3. Look for **Evaluating** while the checks run. Select **View in Live Evals** to inspect the rubric scores, individual ratings, and explanations.
 4. To find the result again, open **Live Evals → Events** and choose a range that includes the original event’s timestamp. Look for **Manual evaluation**.
@@ -19,7 +19,7 @@ Use **Evaluate now** to check a response someone reported or to test a new rubri
   <figcaption>In the demo, the first event already has an Evaluated badge. Select the second event to see Evaluate now in the side panel.</figcaption>
 </figure>
 
-LLM judges send the captured text to the configured provider and can incur charges. The same [daily call limit](/evaluations/live-evals#configure-sampling) applies as for automatic sampling.
+LLM judges send the captured input and output to the configured provider. Each manual check can incur a charge even when automatic sampling is paused.
 
 ## Read the result
 
@@ -30,10 +30,15 @@ LLM judges send the captured text to the configured provider and can incur charg
 
 ## If you can’t start an evaluation
 
-- **Evaluate now is missing.** Only company admins can start evaluations. Check that the selected row represents a provider call with both input and output text. Cache hits are ineligible.
-- **Evaluate now is disabled.** Follow **Configure manual evaluations**, select at least one rubric, and check the integration and daily limit for any LLM judges. Leave the sampling rate at **0%** for manual use only. Select **Apply** and return to the event.
+- **Evaluate now is missing.** Only company admins can start evaluations. Check the [event requirements](/evaluations/live-evals#what-gets-sampled), including the captured text and event metadata.
+- **Evaluate now is disabled.** Follow **Configure manual evaluations**, select at least one rubric, and check that each LLM judge has an active integration. Leave the sampling rate at **0%** for manual use only. Select **Apply** and return to the event.
 - **The event already has a status.** Open the existing evaluation in Live Evals. The event keeps the rubrics used when it was first evaluated.
 
 ## Trigger an evaluation through MCP
 
-A [connected AI agent](/connect-agent) with write access can use `list_events` to find the event ID and timestamp, then `get_live_eval_policy` to read the current revision and monitored rubrics. Pass the event reference and revision to `evaluate_live_event`. Use `list_live_scores` to check the results.
+Connect your [AI agent](/connect-agent) with a company admin’s **Read + Write** token.
+
+1. Use `list_events` to find the event ID and timestamp.
+2. Call `get_live_eval_policy` to review the monitored rubrics and get the current revision.
+3. Pass the event reference and revision to `evaluate_live_event`. Repeating the request returns the existing evaluation.
+4. Use `list_live_scores` with a time range that includes the original event to check the results.

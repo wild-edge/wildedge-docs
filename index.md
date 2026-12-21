@@ -28,7 +28,7 @@ Collect inference telemetry with a WildEdge SDK, OpenTelemetry or an LLM gateway
 | [OpenAI or Anthropic calls fail](/monitoring/events#find-an-event) | Provider error codes, HTTP status, and time until failure |
 | [llama.cpp responses start slowly](/monitoring/models#investigate-a-model) | Time to first token, model load time, and quantization |
 | [Core ML or TensorFlow Lite slows on some phones](/monitoring/hardware#find-the-affected-devices) | Device model, thermal state, memory, and actual accelerator |
-| [Summaries change facts or break the expected format](/evaluations/overview) | Rubric scores, individual checks, and judge explanations for gateway responses |
+| [Summaries change facts or break the expected format](/evaluations/overview) | Rubric scores, individual checks, and judge explanations for each evaluated event |
 | [Gateway costs increase](/monitoring/gateways#read-the-gateway-overview) | Requested and served models, token use, and reported cost |
 | [ONNX Runtime or Transformers results change](/monitoring/models#read-the-signals-for-your-workload) | Model versions, input measurements, predictions, and feedback |
 
