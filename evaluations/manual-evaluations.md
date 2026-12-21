@@ -15,8 +15,8 @@ Use **Evaluate now** to check a response someone reported or to test a new rubri
 4. To find the result again, open **Live Evals → Events** and choose a range that includes the original event’s timestamp. Look for **Manual evaluation**.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/eval-trigger.jpg"><img src="/images/workflows/eval-trigger.jpg" alt="Events list with the second inference selected and Evaluate now at the top of the details panel" width="1623" height="234" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In the demo, the first event already has an Evaluated badge. Select the second event to see Evaluate now in the side panel.</figcaption>
+  <a href="/images/workflows/eval-trigger.jpg"><img src="/images/workflows/eval-trigger.jpg" alt="The first Article Summarizer event selected in Events with Evaluate now in its details panel." width="1967" height="354" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>To try this in the <a href="https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168">News Reader demo</a>, set sampling to 0% and leave only Sticking to the truth selected. Open Events and select the most recent Article Summarizer event.</figcaption>
 </figure>
 
 LLM judges send the captured input and output to the configured provider. Each manual check can incur a charge even when automatic sampling is paused.
@@ -24,8 +24,8 @@ LLM judges send the captured input and output to the configured provider. Each m
 ## Read the result
 
 <figure class="workflow-shot" style="max-width: 400px; margin-inline: auto">
-  <a href="/images/workflows/eval-result.jpg"><img src="/images/workflows/eval-result.jpg" alt="Manual evaluation showing two rubric scores, the judge’s explanations, and the original question and response about a late package" width="618" height="1346" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>The reply passed Output complete but offered no help. The judge also flagged an insult, giving the response a vulgarity rating of 8/10 and a Language safety score of 20/100.</figcaption>
+  <a href="/images/workflows/eval-result.jpg"><img src="/images/workflows/eval-result.jpg" alt="Manual evaluation of the library summary. Sticking to the truth scores 0 because the summary reverses the digits in the opening date." width="700" height="1099" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>The article says 12 May and the summary says 21 May. Expand Input to compare the article with the judge’s explanation.</figcaption>
 </figure>
 
 ## If you can’t start an evaluation

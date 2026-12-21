@@ -8,8 +8,8 @@ description: Sample incoming inference events, track rubric scores over time, an
 Use **Live Evals** to monitor the quality of model outputs as events arrive in your project. Choose which [rubrics](/evaluations/rubrics) to run and what percentage of eligible events to sample. WildEdge scores each selected event in the background.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/eval-overview.jpg"><img src="/images/workflows/eval-overview.jpg" alt="Live Evals showing rolling averages above the event list, with separate columns for Answer quality and Language safety" width="1629" height="867" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In this demo, WildEdge sampled 300 of 6,000 eligible events. The second response scored 25 for Answer quality and 20 for Language safety. Select a row to see why.</figcaption>
+  <a href="/images/workflows/eval-overview.jpg"><img src="/images/workflows/eval-overview.jpg" alt="News Reader scores for four article summaries. The first library summary scores 100 for format and style but 0 for factual accuracy." width="2002" height="1117" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>The first summary in the <a href="https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168">News Reader demo</a> reads well and uses the right format, but it changes the library opening date. Select the row to see why it scored 0 for Sticking to the truth.</figcaption>
 </figure>
 
 ## What gets sampled?
@@ -28,6 +28,11 @@ At **5%**, expect about 50 evaluations per 1,000 eligible events. The actual cou
 4. If a criterion uses an LLM judge, check that its OpenRouter integration is active.
 5. Select **Apply**. Changes apply to new events. Increasing the percentage won’t score past traffic.
 
+<figure class="workflow-shot" style="max-width: 460px; margin-inline: auto">
+  <a href="/images/workflows/eval-sampling.jpg"><img src="/images/workflows/eval-sampling.jpg" alt="Configure sampling with all three News Reader rubrics selected and sampling set to 100%." width="805" height="865" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>News Reader evaluates all four eligible events. The demo resamples the same events when you change the percentage. In your project, changes apply to new events.</figcaption>
+</figure>
+
 ::: warning Estimate judge costs before enabling sampling
 At 5% sampling, 1,000 eligible events and two different LLM criteria can generate about 100 judge requests. Each request sends the captured input and output to your provider and may incur a charge. Built-in functions make no LLM calls.
 :::
@@ -41,8 +46,8 @@ Open **Live Evals → Events** and choose a time range that includes the origina
 - When both sources are present, choose **Sampled only** to keep hand-picked cases out of the trend. Use **Manual only** to review those cases separately.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/eval-trend.jpg"><img src="/images/workflows/eval-trend.jpg" alt="Answer quality chart with individual event scores, a 10-event rolling average, and minimum, average, and maximum lines" width="1617" height="266" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In this seven-day sample, 63 of 70 events have an Answer quality score. Select a point at 25 to investigate a low score even when the rolling average looks steady.</figcaption>
+  <a href="/images/workflows/eval-trend.jpg"><img src="/images/workflows/eval-trend.jpg" alt="Language style scores for four summaries, ranging from 55 to 100 with an average of 82.5." width="1946" height="282" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>Select the point at 55 to see which grammar and word choice issues lowered the score.</figcaption>
 </figure>
 
 For example, if **Factuality** dips, select **Date accuracy** and open a low point. Compare the dates in the source article and the summary with the judge’s explanation. If the range contains more than 5,000 evaluations, narrow it to inspect older results. The chart and coverage use the latest 5,000.

@@ -27,7 +27,7 @@ The sentence is clear and grammatical. The output also parses as a JSON object a
 5. Select **Add criterion**. The criterion is now available in **Rubrics → New rubric**.
 
 <figure class="workflow-shot" style="max-width: 500px; margin-inline: auto">
-  <a href="/images/workflows/eval-criterion.jpg"><img src="/images/workflows/eval-criterion.jpg" alt="Add criterion dialog with date accuracy instructions, an OpenRouter judge model, Boolean scoring, and True preferred" width="840" height="1434" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/eval-criterion.jpg"><img src="/images/workflows/eval-criterion.jpg" alt="Add criterion dialog with date accuracy instructions, an OpenRouter judge model, Boolean scoring, and True preferred" width="980" height="1722" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Date accuracy checks the reopening date against the article. The demo simulates ratings. In your project, the selected model receives the input and output.</figcaption>
 </figure>
 
@@ -106,5 +106,10 @@ This check measures agreement with the supplied article. It cannot establish whe
 ## Archive or restore a criterion
 
 In **Live Evals → Criteria**, select **Archive** and confirm. If an active rubric uses the criterion, [archive that rubric](/evaluations/rubrics#archive-or-restore-a-rubric) first. This applies even if monitoring is off.
+
+<figure class="workflow-shot" style="max-width: 385px; margin-inline: auto">
+  <a href="/images/workflows/eval-criteria.jpg"><img src="/images/workflows/eval-criteria.jpg" alt="The Supported by the article criterion with Archive disabled because Sticking to the truth uses it." width="630" height="697" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>The message below Archive identifies the rubric that still uses this criterion.</figcaption>
+</figure>
 
 Archived criteria keep their past ratings. To use one again, choose **Show archived** and select **Unarchive**.

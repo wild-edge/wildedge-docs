@@ -33,7 +33,7 @@ Each rubric gives you a separate score. The wrong date lowers **Factuality** wit
 5. Select **Monitor in Live Evals** for the rubrics you want to run. You can also select them when you [configure sampling](/evaluations/live-evals#configure-sampling).
 
 <figure class="workflow-shot" style="max-width: 540px; margin-inline: auto">
-  <a href="/images/workflows/eval-weights.jpg"><img src="/images/workflows/eval-weights.jpg" alt="Adjust weights for Factuality with sliders and numeric fields for Date accuracy and Main event" width="840" height="684" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/eval-weights.jpg"><img src="/images/workflows/eval-weights.jpg" alt="Adjust weights for Factuality with sliders and numeric fields for Date accuracy and Main event" width="980" height="798" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>In this Factuality rubric, Date accuracy carries more weight than Main event because readers need to know when to visit the library.</figcaption>
 </figure>
 
@@ -58,6 +58,11 @@ Open **Rubrics → Adjust weights**, update the values, and select **Save weight
 ## Archive or restore a rubric
 
 To stop scoring new events but keep the rubric in the active list, clear **Monitor in Live Evals**. To remove it from the active list, open **Live Evals → Rubrics** and select **Archive** or **Archive and stop monitoring**. Archiving the last monitored rubric sets sampling to **0%**.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/eval-rubrics.jpg"><img src="/images/workflows/eval-rubrics.jpg" alt="The Rubrics tab with three monitored rubrics, their weights, the Show active filter, and the archive controls." width="2002" height="896" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>In News Reader, Language style gives Grammar and Word choice equal weight. Each rubric has its own monitoring checkbox and archive action.</figcaption>
+</figure>
 
 Archived rubrics disappear from the chart and score columns. Open a previously evaluated event to see its past scores.
 
