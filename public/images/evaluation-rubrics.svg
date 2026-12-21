@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="452" viewBox="0 0 536 352" role="img" aria-labelledby="title description">
+  <title id="title">Three rubrics for one generated summary</title>
+  <desc id="description">Each rubric has two criteria. Clarity and grammar have equal weight. Date accuracy counts more than the main event, and valid JSON counts more than length.</desc>
+  <style>
+    text { font: 17px Arial, sans-serif; fill: #192f48; }
+    .heading { font-weight: bold; fill: white; text-anchor: middle; }
+    .label { font-size: 13px; font-weight: bold; letter-spacing: .6px; fill: #516681; }
+    .weight { font-weight: bold; text-anchor: end; fill: #024079; }
+  </style>
+  <defs>
+    <g id="rubric">
+      <rect width="508" height="88" rx="10" fill="white" stroke="#c4d2e0"/>
+      <path d="M173 0H10Q0 0 0 10V78Q0 88 10 88H173Z" fill="#024079"/>
+      <path d="M188 44H494" stroke="#e1eaf3"/>
+      <rect x="332" y="19" width="100" height="9" rx="4" fill="#e1eaf3"/>
+      <rect x="332" y="61" width="100" height="9" rx="4" fill="#e1eaf3"/>
+    </g>
+  </defs>
+  <rect width="536" height="352" rx="12" fill="#f3f7fb"/>
+  <text class="label" x="100" y="29" text-anchor="middle">RUBRIC</text>
+  <text class="label" x="202" y="29">CRITERION</text>
+  <text class="label" x="504" y="29" text-anchor="end">EFFECTIVE WEIGHT</text>
+  <g transform="translate(14 44)">
+    <use href="#rubric"/>
+    <text class="heading" x="86" y="50">Language quality</text>
+    <text x="188" y="29">Clarity</text>
+    <rect x="332" y="19" width="50" height="9" rx="4" fill="#008369"/>
+    <text class="weight" x="490" y="29">50%</text>
+    <text x="188" y="71">Grammar</text>
+    <rect x="332" y="61" width="50" height="9" rx="4" fill="#008369"/>
+    <text class="weight" x="490" y="71">50%</text>
+  </g>
+  <g transform="translate(14 146)">
+    <use href="#rubric"/>
+    <text class="heading" x="86" y="50">Factuality</text>
+    <text x="188" y="29">Date accuracy</text>
+    <rect x="332" y="19" width="60" height="9" rx="4" fill="#008369"/>
+    <text class="weight" x="490" y="29">60%</text>
+    <text x="188" y="71">Main event</text>
+    <rect x="332" y="61" width="40" height="9" rx="4" fill="#008369"/>
+    <text class="weight" x="490" y="71">40%</text>
+  </g>
+  <g transform="translate(14 248)">
+    <use href="#rubric"/>
+    <text class="heading" x="86" y="50">Response format</text>
+    <text x="188" y="29">Valid JSON</text>
+    <rect x="332" y="19" width="60" height="9" rx="4" fill="#008369"/>
+    <text class="weight" x="490" y="29">60%</text>
+    <text x="188" y="71">Length check</text>
+    <rect x="332" y="61" width="40" height="9" rx="4" fill="#008369"/>
+    <text class="weight" x="490" y="71">40%</text>
+  </g>
+</svg>

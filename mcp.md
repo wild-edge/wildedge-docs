@@ -162,8 +162,11 @@ The supported tools are dynamic and may change. Your agent discovers the tools a
 | `create_app` | Create a project and return its initial `WILDEDGE_DSN`. |
 | `app_details` | Get project metadata. |
 | `list_dashboards` | List dashboard metadata. |
+| `get_live_eval_policy` | Review the sampling rate, monitored rubrics, and policy revision. |
+| `evaluate_live_event` | [Evaluate one event](/evaluations/manual-evaluations#trigger-an-evaluation-through-mcp) as a company admin. LLM judges can incur charges. |
+| `list_live_scores` | List sampled and manual scores in a time range without the captured text or explanations. |
 
-Use a **Read** token for investigation-only sessions. Grant **Read + Write** only to clients that need to create projects, keys, or invitations.
+Use a **Read** token for investigation-only sessions. Grant **Read + Write** only to clients that need to make changes or start evaluations.
 
 ## Troubleshooting
 

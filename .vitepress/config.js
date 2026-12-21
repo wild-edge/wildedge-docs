@@ -112,6 +112,13 @@ export default withMermaid(
               sidebarItem('Gateways', '/monitoring/gateways', 'arrow-right-arrow-left'),
               sidebarItem('Notifications', '/monitoring/notifications', 'bell'),
             ] },
+            { text: 'Evaluations', items: [
+              sidebarItem('Overview', '/evaluations/overview', 'sparkles'),
+              sidebarItem('Criteria', '/evaluations/criteria', 'list'),
+              sidebarItem('Rubrics', '/evaluations/rubrics', 'table'),
+              sidebarItem('Live Evals', '/evaluations/live-evals', 'chart-line'),
+              sidebarItem('Manual evaluations', '/evaluations/manual-evaluations', 'play-circle'),
+            ] },
             { text: 'Datasets & Training', items: [
               sidebarItem('Datasets', '/datasets-and-training/datasets', 'folder'),
               sidebarItem('First dataset', '/datasets-and-training/first-dataset', 'rocket'),

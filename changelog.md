@@ -7,6 +7,11 @@ description: What has changed recently
 
 ## December 2026
 
+**Live Evals**
+
+- [Evaluate a single event](/evaluations/manual-evaluations) from Events or [sample incoming events](/evaluations/live-evals) to track model quality over time.
+- Combine [built-in checks and LLM judges](/evaluations/criteria) in [weighted rubrics](/evaluations/rubrics). Adjust weights without rerunning judges, or archive checks and rubrics while keeping past results.
+
 **Overview and cost**
 
 - The [Overview](/monitoring/overview) tiles now follow what a project runs on. Cloud and hybrid projects show **Model Calls** and **Est. Cost** with tokens, and hybrid projects split calls into on-device and cloud.
