@@ -118,7 +118,6 @@ export default withMermaid(
               sidebarItem('Rubrics', '/evaluations/rubrics', 'table'),
               sidebarItem('Live Evals', '/evaluations/live-evals', 'chart-line'),
               sidebarItem('Manual evaluations', '/evaluations/manual-evaluations', 'play-circle'),
-              sidebarItem('Replays (coming soon)', '/evaluations/replays', 'history'),
             ] },
             { text: 'Datasets & Training', items: [
               sidebarItem('Datasets', '/datasets-and-training/datasets', 'folder'),

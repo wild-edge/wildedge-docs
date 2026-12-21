@@ -9,7 +9,7 @@ Use **Evaluations** to check whether your model’s responses meet your quality 
 
 With [Live Evals](/evaluations/live-evals), you choose what percentage of incoming events to evaluate. At **5%** sampling, WildEdge scores about 50 out of every 1,000 eligible events. You can track quality trends without evaluating every request.
 
-[Try the News Reader demo](https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168). Open the library summary that scored 0 for **Sticking to the truth**. Compare the date in the article with the date in the on-device model’s summary. The demo uses simulated ratings and makes no model calls.
+[Watch WildEdge Live Evals on YouTube](https://www.youtube.com/watch?v=ATa1f8nCDHY) or [try the News Reader demo](https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168). Open the library summary that scored 0 for **Sticking to the truth**. Compare the date in the article with the date in the on-device model’s summary. The demo uses simulated ratings and makes no model calls.
 
 ## What does a criterion check?
 
@@ -93,4 +93,4 @@ In [Live Evals](/evaluations/live-evals#inspect-an-event), select the event to r
 3. [Evaluate one event manually](/evaluations/manual-evaluations) to see whether the ratings match your expectations.
 4. [Set up Live Evals](/evaluations/live-evals) to sample new events and watch scores over time.
 
-Company admins configure evaluations and can trigger them manually. Project members can inspect results. [Event replays](/evaluations/replays) are coming soon.
+Company admins configure evaluations and can trigger them manually. Project members can inspect results.
