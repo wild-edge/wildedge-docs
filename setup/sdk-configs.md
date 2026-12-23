@@ -85,9 +85,11 @@ Use this option when your app supports a fixed set of choices. For example, a th
 
 The dashboard shows **enum** and offers a dropdown. The schema records the choices as `"enum": ["summer", "winter"]`. Your app receives one string, such as `"winter"`.
 
-### Number with a range
+### Number with validation rules
 
-Choose **number** for a value that can include decimals. For example, you can limit a confidence threshold to values from `0` to `1`.
+Choose **number** for a value that can include decimals. Use **Minimum** and **Maximum** to set the range your app accepts. Both limits are inclusive.
+
+For example, to allow a confidence threshold from `0` to `1` with an offline default of `0.9`, follow these steps.
 
 1. On **Config root**, select **Add group** and create `local_inference`.
 2. On the **local_inference** row, select **Add field**. Enter `confidence_threshold`, choose **number**, and set the default to `0.9`.
@@ -96,6 +98,8 @@ Choose **number** for a value that can include decimals. For example, you can li
 <figure class="workflow-shot" style="max-width: 480px">
   <a href="/images/workflows/sdk-configs-nested.png"><img src="/images/workflows/sdk-configs-nested.png" alt="Number field confidence_threshold inside local_inference with a default of 0.9 and bounds of 0 and 1." width="960" height="1080" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
+
+The generated JSON Schema includes `"minimum": 0` and `"maximum": 1`. With this schema bundled, the Python SDK accepts `0`, `0.9`, and `1`. If the server sends `-0.1` or `1.1`, the SDK rejects the response and returns the bundled defaults.
 
 ## Supported field types
 
