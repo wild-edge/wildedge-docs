@@ -88,9 +88,7 @@ export default withMermaid(
               ]),
             ] },
             { text: 'Collect telemetry', items: [
-              sidebarItem('WildEdge SDK', '/setup/sdk', 'code', [
-                { text: 'SDK Configs', link: '/setup/sdk-configs' },
-              ]),
+              sidebarItem('WildEdge SDK', '/setup/sdk', 'code'),
               sidebarItem('OpenTelemetry SDK', '/setup/opentelemetry', 'send'),
               sidebarItem('LLM gateways', '/llm-gateways', 'link', [
                 { text: 'LiteLLM', link: '/gateways/litellm' },
@@ -132,6 +130,7 @@ export default withMermaid(
               sidebarItem('Companies & projects', '/administration/projects', 'building'),
               sidebarItem('Team & permissions', '/administration/team', 'users'),
               sidebarItem('Keys & tokens', '/administration/keys', 'key'),
+              sidebarItem('SDK Configs', '/setup/sdk-configs', 'wrench'),
               sidebarItem('Company limits', '/administration/limits', 'credit-card'),
             ] },
             { text: 'Learn more', items: [
