@@ -43,7 +43,7 @@ A group works like a folder in the editor. In JSON, it creates a nested object. 
   <a href="/images/workflows/sdk-configs-group.png"><img src="/images/workflows/sdk-configs-group.png" alt="Add group dialog with detection entered as the group name." width="840" height="548" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-The new row has its own **Add field** and **Add group** buttons. Use the buttons on **Config root** for top-level settings. You can also [nest groups and move existing fields](#nest-groups-and-move-existing-fields).
+The new row has its own **Add field** and **Add group** buttons. Use the buttons on **Config root** for top-level settings. To [nest a group](#nest-a-group), use **Add group** on its parent row.
 
 ## Add fields and offline defaults
 
@@ -235,29 +235,22 @@ The Python SDK fills any missing fields from the bundled defaults and validates 
 
 Publishing a new default can change online behavior on the next fresh fetch. To change the offline fallback on installed devices, ship an updated schema with the app. Keep new values compatible with schemas already in use.
 
-## Nest groups and move existing fields
+## Nest a group
 
-As an optional extension, put the `show_labels` feature flag in a group called `overlay` inside `detection`.
+To keep display settings together, add an `overlay` group inside `detection`.
 
-1. Enable edit mode. On **detection**, select **Add field**, enter `show_labels`, choose **boolean**, and set the default to `false`. Select **Add field**.
+1. Select **Enable edit mode**. On the **detection** row, select **Add group**, enter `overlay`, and select **Add group** to confirm.
+2. On the **overlay** row, select **Add field**. Enter `show_labels`, choose **boolean**, and set the default to `false`. Select **Add field** to confirm.
 
 <figure class="workflow-shot" style="max-width: 480px">
-  <a href="/images/workflows/sdk-configs-boolean.png"><img src="/images/workflows/sdk-configs-boolean.png" alt="Add field dialog inside detection with show_labels set to boolean and a default of false." width="960" height="840" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-boolean.png"><img src="/images/workflows/sdk-configs-boolean.png" alt="Add field dialog inside detection / overlay with show_labels set to boolean and a default of false." width="960" height="840" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-2. On **detection**, select **Add group** and enter `overlay`. Under **Move existing fields into this group (optional)**, select only `show_labels`. Select **Add group**.
-
-<figure class="workflow-shot" style="max-width: 420px">
-  <a href="/images/workflows/sdk-configs-move.png"><img src="/images/workflows/sdk-configs-move.png" alt="Add group dialog inside detection with overlay as the name and only show_labels selected to move." width="840" height="900" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-</figure>
-
-3. Check the fields under **overlay**. Expand the group if it’s collapsed. After publishing, a compatible app can read the flag at `settings["detection"]["overlay"]["show_labels"]`. The two numeric fields stay directly under `detection`.
+The flag now lives at `detection.overlay.show_labels`. The two numeric fields stay directly under `detection`.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/sdk-configs-nested.png"><img src="/images/workflows/sdk-configs-nested.png" alt="The detection group contains max_results, min_confidence, and a nested overlay group with the show_labels switch." width="2012" height="954" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
-
-If you know the structure in advance, create **overlay** first and use **Add field** on its row. Moving a field changes its JSON path. Before publishing, check that installed apps can read the new structure and that their bundled schemas allow it.
 
 ## Manage settings with MCP
 
