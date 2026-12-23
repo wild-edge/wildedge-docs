@@ -8,34 +8,27 @@
     .message { font-size: 15px; font-weight: bold; fill: #024079; }
     .remote { fill: #00644f; }
   </style>
-  <defs>
-    <g id="phone" stroke="currentColor" stroke-linecap="round">
+  <rect width="512" height="160" fill="#f3f7fb"/>
+  <g transform="translate(90 0)">
+    <g stroke="#024079" stroke-linecap="round">
       <rect x="-22" y="18" width="44" height="72" rx="8" fill="white" stroke-width="3"/>
       <path d="M-5 25H5M-6 83H6" stroke-width="2.5"/>
       <path d="M-11 45H11M-11 61H11" stroke-width="2"/>
     </g>
-    <path id="arrow" d="M0 0H93M86-6L93 0 86 6" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </defs>
-  <rect width="512" height="160" fill="#f3f7fb"/>
-  <g transform="translate(78 0)" color="#024079">
-    <use href="#phone"/>
-    <g fill="currentColor"><circle cx="-6" cy="45" r="4"/><circle cx="6" cy="61" r="4"/></g>
+    <circle cx="-6" cy="45" r="4" fill="#024079"/>
+    <circle cx="6" cy="61" r="4" fill="#024079"/>
     <text class="label" y="116">Mobile client</text>
-    <text class="detail" y="138">Uses defaults</text>
+    <text class="detail" y="138">Starts with defaults</text>
   </g>
-  <text class="message" x="166" y="48">Request</text>
-  <use href="#arrow" x="118" y="62" stroke="#024079"/>
-  <g transform="translate(256 0)">
+  <g transform="translate(422 0)">
     <path d="M-20 76a16 16 0 0 1-2-32 22 22 0 0 1 43-2 17 17 0 0 1-2 34Z" fill="#dceeff" stroke="#024079" stroke-width="3"/>
     <text class="label" y="116">WildEdge</text>
     <text class="detail" y="138">Remote Config</text>
   </g>
-  <text class="message remote" x="346" y="48">JSON</text>
-  <use href="#arrow" x="301" y="62" stroke="#008268"/>
-  <g transform="translate(434 0)" color="#007b63">
-    <use href="#phone"/>
-    <g fill="currentColor"><circle cx="6" cy="45" r="4"/><circle cx="-6" cy="61" r="4"/></g>
-    <text class="label" y="116">Mobile client</text>
-    <text class="detail remote" y="138">Uses remote config</text>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 44H364M356 37L364 44 356 51" stroke="#024079"/>
+    <path d="M364 73H132M140 66L132 73 140 80" stroke="#008268"/>
   </g>
+  <text class="message" x="248" y="32">Request</text>
+  <text class="message remote" x="248" y="97">Remote config (JSON)</text>
 </svg>
