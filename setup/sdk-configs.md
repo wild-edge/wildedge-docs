@@ -1,15 +1,13 @@
 ---
 title: Remote Config
-description: Use the WildEdge SDK to fetch remote app settings and simple feature flags. Set offline defaults and publish overrides from the dashboard.
+description: Set defaults and publish overrides in Remote Config. Use the WildEdge SDK to fetch settings, validate them, and start offline.
 ---
 
 # Remote Config
 
-**Remote Config** lets you change how your app behaves without shipping a new version. You publish settings in the WildEdge dashboard. The SDK fetches those settings, and your code decides when and how to apply them.
+Use **Remote Config** to change app settings and feature flags without shipping a new app version. Open **Settings → Remote Config** in your project to set defaults and publish overrides. The WildEdge SDK fetches the settings, and your app decides when to apply them.
 
-A **default** is the value your app can use on first launch, even offline. An **override** replaces that value in the published config until you clear it. The bundled default stays the same.
-
-For example, you can switch your app to a winter theme and turn off flex tier for model requests in one publication. The app keeps using the same model and the same confidence threshold for local inference.
+For example, you can switch to a winter theme and turn off flex tier for model requests while keeping the same model and local inference threshold.
 
 ::: warning Treat Remote Config as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
@@ -17,23 +15,29 @@ Anyone with the config URL can read the published values, including defaults. Pe
 Keep API keys, passwords, access tokens, DSN secrets, personal data, and other sensitive information out of defaults, overrides, and schema descriptions. Use feature flags for app behavior only. Enforce permissions and paid access on your server.
 :::
 
-The green lines show which values differ from their offline defaults. Here, `llm.use_flex_tier` changes from `true` to `false` and `theme` changes from `summer` to `winter`.
+The page opens in read-only mode. **Updated at** identifies the published revision. In the **Remote value** column, **Default** means the field inherits its published default. A green line and an **Override** badge mark a value that differs from that default.
+
+Here, `llm.use_flex_tier` changes from `true` to `false` and `theme` changes from `summer` to `winter`. An app that starts offline with the bundled schema still uses `true` and `summer`.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="Published settings with overrides for use_flex_tier and theme. The model and local confidence threshold use their defaults." width="2012" height="846"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="Settings → Remote Config showing the published revision, overrides for use_flex_tier and theme, and inherited defaults for model and confidence_threshold." width="2076" height="1080"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-## Create the llm group
+## Open Remote Config
 
-1. Sign in to [WildEdge](https://app.wildedge.dev/) as a company admin and open a project with Remote Config enabled.
-2. In **Settings**, find **Remote Config** and select **View**.
+1. Sign in to [WildEdge](https://app.wildedge.dev/) as a company admin and open your project.
+2. Select **Settings** in the sidebar. On the **Remote Config** card, select **View**.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/sdk-configs-settings.png"><img src="/images/workflows/sdk-configs-settings.png" alt="Remote Config in project settings with the View button on the right." width="1440" height="206" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-3. Select **Enable edit mode**. On the **Config root** row, select **Add group**.
-4. Enter `llm` as the **Group name** and select **Add group** to confirm.
+If the card is missing, check that you have the company admin role and that Remote Config is enabled for the project.
+
+## Create a group for model settings
+
+1. Select **Enable edit mode**. In the **Fields** view, select **Add group** on the **Config root** row.
+2. Enter `llm` as the **Group name** and select **Add group** to confirm.
 
 <figure class="workflow-shot" style="max-width: 420px">
   <a href="/images/workflows/sdk-configs-group.png"><img src="/images/workflows/sdk-configs-group.png" alt="Add group dialog with llm entered as the group name." width="840" height="548" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
@@ -113,13 +117,13 @@ In **Remote value**, switch `use_flex_tier` off and choose `winter` for `theme`.
 
 Before publishing, open **Download → Full config** to review everything a device can fetch. Check inherited defaults for sensitive data, too.
 
-To remove an override, select the **Use default** arrow beside the remote value. To change the default or validation rules, select the pencil beside the field name.
+To clear an override, select the **Use default** arrow beside the remote value. For example, clearing the theme override makes the app follow the published theme default again. To change the default itself or the validation rules, select the pencil beside the field name.
 
-To edit JSON directly, switch from **Fields** to **Raw schema** in the toolbar. Both views use the same draft. The editor checks your schema against the offline defaults and remote values as you type. If a change is invalid, fix it or select **Revert schema** to undo just the edits made since you switched views. You can publish from either view.
+To edit the JSON Schema directly, switch from **Fields** to **Raw schema**. Both views use the same draft. The editor checks the schema against the defaults and overrides as you type. If a change is invalid, fix it or select **Revert schema** to undo the edits made since you switched views.
 
 The footer shows the size of **Overrides** and **JSON Schema**. Each has a separate **8 KiB** limit, measured as compact UTF-8 JSON. The schema counter excludes revision metadata. The combined full config can exceed 8 KiB.
 
-Select **Publish** to save. WildEdge validates the defaults and the full config, then stores the schema and the explicit overrides together for the project. Each successful publication gets a new **Updated at** revision. The editor returns to read-only mode.
+Select **Publish** to save the schema and overrides together. WildEdge validates the defaults and the full config, then returns you to the read-only view. Look for **Published** in the footer and a new **Updated at** timestamp at the top.
 
 On a fetch, WildEdge starts with the published defaults and applies the overrides. It merges nested objects field by field and replaces arrays and individual values. For example, overriding `llm.use_flex_tier` leaves `llm.model` at its published default.
 
@@ -198,7 +202,7 @@ After publishing, open **Download** in read-only mode. This gives you files for 
 
 ### Bundle the schema with your app
 
-The examples below use the Python SDK version 0.4.0.
+The Python SDK uses the schema bundled with your app for offline defaults and validation. You can update published values independently as long as they remain compatible with that schema.
 
 1. Download **JSON Schema** after publishing. Save `sdk-config.schema.json` alongside your Python script and include it in your application package.
 2. [Configure the Python SDK](/setup/sdk#_2-configure-your-project-credentials) with `WILDEDGE_DSN`. At startup, load the local file and register it with `wildedge.set_config_schema()`.
@@ -277,7 +281,7 @@ allow_flex = settings["llm"]["use_flex_tier"]
 
 ### How the SDK chooses values
 
-The Python SDK fills missing fields from the bundled defaults and validates the result against the bundled schema. If WildEdge is unreachable or any field fails validation, `wildedge.get_config()` returns the complete set of bundled defaults, even after a previous successful fetch. In version 0.4.0, use `wildedge.get_config(strict=True)` to raise `ConfigError` on those failures during testing.
+The Python SDK fills missing fields from the bundled defaults and validates the result against the bundled schema. If WildEdge is unreachable or any field fails validation, `wildedge.get_config()` returns the complete set of bundled defaults, even after a previous successful fetch.
 
 | What the app receives | `llm.use_flex_tier` | `theme` |
 | --- | --- | --- |
