@@ -5,9 +5,14 @@ description: Set defaults and publish overrides in Remote Config. Use the WildEd
 
 # Remote Config
 
-Use **Remote Config** to change app settings and feature flags without shipping a new app version. Open **Settings → Remote Config** in your project to set defaults and publish overrides. The WildEdge SDK fetches the settings, and your app decides when to apply them.
+Use **Remote Config** to change app settings and feature flags without shipping a new app version. Open **Settings → Remote Config** in your project to set defaults and publish overrides.
 
-You can set an offline default for each field and define which values your app accepts. WildEdge uses those rules to generate a JSON Schema for the SDK.
+Bundle the generated JSON Schema with your app so it can start with local defaults, even offline. Your app chooses when to ask the SDK for updates, for example when connectivity returns. If the fetch fails or the response doesn’t match the schema, the SDK returns the bundled defaults.
+
+<figure class="workflow-shot">
+  <a href="/images/remote-config.svg"><img src="/images/remote-config.svg" alt="A phone starts with the bundled summer theme and requests settings from Remote Config. The SDK uses the winter theme if the response passes validation and falls back to summer if the request or validation fails." width="688" height="387"></a>
+  <figcaption>The app starts with the summer theme. It can switch to winter after the SDK fetches and validates the published settings.</figcaption>
+</figure>
 
 ::: warning Treat Remote Config as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
