@@ -161,7 +161,7 @@ The supported tools are dynamic and may change. Your agent discovers the tools a
 | `list_apps` | List active projects. |
 | `create_app` | Create a project and return its initial `WILDEDGE_DSN`. |
 | `app_details` | Get project metadata. |
-| `get_sdk_config` | Read [SDK Configs](/setup/sdk-configs#manage-settings-with-mcp) overrides, schema, and revision as a company admin. |
+| `get_sdk_config` | Read [Remote Config](/setup/sdk-configs#manage-settings-with-mcp) overrides, schema, and revision as a company admin. |
 | `generate_sdk_config_schema` | Propose a JSON Schema with offline defaults without publishing it. |
 | `set_sdk_config` | Publish public defaults and overrides as a company admin with write access. Keep secrets and personal data out. |
 | `list_dashboards` | List dashboard metadata. |

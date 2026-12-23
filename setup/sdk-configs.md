@@ -1,17 +1,19 @@
 ---
-title: SDK Configs
+title: Remote Config
 description: Use the WildEdge SDK to fetch remote app settings and simple feature flags. Set offline defaults and publish overrides from the dashboard.
 ---
 
-# SDK Configs
+# Remote Config
 
-An **SDK config** is a set of app settings you publish in the WildEdge dashboard. The name comes from how your app gets those settings. The WildEdge SDK fetches them, and your code decides when and how to apply them.
+**Remote Config** lets you change how your app behaves without shipping a new version. You publish settings in the WildEdge dashboard. The SDK fetches those settings, and your code decides when and how to apply them.
 
-For example, a camera app can use `show_labels` as a **feature flag**. Set its offline default to `false` and publish a remote override of `true`. The next time the app fetches the new value, it can show labels on detected objects without an app update.
+A **default** is the value your app can use on first launch, even offline. An **override** replaces that value in the published config until you clear it. The bundled default stays the same.
+
+For example, a camera app can use `show_labels` as a **feature flag**. Set its offline default to `false` and publish an override of `true`. The next time the app fetches the new value, it can show labels on detected objects without an app update.
 
 You can also use numeric settings to adjust a confidence threshold or a string to select a model preset.
 
-::: warning Treat SDK Configs as public
+::: warning Treat Remote Config as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
 
 Keep API keys, passwords, access tokens, DSN secrets, personal data, and other sensitive information out of defaults, overrides, and schema descriptions. Use feature flags for app behavior only. Enforce permissions and paid access on your server.
@@ -20,16 +22,21 @@ Keep API keys, passwords, access tokens, DSN secrets, personal data, and other s
 In the walkthrough below, the camera app shows up to **three detections per frame** when it starts offline. A remote setting raises the limit to **five**. Both cases use the same confidence threshold of **0.8**.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="The detection group shows max_results with an offline default of 3 and a remote override of 5. min_confidence uses its default of 0.8." width="2012" height="610"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="The detection group shows max_results with an offline default of 3 and an override of 5. min_confidence uses its default of 0.8." width="2012" height="610"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
 ## Create a group
 
 A group works like a folder in the editor. In JSON, it creates a nested object. For example, a field called `max_results` inside the `detection` group has the path `detection.max_results`.
 
-1. Sign in to [WildEdge](https://app.wildedge.dev/) as a company admin and open a project with SDK Configs enabled.
-2. Go to **Settings → SDK Configs**, select **View**, then **Enable edit mode**.
-3. On the **Config root** row, select **Add group**.
+1. Sign in to [WildEdge](https://app.wildedge.dev/) as a company admin and open a project with Remote Config enabled.
+2. In **Settings**, find **Remote Config** and select **View**.
+
+<figure class="workflow-shot">
+  <a href="/images/workflows/sdk-configs-settings.png"><img src="/images/workflows/sdk-configs-settings.png" alt="Remote Config in project settings with the View button on the right." width="1440" height="206" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+</figure>
+
+3. Select **Enable edit mode**. On the **Config root** row, select **Add group**.
 4. Enter `detection` as the **Group name** and select **Add group** to confirm.
 
 <figure class="workflow-shot" style="max-width: 420px">
@@ -75,14 +82,14 @@ In **Remote value**, set `max_results` to `5` and leave `min_confidence` alone. 
 Before publishing, open **Download → Full config** to review everything a device can fetch. Check inherited defaults for sensitive data, even if you changed only one override.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-edit.png"><img src="/images/workflows/sdk-configs-edit.png" alt="SDK Configs in edit mode with 5 in the max_results remote input, the reset arrow beside it, and Download next to Publish." width="2012" height="770" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-edit.png"><img src="/images/workflows/sdk-configs-edit.png" alt="Remote Config in edit mode with 5 in the max_results remote input, the reset arrow beside it, and Download next to Publish." width="2012" height="770" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
 To remove an override, select the **Use default** arrow beside the remote value. To change the default or validation rules, select the pencil beside the field name.
 
 To edit JSON directly, switch from **Fields** to **Raw schema** in the toolbar. Both views use the same draft. The editor checks your schema against the offline defaults and remote values as you type. If a change is invalid, fix it or select **Revert schema** to undo just the edits made since you switched views. You can publish from either view.
 
-The footer shows the size of **Remote overrides** and **JSON Schema**. Each has a separate **8 KiB** limit, measured as compact UTF-8 JSON. The schema counter excludes revision metadata. The combined full config can exceed 8 KiB.
+The footer shows the size of **Overrides** and **JSON Schema**. Each has a separate **8 KiB** limit, measured as compact UTF-8 JSON. The schema counter excludes revision metadata. The combined full config can exceed 8 KiB.
 
 Select **Publish** to save. WildEdge validates the defaults and the full config, then stores the schema and the explicit overrides together for the project. Each successful publication gets a new **Updated at** revision. The editor returns to read-only mode.
 
@@ -124,14 +131,14 @@ To check a rollout, compare **Updated at** in the dashboard with `updated_at` in
 After publishing, open **Download** in read-only mode. This gives you files for the saved revision. Downloads made while editing can include unpublished changes.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-download.png"><img src="/images/workflows/sdk-configs-download.png" alt="The published config with the Download menu open, showing Full config, Remote overrides, and JSON Schema." width="2012" height="810" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-download.png"><img src="/images/workflows/sdk-configs-download.png" alt="The published config with the Download menu open, showing Full config, Overrides, and JSON Schema." width="2012" height="810" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
 | Download | File | How to use it |
 | --- | --- | --- |
 | **Full config** | `sdk-config.json` | Check what an online device should receive under `config`. Use this snapshot to test your app against the published values. |
 | **JSON Schema** | `sdk-config.schema.json` | **Bundle this file with your app.** It contains the field types, validation rules, and offline defaults the SDK needs. |
-| **Remote overrides** | `sdk-config.overrides.json` | Review just the explicit overrides or pass them to an MCP tool. |
+| **Overrides** | `sdk-config.overrides.json` | Review just the explicit overrides or pass them to an MCP tool. |
 
 In the camera example, **Full config** includes the override of `5` and the inherited threshold of `0.8`.
 
@@ -144,7 +151,7 @@ In the camera example, **Full config** includes the override of `5` and the inhe
 }
 ```
 
-**Remote overrides** contains only the value you changed.
+The **Overrides** file contains only the value you changed.
 
 ```json
 {
@@ -258,7 +265,7 @@ Company admins can use the [WildEdge MCP tools](/mcp#supported-tools) to read an
 
 1. Call `get_sdk_config` to read the saved overrides, schema, and `updated_at` revision.
 2. If the project has no schema, call `generate_sdk_config_schema` and review the proposed defaults. This step does not publish anything.
-3. With **Read + Write** access, call `set_sdk_config`. Pass **Remote overrides** as `config`, **JSON Schema** as `config_schema`, and the revision as `expected_updated_at` to avoid overwriting a newer edit.
+3. With **Read + Write** access, call `set_sdk_config`. Pass **Overrides** as `config`, **JSON Schema** as `config_schema`, and the revision as `expected_updated_at` to avoid overwriting a newer edit.
 
 Each supplied object replaces its saved counterpart. Passing **Full config** as `config` would turn inherited values into explicit overrides, so later changes to those defaults would have no effect.
 

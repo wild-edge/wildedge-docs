@@ -46,7 +46,7 @@ Run one inference through an integration enabled in your SDK. Open **Events** in
 | Remote model calls from Python | [OpenAI](https://github.com/wild-edge/wildedge-python/blob/main/examples/openai_example.py), [Anthropic](https://github.com/wild-edge/wildedge-python/blob/main/examples/anthropic_example.py), [other HTTP APIs](https://github.com/wild-edge/wildedge-python/blob/main/examples/llm_api_example.py) |
 | Local and remote models in one pipeline | [Python demo app](https://github.com/wild-edge/python-demo-app) |
 
-Use [SDK Configs](/setup/sdk-configs) to control app behavior with remote settings and simple feature flags. The SDK fetches them using your existing DSN and falls back to bundled defaults when offline.
+Use [Remote Config](/setup/sdk-configs) to control app behavior with remote settings and simple feature flags. The SDK fetches them using your existing DSN and falls back to bundled defaults when offline.
 
 ## Next: investigate
 
