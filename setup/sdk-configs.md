@@ -9,9 +9,7 @@ description: Use the WildEdge SDK to fetch remote app settings and simple featur
 
 A **default** is the value your app can use on first launch, even offline. An **override** replaces that value in the published config until you clear it. The bundled default stays the same.
 
-For example, a camera app can use `show_labels` as a **feature flag**. Set its offline default to `false` and publish an override of `true`. The next time the app fetches the new value, it can show labels on detected objects without an app update.
-
-You can also use numeric settings to adjust a confidence threshold or a string to select a model preset.
+For example, you can switch your app to a winter theme and turn off flex tier for model requests in one publication. The app keeps using the same model and the same confidence threshold for local inference.
 
 ::: warning Treat Remote Config as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
@@ -19,15 +17,13 @@ Anyone with the config URL can read the published values, including defaults. Pe
 Keep API keys, passwords, access tokens, DSN secrets, personal data, and other sensitive information out of defaults, overrides, and schema descriptions. Use feature flags for app behavior only. Enforce permissions and paid access on your server.
 :::
 
-In the walkthrough below, the camera app shows up to **three detections per frame** when it starts offline. A remote setting raises the limit to **five**. Both cases use the same confidence threshold of **0.8**.
+The green lines show which values differ from their offline defaults. Here, `llm.use_flex_tier` changes from `true` to `false` and `theme` changes from `summer` to `winter`.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="The detection group shows max_results with an offline default of 3 and an override of 5. min_confidence uses its default of 0.8." width="2012" height="610"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="Published settings with overrides for use_flex_tier and theme. The model and local confidence threshold use their defaults." width="2012" height="846"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-## Create a group
-
-A group works like a folder in the editor. In JSON, it creates a nested object. For example, a field called `max_results` inside the `detection` group has the path `detection.max_results`.
+## Create the llm group
 
 1. Sign in to [WildEdge](https://app.wildedge.dev/) as a company admin and open a project with Remote Config enabled.
 2. In **Settings**, find **Remote Config** and select **View**.
@@ -37,53 +33,85 @@ A group works like a folder in the editor. In JSON, it creates a nested object. 
 </figure>
 
 3. Select **Enable edit mode**. On the **Config root** row, select **Add group**.
-4. Enter `detection` as the **Group name** and select **Add group** to confirm.
+4. Enter `llm` as the **Group name** and select **Add group** to confirm.
 
 <figure class="workflow-shot" style="max-width: 420px">
-  <a href="/images/workflows/sdk-configs-group.png"><img src="/images/workflows/sdk-configs-group.png" alt="Add group dialog with detection entered as the group name." width="840" height="548" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-group.png"><img src="/images/workflows/sdk-configs-group.png" alt="Add group dialog with llm entered as the group name." width="840" height="548" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-The new row has its own **Add field** and **Add group** buttons. Use the buttons on **Config root** for top-level settings. To [nest a group](#nest-a-group), use **Add group** on its parent row.
+A group works like a folder in the editor and becomes a nested object in JSON. Use **Add field** on the **llm** row to keep model settings together. Use **Add field** on **Config root** for settings that apply to the whole app.
 
-## Add fields and offline defaults
+## Add a model name and a feature flag
 
-1. On the **detection** row, select **Add field**.
-2. Enter `max_results` as the **Field name** and choose **integer** for **Type**.
-3. Set **Default value** to `3`. Choose a value that works on the device’s first launch without a connection.
-4. Expand **Validation rules (optional)**. Set **Minimum** to `1` and **Maximum** to `10`.
-5. Select **Add field** to add it to the editor. Devices keep their current settings until you publish and the app fetches the change.
+### Model name
+
+On the **llm** row, select **Add field**. Enter `model` as the **Field name**, choose **string**, and set **Default value** to `google/gemini-2.5-flash-lite`. Enter the name without quotes and select **Add field**.
 
 <figure class="workflow-shot" style="max-width: 480px">
-  <a href="/images/workflows/sdk-configs-field.png"><img src="/images/workflows/sdk-configs-field.png" alt="Add field dialog inside detection, with max_results, a default of 3, and bounds of 1 and 10." width="960" height="1080" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-model.png"><img src="/images/workflows/sdk-configs-model.png" alt="String field named model inside llm with google/gemini-2.5-flash-lite as the default." width="960" height="928" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-Repeat for `min_confidence`. Choose **number** to allow decimals. Set the default to `0.8`, the minimum to `0`, and the maximum to `1`.
+Your app reads `llm.model` to choose the model for a request. Bundling the name makes the setting available offline. Calling a hosted model still requires a connection.
+
+### Flex tier switch
+
+On the same **llm** row, select **Add field** again. Name the field `use_flex_tier`, choose **boolean**, set the default to `true`, and select **Add field**.
+
+<figure class="workflow-shot" style="max-width: 480px">
+  <a href="/images/workflows/sdk-configs-boolean.png"><img src="/images/workflows/sdk-configs-boolean.png" alt="Boolean field named use_flex_tier inside llm with true selected as its default." width="960" height="840" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+</figure>
+
+Use this flag to decide when your app can request flex tier. For example, allow it for background jobs that can wait, and use the standard tier for interactive requests. Turning off the flag disables flex tier for both.
+
+## Offer a summer or winter theme
+
+Use a string with allowed values when you want a dropdown. A single `theme` field lets the app select one season at a time.
+
+1. On **Config root**, select **Add field**. Enter `theme`, choose **string**, and set the default to `summer`.
+2. Expand **Validation rules (optional)** and select **Add allowed value**. The editor fills the first option with `summer`.
+3. Select **Add allowed value** again and enter `winter`. Select **Add field** to confirm.
+
+<figure class="workflow-shot" style="max-width: 480px">
+  <a href="/images/workflows/sdk-configs-field.png"><img src="/images/workflows/sdk-configs-field.png" alt="String field named theme with summer selected as the default and summer and winter listed as allowed values." width="960" height="1204" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+</figure>
+
+The table shows **enum** for this field. The value is still a string. The bundled schema accepts only `summer` or `winter`.
+
+## Add a local inference threshold
+
+1. On **Config root**, select **Add group** and create `local_inference` alongside `llm`.
+2. On the **local_inference** row, select **Add field**. Enter `confidence_threshold`, choose **number**, and set the default to `0.9`.
+3. Expand **Validation rules (optional)**. Set **Minimum** to `0` and **Maximum** to `1`, then select **Add field**.
+
+<figure class="workflow-shot" style="max-width: 480px">
+  <a href="/images/workflows/sdk-configs-nested.png"><img src="/images/workflows/sdk-configs-nested.png" alt="Number field confidence_threshold inside local_inference with a default of 0.9 and bounds of 0 and 1." width="960" height="1080" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+</figure>
+
+Your app can use `local_inference.confidence_threshold` to show a local prediction only when its confidence score is at least `0.9`.
 
 ### Choose a field type
 
-The **Type** menu offers seven JSON Schema types. Scroll the menu to see the full list.
+The **Type** menu offers seven JSON Schema types.
 
 | Type | Example default | When to use it |
 | --- | --- | --- |
-| `string` | `balanced` | Text such as a model preset. Enter the text without quotes. You can restrict it to a list of allowed values. |
-| `integer` | `3` | A whole number, such as a maximum result count. |
-| `number` | `0.8` | A value that can include decimals, such as a confidence threshold. |
-| `boolean` | `false` | A switch or feature flag. Choose `true` or `false`. |
-| `array` | `["person", "car"]` | An ordered list. Enter a JSON array. An override replaces the entire list. |
-| `object` | `{"width": 640, "height": 480}` | Related settings. Enter a JSON object or use **Add group** to build it field by field. |
+| `boolean` | `true` | A switch or feature flag, such as whether to allow flex tier. |
+| `string` | `summer` | Text such as a model name or a theme. Add allowed values to restrict the choices. |
+| `number` | `0.9` | A value that can include decimals, such as a confidence threshold. |
+| `integer` | `3` | A whole number, such as a retry limit. |
+| `array` | `["en", "fr"]` | An ordered list. Enter a JSON array. An override replaces the entire list. |
+| `object` | `{"enabled": true}` | Related settings. Enter a JSON object or use **Add group** to build it field by field. |
 | `null` | `null` | An explicit JSON null. This type accepts only `null`. A field with no default and no override is absent instead. |
 
-For a string, add each allowed value separately under **Validation rules (optional)**. The default must be one of the choices. For `integer` and `number`, the minimum and maximum are inclusive.
+## Publish overrides
 
-## Publish an override
-
-In **Remote value**, set `max_results` to `5` and leave `min_confidence` alone. The green line marks the changed value.
-
-Before publishing, open **Download → Full config** to review everything a device can fetch. Check inherited defaults for sensitive data, even if you changed only one override.
+In **Remote value**, switch `use_flex_tier` off and choose `winter` for `theme`. Leave `model` and `confidence_threshold` at their defaults.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-edit.png"><img src="/images/workflows/sdk-configs-edit.png" alt="Remote Config in edit mode with 5 in the max_results remote input, the reset arrow beside it, and Download next to Publish." width="2012" height="770" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-edit.png"><img src="/images/workflows/sdk-configs-edit.png" alt="Remote Config in edit mode with use_flex_tier switched off and winter selected in the theme dropdown." width="2012" height="1046" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
+
+Before publishing, open **Download → Full config** to review everything a device can fetch. Check inherited defaults for sensitive data, too.
 
 To remove an override, select the **Use default** arrow beside the remote value. To change the default or validation rules, select the pencil beside the field name.
 
@@ -93,7 +121,7 @@ The footer shows the size of **Overrides** and **JSON Schema**. Each has a separ
 
 Select **Publish** to save. WildEdge validates the defaults and the full config, then stores the schema and the explicit overrides together for the project. Each successful publication gets a new **Updated at** revision. The editor returns to read-only mode.
 
-On a fetch, WildEdge starts with the published defaults and applies the overrides. It merges nested objects field by field and replaces arrays and individual values. For example, publishing a new `min_confidence` default changes the online threshold. The `max_results` override stays at `5` until you change or clear it and publish again.
+On a fetch, WildEdge starts with the published defaults and applies the overrides. It merges nested objects field by field and replaces arrays and individual values. For example, overriding `llm.use_flex_tier` leaves `llm.model` at its published default.
 
 If someone else published while you were editing, download your edits, reload the project, and reapply your changes to the latest revision.
 
@@ -131,7 +159,7 @@ To check a rollout, compare **Updated at** in the dashboard with `updated_at` in
 After publishing, open **Download** in read-only mode. This gives you files for the saved revision. Downloads made while editing can include unpublished changes.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-download.png"><img src="/images/workflows/sdk-configs-download.png" alt="The published config with the Download menu open, showing Full config, Overrides, and JSON Schema." width="2012" height="810" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-download.png"><img src="/images/workflows/sdk-configs-download.png" alt="The published config with the Download menu open, showing Full config, Overrides, and JSON Schema." width="2012" height="1046" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
 | Download | File | How to use it |
@@ -140,36 +168,41 @@ After publishing, open **Download** in read-only mode. This gives you files for 
 | **JSON Schema** | `sdk-config.schema.json` | **Bundle this file with your app.** It contains the field types, validation rules, and offline defaults the SDK needs. |
 | **Overrides** | `sdk-config.overrides.json` | Review just the explicit overrides or pass them to an MCP tool. |
 
-In the camera example, **Full config** includes the override of `5` and the inherited threshold of `0.8`.
+**Full config** includes the selected theme, the flex tier flag, and the two inherited values.
 
 ```json
 {
-  "detection": {
-    "max_results": 5,
-    "min_confidence": 0.8
+  "llm": {
+    "model": "google/gemini-2.5-flash-lite",
+    "use_flex_tier": false
+  },
+  "theme": "winter",
+  "local_inference": {
+    "confidence_threshold": 0.9
   }
 }
 ```
 
-The **Overrides** file contains only the value you changed.
+**Overrides** contains only the two values you set explicitly.
 
 ```json
 {
-  "detection": {
-    "max_results": 5
-  }
+  "llm": { "use_flex_tier": false },
+  "theme": "winter"
 }
 ```
 
-The **JSON Schema** keeps the original offline limit of `3` in `properties.detection.default`. Copying the full config into your defaults would make `5` the offline limit, too.
+**JSON Schema** keeps the offline defaults of `true` for `llm.use_flex_tier` and `summer` for `theme`. If you copy the full config into your defaults, the app will also start in winter mode with flex tier disabled when it cannot reach WildEdge.
 
 ## Read settings in the app
 
 ### Bundle the schema with your app
 
+The examples below use the Python SDK version 0.4.0.
+
 1. Download **JSON Schema** after publishing. Save `sdk-config.schema.json` alongside your Python script and include it in your application package.
-2. [Configure the Python SDK](/setup/sdk#_2-configure-your-project-credentials) with `WILDEDGE_DSN`. At startup, load the local file and register it with `wildedge.set_config_schema()` before calling `get_config()`.
-3. Read the settings where your app needs them. You can do this on first launch even if the device has never connected to your WildEdge instance.
+2. [Configure the Python SDK](/setup/sdk#_2-configure-your-project-credentials) with `WILDEDGE_DSN`. At startup, load the local file and register it with `wildedge.set_config_schema()`.
+3. Read the bundled defaults immediately. Call `wildedge.get_config()` when the app is ready to fetch remote settings.
 
 ```python
 from pathlib import Path
@@ -179,17 +212,22 @@ import wildedge
 schema_path = Path(__file__).with_name("sdk-config.schema.json")
 wildedge.set_config_schema(schema_path.read_text(encoding="utf-8"))
 
-# Use bundled defaults immediately, without a network request.
+# Start with the bundled theme without making a network request.
 startup = wildedge.get_config(defaults_only=True)
-limit = startup["detection"]["max_results"]  # 3
+theme = startup["theme"]  # "summer"
 
-# Fetch when the app is ready to check for remote settings.
+# Apply the published settings if the fetch and validation succeed.
 settings = wildedge.get_config()
-limit = settings["detection"]["max_results"]  # 5 online, 3 if the request fails
-threshold = settings["detection"]["min_confidence"]  # 0.8
+theme = settings["theme"]  # "winter" after a successful fetch
+model = settings["llm"]["model"]
+threshold = settings["local_inference"]["confidence_threshold"]  # 0.9
+
+
+def use_flex_tier(*, can_wait: bool) -> bool:
+    return can_wait and settings["llm"]["use_flex_tier"]
 ```
 
-Only the schema is required for offline defaults and validation. The SDK fetches the current config using the DSN. Keep the schema available locally so a server outage cannot prevent startup.
+For a background request, call `use_flex_tier(can_wait=True)`. The published override makes it return `False`. If the config fetch fails, the bundled flag allows flex tier for that request. An interactive request with `can_wait=False` always gets `False`.
 
 ::: details Paste the schema into your app instead
 
@@ -202,13 +240,28 @@ wildedge.set_config_schema(r"""
 {
   "type": "object",
   "properties": {
-    "detection": {
+    "llm": {
       "type": "object",
       "properties": {
-        "max_results": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "min_confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        "model": { "type": "string" },
+        "use_flex_tier": { "type": "boolean" }
       },
-      "default": { "max_results": 3, "min_confidence": 0.8 }
+      "default": {
+        "model": "google/gemini-2.5-flash-lite",
+        "use_flex_tier": true
+      }
+    },
+    "theme": {
+      "type": "string",
+      "default": "summer",
+      "enum": ["summer", "winter"]
+    },
+    "local_inference": {
+      "type": "object",
+      "properties": {
+        "confidence_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "default": { "confidence_threshold": 0.9 }
     }
   },
   "additionalProperties": false
@@ -216,41 +269,24 @@ wildedge.set_config_schema(r"""
 """)
 
 settings = wildedge.get_config()
-limit = settings["detection"]["max_results"]
-threshold = settings["detection"]["min_confidence"]
+theme = settings["theme"]
+allow_flex = settings["llm"]["use_flex_tier"]
 ```
 
 :::
 
 ### How the SDK chooses values
 
-The Python SDK fills any missing fields from the bundled defaults and validates the result against the bundled schema. If WildEdge is unreachable or validation fails, `wildedge.get_config()` returns the bundled defaults, even after a previous successful fetch. Use `wildedge.get_config(strict=True)` to raise `ConfigError` on those failures during testing.
+The Python SDK fills missing fields from the bundled defaults and validates the result against the bundled schema. If WildEdge is unreachable or any field fails validation, `wildedge.get_config()` returns the complete set of bundled defaults, even after a previous successful fetch. In version 0.4.0, use `wildedge.get_config(strict=True)` to raise `ConfigError` on those failures during testing.
 
-| What the device receives | `max_results` | `min_confidence` |
-| --- | ---: | ---: |
-| Published config with a limit override of `5` | 5 | 0.8 |
-| Published config after clearing that override | 3 | 0.8 |
-| No connection or a failed fetch | 3 | 0.8 |
-| Received limit of `50`, above the bundled maximum of `10` | 3 | 0.8 |
+| What the app receives | `llm.use_flex_tier` | `theme` |
+| --- | --- | --- |
+| Published config with both overrides | `false` | `winter` |
+| Published config after clearing only the theme override | `false` | `summer` |
+| No connection or a failed fetch | `true` | `summer` |
+| A response with an unsupported theme such as `spring` | `true` | `summer` |
 
 Publishing a new default can change online behavior on the next fresh fetch. To change the offline fallback on installed devices, ship an updated schema with the app. Keep new values compatible with schemas already in use.
-
-## Nest a group
-
-To keep display settings together, add an `overlay` group inside `detection`.
-
-1. Select **Enable edit mode**. On the **detection** row, select **Add group**, enter `overlay`, and select **Add group** to confirm.
-2. On the **overlay** row, select **Add field**. Enter `show_labels`, choose **boolean**, and set the default to `false`. Select **Add field** to confirm.
-
-<figure class="workflow-shot" style="max-width: 480px">
-  <a href="/images/workflows/sdk-configs-boolean.png"><img src="/images/workflows/sdk-configs-boolean.png" alt="Add field dialog inside detection / overlay with show_labels set to boolean and a default of false." width="960" height="840" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-</figure>
-
-The flag now lives at `detection.overlay.show_labels`. The two numeric fields stay directly under `detection`.
-
-<figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-nested.png"><img src="/images/workflows/sdk-configs-nested.png" alt="The detection group contains max_results, min_confidence, and a nested overlay group with the show_labels switch." width="2012" height="954" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-</figure>
 
 ## Manage settings with MCP
 
