@@ -7,7 +7,7 @@ description: Set defaults and publish overrides in Remote Config. Use the WildEd
 
 Use **Remote Config** to change app settings and feature flags without shipping a new app version. Open **Settings → Remote Config** in your project to set defaults and publish overrides. The WildEdge SDK fetches the settings, and your app decides when to apply them.
 
-For example, you can switch to a winter theme and turn off flex tier for model requests while keeping the same model and local inference threshold.
+You can set an offline default for each field and define which values your app accepts. WildEdge uses those rules to generate a JSON Schema for the SDK.
 
 ::: warning Treat Remote Config as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
@@ -34,42 +34,46 @@ Here, `llm.use_flex_tier` changes from `true` to `false` and `theme` changes fro
 
 If the card is missing, check that you have the company admin role and that Remote Config is enabled for the project.
 
-## Create a group for model settings
+## Add a typed key-value pair
 
-1. Select **Enable edit mode**. In the **Fields** view, select **Add group** on the **Config root** row.
-2. Enter `llm` as the **Group name** and select **Add group** to confirm.
+Each field is a key-value pair. The **key** is the name your app reads. The **type** defines which values it accepts. For example, a boolean accepts `true` or `false`, while a string can hold a model name.
+
+1. Select **Enable edit mode** and open **Fields**.
+2. Select **Add field** on **Config root** for a top-level key, or on a group for a nested key.
+3. Enter the key in **Field name**, choose a **Type**, and set a **Default value** that works offline.
+4. Optionally, expand **Validation rules** to limit the allowed values or set a numeric range. Select **Add field** to confirm.
+
+WildEdge generates a **JSON Schema** from these fields, defaults, and rules. [Bundle the schema with your app](#bundle-the-schema-with-your-app) so the SDK can check each remote config against the values your code expects. For example, if the schema expects a boolean and the server sends the string `"false"`, the Python SDK rejects the response and returns the bundled defaults.
+
+### Group related keys
+
+Groups are optional. A group works like a folder in the editor and becomes a nested object in JSON. To create one, select **Add group** on **Config root**, enter a **Group name**, and select **Add group** to confirm.
+
+For example, create a group called `llm` for the next two fields. Adding `model` inside it gives your app the path `llm.model`.
 
 <figure class="workflow-shot" style="max-width: 420px">
   <a href="/images/workflows/sdk-configs-group.png"><img src="/images/workflows/sdk-configs-group.png" alt="Add group dialog with llm entered as the group name." width="840" height="548" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-A group works like a folder in the editor and becomes a nested object in JSON. Use **Add field** on the **llm** row to keep model settings together. Use **Add field** on **Config root** for settings that apply to the whole app.
+### String for text
 
-## Add a model name and a feature flag
-
-### Model name
-
-On the **llm** row, select **Add field**. Enter `model` as the **Field name**, choose **string**, and set **Default value** to `google/gemini-2.5-flash-lite`. Enter the name without quotes and select **Add field**.
+Choose **string** for a text value such as a model name. On the **llm** row, add a field named `model` with the default `google/gemini-2.5-flash-lite`. Enter the text without quotes.
 
 <figure class="workflow-shot" style="max-width: 480px">
   <a href="/images/workflows/sdk-configs-model.png"><img src="/images/workflows/sdk-configs-model.png" alt="String field named model inside llm with google/gemini-2.5-flash-lite as the default." width="960" height="928" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-Your app reads `llm.model` to choose the model for a request. Bundling the name makes the setting available offline. Calling a hosted model still requires a connection.
+### Boolean for a switch
 
-### Flex tier switch
-
-On the same **llm** row, select **Add field** again. Name the field `use_flex_tier`, choose **boolean**, set the default to `true`, and select **Add field**.
+Choose **boolean** to enable or disable a feature. For example, add `use_flex_tier` to **llm** with a default of `true`. Your app can check this flag before requesting flex tier for a background job.
 
 <figure class="workflow-shot" style="max-width: 480px">
   <a href="/images/workflows/sdk-configs-boolean.png"><img src="/images/workflows/sdk-configs-boolean.png" alt="Boolean field named use_flex_tier inside llm with true selected as its default." width="960" height="840" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-Use this flag to decide when your app can request flex tier. For example, allow it for background jobs that can wait, and use the standard tier for interactive requests. Turning off the flag disables flex tier for both.
+### String with a list of allowed values
 
-## Offer a summer or winter theme
-
-Use a string with allowed values when you want a dropdown. A single `theme` field lets the app select one season at a time.
+Use this option when your app supports a fixed set of choices. For example, a theme selector can accept either `summer` or `winter`.
 
 1. On **Config root**, select **Add field**. Enter `theme`, choose **string**, and set the default to `summer`.
 2. Expand **Validation rules (optional)** and select **Add allowed value**. The editor fills the first option with `summer`.
@@ -79,11 +83,13 @@ Use a string with allowed values when you want a dropdown. A single `theme` fiel
   <a href="/images/workflows/sdk-configs-field.png"><img src="/images/workflows/sdk-configs-field.png" alt="String field named theme with summer selected as the default and summer and winter listed as allowed values." width="960" height="1204" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-The table shows **enum** for this field. The value is still a string. The bundled schema accepts only `summer` or `winter`.
+The dashboard shows **enum** and offers a dropdown. The schema records the choices as `"enum": ["summer", "winter"]`. Your app receives one string, such as `"winter"`.
 
-## Add a local inference threshold
+### Number with a range
 
-1. On **Config root**, select **Add group** and create `local_inference` alongside `llm`.
+Choose **number** for a value that can include decimals. For example, you can limit a confidence threshold to values from `0` to `1`.
+
+1. On **Config root**, select **Add group** and create `local_inference`.
 2. On the **local_inference** row, select **Add field**. Enter `confidence_threshold`, choose **number**, and set the default to `0.9`.
 3. Expand **Validation rules (optional)**. Set **Minimum** to `0` and **Maximum** to `1`, then select **Add field**.
 
@@ -91,9 +97,7 @@ The table shows **enum** for this field. The value is still a string. The bundle
   <a href="/images/workflows/sdk-configs-nested.png"><img src="/images/workflows/sdk-configs-nested.png" alt="Number field confidence_threshold inside local_inference with a default of 0.9 and bounds of 0 and 1." width="960" height="1080" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
-Your app can use `local_inference.confidence_threshold` to show a local prediction only when its confidence score is at least `0.9`.
-
-### Choose a field type
+## Supported field types
 
 The **Type** menu offers seven JSON Schema types.
 
@@ -109,7 +113,7 @@ The **Type** menu offers seven JSON Schema types.
 
 ## Publish overrides
 
-In **Remote value**, switch `use_flex_tier` off and choose `winter` for `theme`. Leave `model` and `confidence_threshold` at their defaults.
+To override a default, change the field in the **Remote value** column. For example, switch `use_flex_tier` off and choose `winter` for `theme`. Leave `model` and `confidence_threshold` at their defaults.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/sdk-configs-edit.png"><img src="/images/workflows/sdk-configs-edit.png" alt="Remote Config in edit mode with use_flex_tier switched off and winter selected in the theme dropdown." width="2012" height="1046" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
