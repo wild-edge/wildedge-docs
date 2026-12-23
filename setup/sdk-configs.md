@@ -1,18 +1,19 @@
 ---
 title: Remote Config
-description: Set defaults and publish overrides in Remote Config. Use the WildEdge SDK to fetch settings, validate them, and start offline.
+description: Set defaults and publish overrides in Remote Config. Use the WildEdge SDK to fetch and validate remote config and start offline.
 ---
 
 # Remote Config
 
-Use **Remote Config** to change app settings and feature flags without shipping a new app version. Open **Settings → Remote Config** in your project to set defaults and publish overrides.
+Use **Remote Config** to change app behavior and feature flags without shipping a new app version. Open **Settings → Remote Config** in your project to set defaults and publish overrides.
 
-Bundle the generated JSON Schema with your app so it can start with local defaults, even offline. Your app chooses when to ask the SDK for updates, for example when connectivity returns. If the fetch fails or the response doesn’t match the schema, the SDK returns the bundled defaults.
+Your app can start with the defaults in its bundled JSON Schema, even offline. When your app requests an update, the WildEdge instance returns the latest remote config as JSON.
 
 <figure class="workflow-shot">
-  <a href="/images/remote-config.svg"><img src="/images/remote-config.svg" alt="A phone starts with the bundled summer theme and requests settings from Remote Config. The SDK uses the winter theme if the response passes validation and falls back to summer if the request or validation fails." width="688" height="387"></a>
-  <figcaption>The app starts with the summer theme. It can switch to winter after the SDK fetches and validates the published settings.</figcaption>
+  <a href="/images/remote-config.svg"><img src="/images/remote-config.svg" alt="The mobile client starts with defaults, requests remote config from WildEdge, and uses the remote config returned as JSON." width="688" height="215"></a>
 </figure>
+
+The SDK checks the remote config against the bundled schema. If the request or validation fails, the SDK returns the bundled defaults.
 
 ::: warning Treat Remote Config as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
@@ -34,7 +35,7 @@ Here, `llm.use_flex_tier` changes from `true` to `false` and `theme` changes fro
 2. Select **Settings** in the sidebar. On the **Remote Config** card, select **View**.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/sdk-configs-settings.png"><img src="/images/workflows/sdk-configs-settings.png" alt="Remote Config in project settings with the View button on the right." width="1440" height="206" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/sdk-configs-settings.png"><img src="/images/workflows/sdk-configs-settings.png" alt="Remote Config on the project Settings page with the View button on the right." width="1440" height="206" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
 If the card is missing, check that you have the company admin role and that Remote Config is enabled for the project.
@@ -117,7 +118,7 @@ The **Type** menu offers seven JSON Schema types.
 | `number` | `0.9` | A value that can include decimals, such as a confidence threshold. |
 | `integer` | `3` | A whole number, such as a retry limit. |
 | `array` | `["en", "fr"]` | An ordered list. Enter a JSON array. An override replaces the entire list. |
-| `object` | `{"enabled": true}` | Related settings. Enter a JSON object or use **Add group** to build it field by field. |
+| `object` | `{"enabled": true}` | Related fields. Enter a JSON object or use **Add group** to build it field by field. |
 | `null` | `null` | An explicit JSON null. This type accepts only `null`. A field with no default and no override is absent instead. |
 
 ## Publish overrides
@@ -144,13 +145,13 @@ If someone else published while you were editing, download your edits, reload th
 
 ### When devices see a change
 
-**Allow a few minutes for a published change to appear.** Publishing saves a revision on the server. Your app picks it up when it next fetches a fresh response and applies the settings. An app that fetches only at startup may need a restart.
+**Allow a few minutes for a published change to appear.** Publishing saves a revision on the server. Your app picks it up when it next fetches and applies the updated remote config. An app that fetches only at startup may need a restart.
 
-WildEdge uses the following cache settings by default.
+The default cache durations depend on where the response is stored.
 
 | Layer | What happens after publishing |
 | --- | --- |
-| WildEdge server | WildEdge clears the project’s cached settings after the database commit. Server cache entries normally expire after 60 seconds. |
+| WildEdge server | WildEdge clears the project’s cached remote config after the database commit. Server cache entries normally expire after 60 seconds. |
 | Device or HTTP client | A client that caches HTTP responses can reuse a previous response for up to 60 seconds from when it was fetched. |
 | Shared HTTP cache | If a caching proxy or CDN handles the request, it can reuse a response for up to 5 minutes from when it was fetched. |
 
@@ -164,14 +165,14 @@ The public config endpoint sends this `Cache-Control` header by default.
 Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=3600, stale-if-error=86400
 ```
 
-The values are in seconds. A [shared cache](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.10) uses `s-maxage` in place of `max-age`. Where the cache supports and permits [serving stale responses](https://www.rfc-editor.org/rfc/rfc5861.html), it may reuse an expired response for up to an hour while refreshing it or up to 24 hours after expiry if a refresh fails. These are fallback windows. They do not determine how often your app fetches settings.
+The values are in seconds. A [shared cache](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.10) uses `s-maxage` in place of `max-age`. Where the cache supports and permits [serving stale responses](https://www.rfc-editor.org/rfc/rfc5861.html), it may reuse an expired response for up to an hour while refreshing it or up to 24 hours after expiry if a refresh fails. These are fallback windows. They do not determine how often your app fetches remote config.
 
-The Python SDK can accept an older response if it passes validation. If the request fails and no cache supplies a response, the default behavior is to use the bundled settings.
+The Python SDK can accept an older response if it passes validation. If the request fails and no cache supplies a response, the SDK returns the bundled defaults.
 :::
 
 To check a rollout, compare **Updated at** in the dashboard with `updated_at` in the [public response](#fetch-directly-with-your-dsn). If the response is older, wait a few minutes and fetch again. If the revisions match but the app still uses defaults, check whether the bundled schema accepts the new values.
 
-## Download the config and schema
+## Download the remote config and schema
 
 After publishing, open **Download** in read-only mode. This gives you files for the saved revision. Downloads made while editing can include unpublished changes.
 
@@ -211,7 +212,7 @@ After publishing, open **Download** in read-only mode. This gives you files for 
 
 **JSON Schema** keeps the offline defaults of `true` for `llm.use_flex_tier` and `summer` for `theme`. If you copy the full config into your defaults, the app will also start in winter mode with flex tier disabled when it cannot reach WildEdge.
 
-## Read settings in the app
+## Read remote config in the app
 
 ### Bundle the schema with your app
 
@@ -219,7 +220,7 @@ The Python SDK uses the schema bundled with your app for offline defaults and va
 
 1. Download **JSON Schema** after publishing. Save `sdk-config.schema.json` alongside your Python script and include it in your application package.
 2. [Configure the Python SDK](/setup/sdk#_2-configure-your-project-credentials) with `WILDEDGE_DSN`. At startup, load the local file and register it with `wildedge.set_config_schema()`.
-3. Read the bundled defaults immediately. Call `wildedge.get_config()` when the app is ready to fetch remote settings.
+3. Read the bundled defaults immediately. Call `wildedge.get_config()` when the app is ready to fetch remote config.
 
 ```python
 from pathlib import Path
@@ -233,15 +234,15 @@ wildedge.set_config_schema(schema_path.read_text(encoding="utf-8"))
 startup = wildedge.get_config(defaults_only=True)
 theme = startup["theme"]  # "summer"
 
-# Apply the published settings if the fetch and validation succeed.
-settings = wildedge.get_config()
-theme = settings["theme"]  # "winter" after a successful fetch
-model = settings["llm"]["model"]
-threshold = settings["local_inference"]["confidence_threshold"]  # 0.9
+# Use the remote config if the fetch and validation succeed.
+config = wildedge.get_config()
+theme = config["theme"]  # "winter" after a successful fetch
+model = config["llm"]["model"]
+threshold = config["local_inference"]["confidence_threshold"]  # 0.9
 
 
 def use_flex_tier(*, can_wait: bool) -> bool:
-    return can_wait and settings["llm"]["use_flex_tier"]
+    return can_wait and config["llm"]["use_flex_tier"]
 ```
 
 For a background request, call `use_flex_tier(can_wait=True)`. The published override makes it return `False`. If the config fetch fails, the bundled flag allows flex tier for that request. An interactive request with `can_wait=False` always gets `False`.
@@ -285,9 +286,9 @@ wildedge.set_config_schema(r"""
 }
 """)
 
-settings = wildedge.get_config()
-theme = settings["theme"]
-allow_flex = settings["llm"]["use_flex_tier"]
+config = wildedge.get_config()
+theme = config["theme"]
+allow_flex = config["llm"]["use_flex_tier"]
 ```
 
 :::
@@ -305,9 +306,9 @@ The Python SDK fills missing fields from the bundled defaults and validates the 
 
 Publishing a new default can change online behavior on the next fresh fetch. To change the offline fallback on installed devices, ship an updated schema with the app. Keep new values compatible with schemas already in use.
 
-## Manage settings with MCP
+## Manage remote config with MCP
 
-Company admins can use the [WildEdge MCP tools](/mcp#supported-tools) to read and publish settings.
+Company admins can use the [WildEdge MCP tools](/mcp#supported-tools) to read and publish remote config.
 
 1. Call `get_sdk_config` to read the saved overrides, schema, and `updated_at` revision.
 2. If the project has no schema, call `generate_sdk_config_schema` and review the proposed defaults. This step does not publish anything.
@@ -317,7 +318,7 @@ Each supplied object replaces its saved counterpart. Passing **Full config** as 
 
 ## Fetch directly with your DSN
 
-Use the same [project DSN](/administration/keys#create-and-test-a-project-key) you use for telemetry. The UUID at the end identifies a **project key**. WildEdge looks up the project that owns the key, so all enabled keys for that project return the same published settings. You don’t need a company slug or a separate project ID.
+Use the same [project DSN](/administration/keys#create-and-test-a-project-key) you use for telemetry. The UUID at the end identifies a **project key**. WildEdge looks up the project that owns the key, so all enabled keys for that project return the same remote config. You don’t need a company slug or a separate project ID.
 
 ```text
 DSN          https://<ingest-secret>@ingest.wildedge.dev/<project-key-uuid>
@@ -326,7 +327,7 @@ Config URL   https://ingest.wildedge.dev/api/sdk-configs/<project-key-uuid>
 
 Build the URL locally using the DSN’s host and key UUID. **Keep the ingestion secret out of the config request.** Anyone with the config URL can read the full published config. If an older DSN ends in a key name, copy the current DSN from **Settings → Project Keys**.
 
-To inspect what a device can fetch without the SDK, run this Python example with `WILDEDGE_DSN` set in your environment. It prints the published revision and settings. If you use this approach in your app, validate the result and handle offline fallback yourself.
+To inspect what a device can fetch without the SDK, run this Python example with `WILDEDGE_DSN` set in your environment. It prints the published revision and remote config. If you use this approach in your app, validate the result and handle offline fallback yourself.
 
 ```python
 import json
@@ -346,4 +347,4 @@ with urlopen(url, timeout=5) as response:
 print(json.dumps(payload, indent=2))
 ```
 
-The response contains the full `config` and its `updated_at` revision. The downloaded schema records its own publication revision in `x-wildedge.updated_at`. An older bundled schema can still accept newer settings. Always validate the values, even when the timestamps match.
+The response contains the full `config` and its `updated_at` revision. The downloaded schema records its own publication revision in `x-wildedge.updated_at`. An older bundled schema can still accept a newer remote config. Always validate the values, even when the timestamps match.
