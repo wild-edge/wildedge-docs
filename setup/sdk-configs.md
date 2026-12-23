@@ -183,7 +183,7 @@ After publishing, open **Download** in read-only mode. This gives you files for 
 | Download | File | How to use it |
 | --- | --- | --- |
 | **Full config** | `sdk-config.json` | Check what an online device should receive under `config`. Use this snapshot to test your app against the published values. |
-| **JSON Schema** | `sdk-config.schema.json` | **Bundle this file with your app.** It contains the field types, validation rules, and offline defaults the SDK needs. |
+| **JSON Schema** | `sdk-config.schema.json` | **Bundle this schema with your app.** It contains the field types, validation rules, and offline defaults the SDK needs. |
 | **Overrides** | `sdk-config.overrides.json` | Review just the explicit overrides or pass them to an MCP tool. |
 
 **Full config** includes the selected theme, the flex tier flag, and the two inherited values.
@@ -216,93 +216,47 @@ After publishing, open **Download** in read-only mode. This gives you files for 
 
 ### Bundle the schema with your app
 
-The Python SDK uses the schema bundled with your app for offline defaults and validation. You can update published values independently as long as they remain compatible with that schema.
+The Python SDK accepts a JSON Schema as a Python dictionary. This example defines one field, `theme`, with two allowed values and an offline default of `summer`.
 
-1. Download **JSON Schema** after publishing. Save `sdk-config.schema.json` alongside your Python script and include it in your application package.
-2. [Configure the Python SDK](/setup/sdk#_2-configure-your-project-credentials) with `WILDEDGE_DSN`. At startup, load the local file and register it with `wildedge.set_config_schema()`.
-3. Read the bundled defaults immediately. Call `wildedge.get_config()` when the app is ready to fetch remote config.
-
-```python
-from pathlib import Path
-
-import wildedge
-
-schema_path = Path(__file__).with_name("sdk-config.schema.json")
-wildedge.set_config_schema(schema_path.read_text(encoding="utf-8"))
-
-# Start with the bundled theme without making a network request.
-startup = wildedge.get_config(defaults_only=True)
-theme = startup["theme"]  # "summer"
-
-# Use the remote config if the fetch and validation succeed.
-config = wildedge.get_config()
-theme = config["theme"]  # "winter" after a successful fetch
-model = config["llm"]["model"]
-threshold = config["local_inference"]["confidence_threshold"]  # 0.9
-
-
-def use_flex_tier(*, can_wait: bool) -> bool:
-    return can_wait and config["llm"]["use_flex_tier"]
-```
-
-For a background request, call `use_flex_tier(can_wait=True)`. The published override makes it return `False`. If the config fetch fails, the bundled flag allows flex tier for that request. An interactive request with `can_wait=False` always gets `False`.
-
-::: details Paste the schema into your app instead
-
-You can also paste the downloaded JSON Schema between the triple quotes. This example omits the optional revision metadata.
+[Configure the Python SDK](/setup/sdk#_2-configure-your-project-credentials) with `WILDEDGE_DSN` to fetch remote config.
 
 ```python
 import wildedge
 
-wildedge.set_config_schema(r"""
-{
-  "type": "object",
-  "properties": {
-    "llm": {
-      "type": "object",
-      "properties": {
-        "model": { "type": "string" },
-        "use_flex_tier": { "type": "boolean" }
-      },
-      "default": {
-        "model": "google/gemini-2.5-flash-lite",
-        "use_flex_tier": true
-      }
+CONFIG_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "theme": {
+            "type": "string",
+            "enum": ["winter", "summer"],
+            "default": "summer",
+        }
     },
-    "theme": {
-      "type": "string",
-      "default": "summer",
-      "enum": ["summer", "winter"]
-    },
-    "local_inference": {
-      "type": "object",
-      "properties": {
-        "confidence_threshold": { "type": "number", "minimum": 0, "maximum": 1 }
-      },
-      "default": { "confidence_threshold": 0.9 }
-    }
-  },
-  "additionalProperties": false
 }
-""")
 
+wildedge.set_config_schema(CONFIG_SCHEMA)
+
+# Start offline without a network request.
+startup = wildedge.get_config(defaults_only=True)
+print(startup["theme"])  # summer
+
+# Fetch and validate the remote config.
 config = wildedge.get_config()
-theme = config["theme"]
-allow_flex = config["llm"]["use_flex_tier"]
+print(config["theme"])  # winter with the published override
 ```
 
-:::
+This schema validates only `theme`. To validate every field in your project, use **Download → JSON Schema** and pass the full schema to `wildedge.set_config_schema()`.
 
 ### How the SDK chooses values
 
-The Python SDK fills missing fields from the bundled defaults and validates the result against the bundled schema. If WildEdge is unreachable or any field fails validation, `wildedge.get_config()` returns the complete set of bundled defaults, even after a previous successful fetch.
+The SDK fills missing fields from the bundled defaults, then validates the result. If the fetch or validation fails, `wildedge.get_config()` returns the bundled defaults.
 
-| What the app receives | `llm.use_flex_tier` | `theme` |
-| --- | --- | --- |
-| Published config with both overrides | `false` | `winter` |
-| Published config after clearing only the theme override | `false` | `summer` |
-| No connection or a failed fetch | `true` | `summer` |
-| A response with an unsupported theme such as `spring` | `true` | `summer` |
+| What the app receives | `config["theme"]` |
+| --- | --- |
+| Published override of `winter` | `"winter"` |
+| Response without a `theme` field | `"summer"` |
+| Unsupported value such as `spring` | `"summer"` |
+| No connection or a failed fetch | `"summer"` |
 
 Publishing a new default can change online behavior on the next fresh fetch. To change the offline fallback on installed devices, ship an updated schema with the app. Keep new values compatible with schemas already in use.
 
