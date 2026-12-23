@@ -130,6 +130,7 @@ export default withMermaid(
               sidebarItem('Companies & projects', '/administration/projects', 'building'),
               sidebarItem('Team & permissions', '/administration/team', 'users'),
               sidebarItem('Keys & tokens', '/administration/keys', 'key'),
+              sidebarItem('Remote Config', '/setup/sdk-configs', 'wrench'),
               sidebarItem('Company limits', '/administration/limits', 'credit-card'),
             ] },
             { text: 'Learn more', items: [
