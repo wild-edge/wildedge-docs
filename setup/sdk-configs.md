@@ -1,11 +1,15 @@
 ---
 title: SDK Configs
-description: Create nested settings in the WildEdge dashboard, publish defaults and overrides, and fetch the full current config with your project DSN.
+description: Use the WildEdge SDK to fetch remote app settings and simple feature flags. Set offline defaults and publish overrides from the dashboard.
 ---
 
 # SDK Configs
 
-With **SDK Configs**, your app can fetch settings from WildEdge whenever it needs them. You define the fields in the dashboard and decide how your app uses them. For example, you could select a model preset at startup or enable a benchmark for the next run.
+An **SDK config** is a set of app settings you publish in the WildEdge dashboard. The name comes from how your app gets those settings. The WildEdge SDK fetches them, and your code decides when and how to apply them.
+
+For example, a camera app can use `show_labels` as a **feature flag**. Set its offline default to `false` and publish a remote override of `true`. The next time the app fetches the new value, it can show labels on detected objects without an app update.
+
+You can also use numeric settings to adjust a confidence threshold or a string to select a model preset.
 
 ::: warning Treat SDK Configs as public
 Anyone with the config URL can read the published values, including defaults. People who install your app can also inspect its bundled schema.
@@ -13,7 +17,7 @@ Anyone with the config URL can read the published values, including defaults. Pe
 Keep API keys, passwords, access tokens, DSN secrets, personal data, and other sensitive information out of defaults, overrides, and schema descriptions. Use feature flags for app behavior only. Enforce permissions and paid access on your server.
 :::
 
-In this example, a camera app shows up to **three detections per frame** when it starts offline. A remote setting raises the limit to **five**. Both cases use the same confidence threshold of **0.8**.
+In the walkthrough below, the camera app shows up to **three detections per frame** when it starts offline. A remote setting raises the limit to **five**. Both cases use the same confidence threshold of **0.8**.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/sdk-configs-read.png"><img src="/images/workflows/sdk-configs-read.png" alt="The detection group shows max_results with an offline default of 3 and a remote override of 5. min_confidence uses its default of 0.8." width="2012" height="610"><span class="workflow-shot-open">Open full-size screenshot</span></a>
