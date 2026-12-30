@@ -22,7 +22,7 @@ The platform guides contain the installation commands and supported integrations
 
 ## 2. Configure your project credentials
 
-Sign in to [WildEdge](https://app.wildedge.dev/), open your project, then open **API Keys** and select **Reveal DSN** on a project key. Configure that DSN using your platform guide.
+Sign in to [WildEdge](https://app.wildedge.dev/) and open **Settings → Project Keys** in your project. Select a key name, then **Reveal DSN**. Configure that DSN using your platform guide.
 
 Keep credentials out of source control. Use separate project keys for integrations you may need to revoke independently.
 
@@ -34,7 +34,7 @@ See [Captured content](/what-we-collect#captured-content) for the ways content c
 
 ## 4. Check your first event
 
-Run one inference through an integration enabled in your SDK. Open **Events** in your WildEdge project and find the new event. Check the model, timing, and available telemetry. Captured inputs and outputs are available only when capture is enabled and supported by the integration.
+Run one inference through an integration enabled in your SDK. Open **Observability → Events** in your WildEdge project and find the new event. Check the model, timing, and available telemetry. Captured inputs and outputs are available only when capture is enabled and supported by the integration.
 
 ## Run an example
 

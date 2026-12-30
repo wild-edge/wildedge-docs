@@ -105,7 +105,7 @@ Under **Ideal answer**, save the response you wanted. **Use response as draft** 
 Open **Analysis** to see a scorecard for each kind of output. It shows how many items were reviewed and the pass rate, or accuracy for classifications, with the counts that passed, failed, or were unscorable. Select a count to filter the items. Pass rate and classification accuracy divide passes by the number of items marked Pass or Fail. Unscorable items count toward review coverage but are excluded from the rate. For example, 9 passes, 3 fails, and 2 unscorable items give a 75% pass rate and 14 reviewed items.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/dataset-scorecard.jpg"><img src="/images/workflows/dataset-scorecard.jpg" alt="Order pagination loops dataset with 12 items. The Analysis scorecard for text shows a 75% pass rate from human review, 12 of 12 reviewed, 9 passed and 3 failed, above the reviewed items." width="1440" height="900" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/dataset-scorecard.jpg"><img src="/images/workflows/dataset-scorecard.jpg" alt="Order pagination loops dataset with 12 items. The Analysis scorecard for text shows a 75% pass rate from human review, 12 of 12 reviewed, 9 passed and 3 failed, above the reviewed items." width="2160" height="1350" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Nine of twelve support replies passed human review. The three failures are the pagination loop.</figcaption>
 </figure>
 

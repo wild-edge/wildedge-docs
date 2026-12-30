@@ -1,5 +1,5 @@
 1. Sign in to [WildEdge](https://app.wildedge.dev/) and open the project that should receive the events.
-2. Open **API Keys** and select **Reveal DSN** on a project key.
+2. Open **Settings → Project Keys**, select the key name, then **Reveal DSN**.
 
 The DSN looks like this:
 

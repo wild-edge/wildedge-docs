@@ -38,7 +38,7 @@ Bifrost v2.5.1, configured with its `otel` plugin. [Set up Bifrost](/gateways/bi
 
 ## Query gateway events
 
-Use the `gateway` column to identify gateway events in SQL on the **Analytics** page or through [MCP](/mcp). Events sent directly from your app leave this column empty.
+To find gateway events, query the `gateway` column in the [Analytics editor](/monitoring/query) or through [MCP](/mcp). Events sent directly from your app leave this column empty.
 
 | Column | What it holds |
 | --- | --- |

@@ -5,10 +5,10 @@ description: Sample incoming inference events, track rubric scores over time, an
 
 # Live Evals
 
-Use **Live Evals** to monitor the quality of model outputs as events arrive in your project. Choose which [rubrics](/evaluations/rubrics) to run and what percentage of eligible events to sample. WildEdge scores each selected event in the background.
+Open **Quality → Monitoring** to see how Live Evals scores model outputs as events arrive. Choose which [rubrics](/evaluations/rubrics) to run and what percentage of eligible events to sample. WildEdge scores each selected event in the background.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/eval-overview.jpg"><img src="/images/workflows/eval-overview.jpg" alt="News Reader scores for four article summaries. The first library summary scores 100 for format and style but 0 for factual accuracy." width="2002" height="1117" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/eval-overview.jpg"><img src="/images/workflows/eval-overview.jpg" alt="News Reader scores for four article summaries. The first library summary scores 100 for format and style but 0 for factual accuracy." width="2160" height="1250" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>The first summary in the <a href="https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168">News Reader demo</a> reads well and uses the right format, but it changes the library opening date. Select the row to see why it scored 0 for Sticking to the truth.</figcaption>
 </figure>
 
@@ -22,7 +22,7 @@ At **5%**, expect about 50 evaluations per 1,000 eligible events. The actual cou
 
 ## Configure sampling
 
-1. Open your project’s **Live Evals → Events** tab. Select **Configure sampling** during setup or the **Sampling** button showing the current percentage.
+1. Open **Quality → Monitoring**. The **Events** tab opens by default. Select **Configure sampling** during setup or the **Sampling** button showing the current percentage.
 2. Under **Rubrics to monitor**, choose the rubrics to run.
 3. Set **Percentage of eligible events**. Start with **5%** for a sample, use **100%** for every eligible event, or set **0%** to pause automatic sampling and [evaluate events manually](/evaluations/manual-evaluations).
 4. If a criterion uses an LLM judge, check that its OpenRouter integration is active.
@@ -41,7 +41,7 @@ For example, at 5% sampling, WildEdge selects about 50 of every 1,000 eligible e
 
 ## Read scores over time
 
-Open **Live Evals → Events** and choose a time range that includes the original events. The chart at the top plots event time on the horizontal axis and score on the vertical axis. The counts above the plot show how many eligible events were sampled and how many evaluations you started manually.
+Open **Quality → Monitoring** and choose a time range that includes the original events. The chart at the top plots event time on the horizontal axis and score on the vertical axis. The counts above the plot show how many eligible events were sampled and how many evaluations you started manually.
 
 - **All rubrics** shows a different color for each rubric. Each line averages up to the 10 most recent available scores for that rubric.
 - Select a **rubric** or **criterion** under **Scores over time** to see individual events, the rolling average, and reference lines for the minimum, average, and maximum in the selected range.

@@ -69,7 +69,7 @@ GROUP BY model_name
 ORDER BY p95_ms DESC
 ```
 
-- **Write SQL or build without it.** **Analytics** has a builder with filters and axes. **SQL** takes raw queries.
+- **Write SQL or build without it.** Open the [Analytics editor](/monitoring/query) from a dashboard to use the builder with filters and axes. **SQL** takes raw queries.
 - **Ask in plain language.** Describe what you want, for example "average latency by device model last 7 days", and WildEdge generates the SQL. This uses an AI provider key you add in **Settings**.
 - **Save as a chart.** A saved query becomes a **chart**: a table, a stat, a line, or a bar. You can download results as CSV.
 

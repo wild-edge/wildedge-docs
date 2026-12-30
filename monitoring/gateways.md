@@ -5,11 +5,11 @@ description: Track gateway spend, see how requests were routed, and investigate 
 
 # Gateways <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/the-one-with-the-gateway/gateways?hours=168" aria-label="Open Gateways in the demo">See Demo</a>
 
-See what your gateway traffic costs, which model served each route, and whether retries or fallbacks recovered requests. Start with a time range, then open individual provider attempts in Events.
+Open **Observability → Gateways** to see costs, routing and retries. In the demo, choose **The One with the Gateway** to see this page. Start with a time range, then open individual provider attempts in Events.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/gateways.jpg"><img src="/images/workflows/gateways.jpg" alt="Seven days of OpenRouter traffic with 128,030 requests, $6,248.71 in spend, and a spike in failures and recoveries on September 24." width="1536" height="1296"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In this illustrated workload, a spike in failures and recoveries stands out on September 24. The interactive demo uses a different traffic set.</figcaption>
+  <a href="/images/workflows/gateways.jpg"><img src="/images/workflows/gateways.jpg" alt="Seven days of gateway traffic with 3,987 requests, 4,065 attempts and 293 failed requests." width="2304" height="2742"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>Of 3,987 requests, 78 succeeded after a failed attempt. Rate limits accounted for 274 of the 293 failed requests.</figcaption>
 </figure>
 
 ## Read the gateway overview
@@ -27,7 +27,7 @@ See what your gateway traffic costs, which model served each route, and whether 
 In **Recent failed requests**, select **View events**, open an attempt, and expand **Gateway details**. The example below shows a rate-limited OpenRouter attempt that took 350 ms. The request ID lets you identify the other recorded attempts for the same request when there are any.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/gateways-attempt.jpg"><img src="/images/workflows/gateways-attempt.jpg" alt="Failed OpenRouter provider attempt showing the RATE_LIMITED error, duration, and request ID in Gateway details." width="1536" height="925" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/gateways-attempt.jpg"><img src="/images/workflows/gateways-attempt.jpg" alt="Failed OpenRouter provider attempt showing the RATE_LIMITED error, duration, and request ID in Gateway details." width="2304" height="1820" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
 </figure>
 
 [Open a rate-limited request in the demo](https://wildedge.dev/demo/wildedge-demolabs/the-one-with-the-gateway/events?hours=168&source=gateway&spanRole=provider_attempt&requestId=demo-gateway-request-6) · [Set up gateway monitoring](/llm-gateways)

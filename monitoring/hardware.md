@@ -5,10 +5,10 @@ description: Compare thermal state, accelerator use, and inference latency acros
 
 # Hardware <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/car-classifier/hardware?hours=168" aria-label="Open Hardware in the demo">See Demo</a>
 
-Use Hardware to investigate whether slow on-device inference is concentrated on a particular device model or under specific operating conditions.
+Open **Observability → Hardware** to check whether slow inferences cluster on a particular device model or under specific operating conditions.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/hardware-overview.jpg"><img src="/images/workflows/hardware-overview.jpg" alt="Hardware overview showing four summary metrics, charts for thermal state, accelerator usage, latency and charging state, and a three-row device fleet." width="1280" height="1100"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/hardware-overview.jpg"><img src="/images/workflows/hardware-overview.jpg" alt="Hardware overview showing four summary metrics, charts for thermal state, accelerator usage, latency and charging state, and a three-row device fleet." width="2160" height="2300"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Seven days of Car Classifier demo telemetry. Most events on the iPhone 16 Pro reported a nominal thermal state, while most on the iPhone18,1 reported fair.</figcaption>
 </figure>
 

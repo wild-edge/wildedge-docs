@@ -10,7 +10,7 @@ Manage company membership in **Team**. An **Admin** can invite teammates, change
 [Explore Team in the demo](https://wildedge.dev/demo/wildedge-demolabs/team) · [Sign in to WildEdge](https://app.wildedge.dev/)
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/admin-team.jpg"><img src="/images/workflows/admin-team.jpg" alt="Team view showing three company members with Admin, User, and Viewer roles." width="1536" height="450"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/admin-team.jpg"><img src="/images/workflows/admin-team.jpg" alt="Team view showing one admin and two users." width="2160" height="1250"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>The Team view lists company members and their current roles.</figcaption>
 </figure>
 
@@ -18,7 +18,7 @@ Manage company membership in **Team**. An **Admin** can invite teammates, change
 
 1. Open the profile menu and choose **Team** under your company’s name.
 2. Select **Invite Member**, then enter the teammate’s email address.
-3. Choose **Admin**, **User**, or **Viewer**. Grant **Admin** when the teammate needs to manage membership or project settings.
+3. Choose **Admin** or **User**. Grant **Admin** when the teammate needs to manage membership or project settings.
 4. Choose the invitation language and select **Send Invitation**.
 
 <figure class="workflow-shot">

@@ -20,7 +20,7 @@ The sentence is clear and grammatical. The output also parses as a JSON object a
 
 ## Add a criterion
 
-1. In your project, open **Live Evals → Criteria → Add criterion**.
+1. Open **Quality → Scoring**, select **Criteria**, then **Add criterion**.
 2. Give the criterion a unique **Name** and write **Instructions** describing what to check.
 3. Under **Judge**, choose **Built-in functions** or **LLM as judge**. Configure the function or select the integration and model.
 4. Set the **Type** and **Preferred** result. Built-in functions always return a Boolean when they can score the event.
@@ -105,7 +105,7 @@ This check measures agreement with the supplied article. It cannot establish whe
 
 ## Archive or restore a criterion
 
-In **Live Evals → Criteria**, select **Archive** and confirm. If an active rubric uses the criterion, [archive that rubric](/evaluations/rubrics#archive-or-restore-a-rubric) first. This applies even if monitoring is off.
+In **Quality → Scoring → Criteria**, select **Archive** and confirm. If an active rubric uses the criterion, [archive that rubric](/evaluations/rubrics#archive-or-restore-a-rubric) first. This applies even if monitoring is off.
 
 <figure class="workflow-shot" style="max-width: 385px; margin-inline: auto">
   <a href="/images/workflows/eval-criteria.jpg"><img src="/images/workflows/eval-criteria.jpg" alt="The Supported by the article criterion with Archive disabled because Sticking to the truth uses it." width="630" height="697" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>

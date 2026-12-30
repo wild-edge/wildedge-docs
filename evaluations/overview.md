@@ -5,7 +5,7 @@ description: Score model outputs with project criteria and weighted rubrics. Eva
 
 # Evaluations
 
-Use **Evaluations** to check whether your model’s responses meet your quality standards over time. Choose the [criteria](/evaluations/criteria) you care about and group them into [rubrics](/evaluations/rubrics). WildEdge automatically scores each selected response against those criteria and gives you a score from 0 to 100 for each rubric.
+In projects with Live Evals enabled, open **Quality → Monitoring** to review scored responses. Open **Quality → Scoring** to define how to judge them. Choose the [criteria](/evaluations/criteria) you care about and group them into [rubrics](/evaluations/rubrics). WildEdge automatically scores each selected response against those criteria and gives you a score from 0 to 100 for each rubric.
 
 With [Live Evals](/evaluations/live-evals), you choose what percentage of incoming events to evaluate. At **5%** sampling, WildEdge scores about 50 out of every 1,000 eligible events. You can track quality trends without evaluating every request.
 
@@ -84,7 +84,7 @@ The **Date accuracy** check compares the reopening date with the source article.
 
 The wrong date affects only **Factuality**. The sentence is clear and grammatical, and the response is a valid JSON object under 1,000 characters. **Language quality** and **Response format** therefore each score **100/100**.
 
-In [Live Evals](/evaluations/live-evals#inspect-an-event), select the event to read the judge’s explanation alongside the original input and output.
+In [Monitoring](/evaluations/live-evals#inspect-an-event), select the event to read the judge’s explanation alongside the original input and output.
 
 ## Start with one event
 

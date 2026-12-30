@@ -8,7 +8,7 @@ description: Review captured model inputs and outputs alongside the events that 
 Capture gives you the original input or output attached to an inference event. Open it alongside the model’s prediction to investigate a result or collect an example for a dataset.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/event-attachment.jpg"><img src="/images/workflows/event-attachment.jpg" alt="A captured car photo appears with the reported Honda CR-V prediction." width="1536" height="978"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/event-attachment.jpg"><img src="/images/workflows/event-attachment.jpg" alt="A captured car photo appears with the reported Honda CR-V prediction." width="2304" height="1445"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>The Attachments filter surfaces inference events with captured files. The selected event pairs an input photo with a Honda CR-V prediction at 98% confidence.</figcaption>
 </figure>
 
