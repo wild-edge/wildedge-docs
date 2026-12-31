@@ -13,7 +13,7 @@ Calling OpenAI or another hosted API instead? See the [cloud API quickstart](/qu
 
 ## 1. Get your DSN
 
-Sign in to [WildEdge](https://app.wildedge.dev/) and create a project. Open **API Keys** and select **Reveal DSN** on the project key. Copy it.
+Sign in to [WildEdge](https://app.wildedge.dev/) and create a project. Open **Settings → Project Keys**, select the key name, then **Reveal DSN**. Copy it.
 
 The DSN looks like this:
 
@@ -75,7 +75,7 @@ The generated text prints in your terminal. It is not uploaded. WildEdge records
 
 ## 4. See your event
 
-Open **Events** in your WildEdge project. You should see two events: a model load and an inference. Select the inference to see its duration, model, and the device it ran on.
+Open **Observability → Events** in your WildEdge project. You should see two events: a model load and an inference. Select the inference to see its duration, model, and the device it ran on.
 
 ![Events list in WildEdge showing inference events with model and device metadata](/images/quickstart-events.jpg)
 

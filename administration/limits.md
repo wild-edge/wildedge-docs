@@ -10,8 +10,8 @@ Open the profile menu and select **Billing** under your company name. The Billin
 [Explore Billing in the demo](https://wildedge.dev/demo/wildedge-demolabs/dashboard) · [Sign in to WildEdge](https://app.wildedge.dev/)
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/admin-billing.jpg"><img src="/images/workflows/admin-billing.jpg" alt="WildEdge Billing shows the plan, event and upload usage, project count, retention, and billing period." width="1536" height="1005"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>WildEdge DemoLabs has used 176,895 of 250,000 events and four of five project slots.</figcaption>
+  <a href="/images/workflows/admin-billing.jpg"><img src="/images/workflows/admin-billing.jpg" alt="WildEdge Billing shows the plan, event and upload usage, project count, retention, and billing period." width="2160" height="1535"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>WildEdge DemoLabs has used 179,793 of 250,000 events and four of five project slots.</figcaption>
 </figure>
 
 ## Read usage and retention

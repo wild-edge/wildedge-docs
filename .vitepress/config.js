@@ -101,25 +101,27 @@ export default withMermaid(
               sidebarItem('Find events and traces', '/investigate', 'compass'),
               sidebarItem('Connect your AI agent', '/connect-agent', 'robot'),
             ] },
-            { text: 'Monitoring', items: [
+            { text: 'Observability', items: [
               sidebarItem('Overview', '/monitoring/overview', 'th-large'),
-              sidebarItem('Events', '/monitoring/events', 'bolt'),
-              sidebarItem('Runs', '/monitoring/runs', 'sitemap'),
-              sidebarItem('Query', '/monitoring/query', 'chart-line'),
               sidebarItem('Dashboards', '/monitoring/dashboards', 'objects-column'),
-              sidebarItem('Hardware', '/monitoring/hardware', 'microchip'),
               sidebarItem('Models', '/monitoring/models', 'server'),
+              sidebarItem('Runs', '/monitoring/runs', 'sitemap'),
+              sidebarItem('Events', '/monitoring/events', 'bolt'),
               sidebarItem('Gateways', '/monitoring/gateways', 'arrow-right-arrow-left'),
+              sidebarItem('Hardware', '/monitoring/hardware', 'microchip'),
+              sidebarItem('Query', '/monitoring/query', 'chart-line'),
               sidebarItem('Notifications', '/monitoring/notifications', 'bell'),
             ] },
-            { text: 'Evaluations', items: [
+            { text: 'Quality', items: [
               sidebarItem('Overview', '/evaluations/overview', 'sparkles'),
-              sidebarItem('Criteria', '/evaluations/criteria', 'list'),
-              sidebarItem('Rubrics', '/evaluations/rubrics', 'table'),
-              sidebarItem('Live Evals', '/evaluations/live-evals', 'chart-line'),
+              sidebarItem('Monitoring (Live Evals)', '/evaluations/live-evals', 'wave-pulse'),
+              sidebarItem('Scoring', undefined, 'check-square', [
+                { text: 'Rubrics', link: '/evaluations/rubrics' },
+                { text: 'Criteria', link: '/evaluations/criteria' },
+              ]),
               sidebarItem('Manual evaluations', '/evaluations/manual-evaluations', 'play-circle'),
             ] },
-            { text: 'Datasets & Training', items: [
+            { text: 'Project', items: [
               sidebarItem('Datasets', '/datasets-and-training/datasets', 'folder'),
               sidebarItem('First dataset', '/datasets-and-training/first-dataset', 'rocket'),
               sidebarItem('Capture', '/datasets-and-training/capture', 'paperclip'),

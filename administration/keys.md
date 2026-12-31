@@ -10,7 +10,7 @@ Use a **project key** to send telemetry from your app or gateway. Use a **person
 [Explore project Settings in the demo](https://wildedge.dev/demo/wildedge-demolabs/car-classifier/settings) · [Sign in to WildEdge](https://app.wildedge.dev/)
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/admin-keys.jpg"><img src="/images/workflows/admin-keys.jpg" alt="Project API Keys view showing two enabled ingestion keys, one disabled key, and a Test action for each." width="1536" height="405"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/admin-keys.jpg"><img src="/images/workflows/admin-keys.jpg" alt="Project Settings with two enabled ingestion keys, one disabled key and a Test action for each." width="2160" height="1274"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Give each integration a named key so you can see which keys are enabled and disable them individually.</figcaption>
 </figure>
 
@@ -29,6 +29,6 @@ For a planned rotation, create a replacement, update each sender, and confirm ne
 
 ## Manage agent access
 
-Personal MCP tokens live under **MCP access tokens** in your profile. Use **Read** for investigation and **Read + Write** when the agent needs to make changes that your account can perform. From the token list you can change its permissions or delete it to disconnect clients using it.
+Personal MCP tokens live under **MCP access → Access tokens** in your profile. Use **Read** for investigation and **Read + Write** when the agent needs to make changes that your account can perform. From the token list you can change its permissions or delete it to disconnect clients using it.
 
 For token setup or web sign-in, see [Connect your AI agent](/connect-agent).

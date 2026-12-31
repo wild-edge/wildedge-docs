@@ -405,8 +405,8 @@
 .panel-nav-icon-key::before { content: '\e981'; }
 .panel-nav-icon-compass::before { content: '\e9ab'; }
 .panel-nav-icon-map::before { content: '\e9c2'; }
-.panel-nav-icon-list::before { content: '\e967'; }
-.panel-nav-icon-table::before { content: '\e969'; }
+.panel-nav-icon-wave-pulse::before { content: '\ea0c'; }
+.panel-nav-icon-check-square::before { content: '\e98c'; }
 .panel-nav-icon-database::before { content: '\e9e3'; }
 .panel-nav-icon-wrench::before { content: '\e9ff'; }
 .panel-nav-icon-book::before { content: '\e9ba'; }

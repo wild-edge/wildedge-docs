@@ -5,10 +5,10 @@ description: See a project's latency, devices, model calls, estimated cost, and 
 
 # Overview <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/car-classifier?hours=168" aria-label="Open the Overview in the demo">See Demo</a>
 
-**Overview** is the first page of every project. It answers two questions for the selected time range: how is the project doing, and what changed since the period before?
+**Overview** is the first page of every project. Open **Observability → Overview** to check project health for the selected time range and compare it with the previous period.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/overview-cloud.jpg"><img src="/images/workflows/overview-cloud.jpg" alt="Overview of a support agent for one hour: p95 latency 720 ms, one active device, 680 model calls up 240%, estimated cost $0.0865 up 385% with 491,040 tokens, and a 0% error rate, above the model health panel and the latency chart." width="1440" height="810"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/overview-cloud.jpg"><img src="/images/workflows/overview-cloud.jpg" alt="Overview of a support agent for one hour: p95 latency 720 ms, one active device, 680 model calls up 240%, estimated cost $0.0865 up 385% with 491,040 tokens, and a 0% error rate, above the model health panel and the latency chart." width="2160" height="1335"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>In the hour after release 2.4.0, the support agent made 3.4 times as many model calls as the hour before, and its estimated cost rose 385%.</figcaption>
 </figure>
 

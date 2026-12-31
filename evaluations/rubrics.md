@@ -26,7 +26,7 @@ Each rubric gives you a separate score. The wrong date lowers **Factuality** wit
 
 ## Create a rubric
 
-1. Open **Live Evals → Rubrics → New rubric** and enter a unique name.
+1. Open **Quality → Scoring**. On the **Rubrics** tab, select **New rubric** and enter a unique name.
 2. Select criteria from **Project criteria**. Use **Add criterion** if you need another check.
 3. Drag each slider or enter a weight from 0 to 1. At least one weight must be greater than zero. Review the **Effective weight** beside each check.
 4. Select **Save rubric**. The set of criteria is now fixed.
@@ -57,11 +57,11 @@ Open **Rubrics → Adjust weights**, update the values, and select **Save weight
 
 ## Archive or restore a rubric
 
-To stop scoring new events but keep the rubric in the active list, clear **Monitor in Live Evals**. To remove it from the active list, open **Live Evals → Rubrics** and select **Archive** or **Archive and stop monitoring**. Archiving the last monitored rubric sets sampling to **0%**.
+To stop scoring new events but keep the rubric in the active list, clear **Monitor in Live Evals**. To remove it from the active list, open **Quality → Scoring → Rubrics** and select **Archive** or **Archive and stop monitoring**. Archiving the last monitored rubric sets sampling to **0%**.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/eval-rubrics.jpg"><img src="/images/workflows/eval-rubrics.jpg" alt="The Rubrics tab with three monitored rubrics, their weights, the Show active filter, and the archive controls." width="2002" height="896" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In News Reader, Language style gives Grammar and Word choice equal weight. Each rubric has its own monitoring checkbox and archive action.</figcaption>
+  <a href="/images/workflows/eval-rubrics.jpg"><img src="/images/workflows/eval-rubrics.jpg" alt="The Rubrics tab with three monitored rubrics, their weights, the Show active filter, and the archive controls." width="2160" height="1205" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>In the <a href="https://wildedge.dev/demo/wildedge-demolabs/news-reader/live-evals?hours=168&amp;tab=rubrics">News Reader demo</a>, Language style gives Grammar and Word choice equal weight. Each rubric has its own monitoring checkbox and archive action.</figcaption>
 </figure>
 
 Archived rubrics disappear from the chart and score columns. Open a previously evaluated event to see its past scores.

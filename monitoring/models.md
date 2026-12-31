@@ -20,8 +20,8 @@ Start with the time range where you noticed a problem. Filter by app version or 
 | **Last seen** | The most recent recorded model call in the selected scope. |
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/models-inventory.jpg"><img src="/images/workflows/models-inventory.jpg" alt="The Models list compares inference volume, p95 latency, error rate, trends, and last-seen times for Gemini and two Core ML models." width="1280" height="720"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In this seven-day window, Gemini has the highest p95 latency and fewer inference calls than the two on-device models.</figcaption>
+  <a href="/images/workflows/models-inventory.jpg"><img src="/images/workflows/models-inventory.jpg" alt="The Models list compares inference volume, p95 latency, error rate, trends, and last-seen times for Gemini and two Core ML models." width="2160" height="1190"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>In this seven-day window, Gemini has the highest p95 latency and the most inference calls.</figcaption>
 </figure>
 
 ## Investigate a model
@@ -29,7 +29,7 @@ Start with the time range where you noticed a problem. Filter by app version or 
 This example follows a classifier served through LiteLLM. Over 24 hours it recorded 345 model calls, 19 failures, and a p95 latency of 3.2 seconds. Start at the top to see what happened, then follow the failures into Events and check whether prediction behavior shifted in the same window.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/models-detail-gateway.jpg"><img src="/images/workflows/models-detail-gateway.jpg" alt="Full desktop Model Details view with the project navigation, 24-hour range, expanded drift comparison, call summary cards, and three operational charts." width="1440" height="900" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/models-detail-gateway.jpg"><img src="/images/workflows/models-detail-gateway.jpg" alt="Full desktop Model Details view with the project navigation, 24-hour range, expanded drift comparison, call summary cards, and three operational charts." width="2160" height="1920" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>The overview puts call volume, latency, and errors on the same timeline.</figcaption>
 </figure>
 

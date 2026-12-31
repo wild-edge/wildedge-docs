@@ -16,7 +16,7 @@ The public demo is read-only. You can inspect captured photos in Events and brow
 3. [Open Low-confidence review](https://wildedge.dev/demo/wildedge-demolabs/car-classifier/datasets/low-confidence-review?hours=168). Follow a row’s event link and compare the captured photo with the reported prediction. Consider whether the image gives you enough evidence to confirm the result.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/event-attachment.jpg"><img src="/images/workflows/event-attachment.jpg" alt="The selected car inference shows its captured photo and Honda CR-V prediction." width="1536" height="978" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/event-attachment.jpg"><img src="/images/workflows/event-attachment.jpg" alt="The selected car inference shows its captured photo and Honda CR-V prediction." width="2304" height="1445" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Start at the inference event so you can see exactly what was captured before opening the same example in the dataset.</figcaption>
 </figure>
 

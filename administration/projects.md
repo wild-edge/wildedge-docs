@@ -22,7 +22,7 @@ Use one project for each application you investigate independently. If staging a
 5. Send an inference and open [Events](/monitoring/events) to confirm it arrived.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/admin-project-overview.png"><img src="/images/workflows/admin-project-overview.png" alt="A new project Overview is waiting for its first event and offers Python, iOS and macOS, Android, LiteLLM, OpenRouter, and Bifrost setup." width="1440" height="480"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/admin-project-overview.png"><img src="/images/workflows/admin-project-overview.png" alt="A new project Overview is waiting for its first event and offers Python, iOS and macOS, Android, LiteLLM, OpenRouter, and Bifrost setup." width="2160" height="1205"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Choose what to connect from the new project’s Overview.</figcaption>
 </figure>
 

@@ -5,15 +5,15 @@ description: Explore inference traffic with the visual Builder or write SQL for 
 
 # Query <a class="we-demo-button" href="https://wildedge.dev/demo/wildedge-demolabs/car-classifier/analytics?hours=168" aria-label="Open Builder in the demo">See Demo</a>
 
-Use Query in Analytics to filter, group, and visualize events. Start in Builder for common aggregations, or switch to SQL for custom calculations.
+In your workspace, open **Observability → Dashboards** and choose a dashboard. Select **Edit → Add panel → Build new chart** to open Analytics. On an empty dashboard, start with **Add panel**. Choose **Builder** for common aggregations or **SQL** for custom calculations.
 
 ## Build a query visually
 
-Set the time range to **7d**. Choose **Event count**, group by **Time**, split by **Model name**, and add the **Event type → inference** filter. Run the query, then select **Bar** and **Stack**. The height of each bar shows total traffic for that bucket, and the colored segments show the contribution from each model.
+In your workspace, set the time range to **7d**. Choose **Event count**, group by **Time**, split by **Model name**, and add the **Event type → inference** filter. Run the query, then select **Bar** and **Stack**. The height of each bar shows total traffic for that bucket, and the colored segments show the contribution from each model.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/query-builder.jpg"><img src="/images/workflows/query-builder.jpg" alt="Query Builder with an inference filter and seven stacked bars in violet, pink, and teal, one series per model." width="1280" height="720"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>In this demo dataset, inference traffic peaks on September 25 across all three models.</figcaption>
+  <a href="/images/workflows/query-builder.jpg"><img src="/images/workflows/query-builder.jpg" alt="The Car Classifier demo shows the Inference volume sample in Builder with event count grouped by time." width="2160" height="1895"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>The read-only demo opens a prepared result. Select Bar to compare event counts over time.</figcaption>
 </figure>
 
 ## Write or generate SQL
@@ -23,8 +23,8 @@ Use **SQL** to choose an explicit bucket size or write custom aggregations. This
 If your company has configured **AI Assistant**, enter “Count inference events by day and model for the selected time range,” then select **Generate**. Review the draft SQL before running it.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/query-sql.jpg"><img src="/images/workflows/query-sql.jpg" alt="SQL editor showing a daily inference count grouped by model, with the matching stacked chart and legend below." width="1280" height="720"><span class="workflow-shot-open">Open full-size screenshot</span></a>
-  <figcaption>The SQL editor and a prepared result use the same demo dataset as the Builder screenshot.</figcaption>
+  <a href="/images/workflows/query-sql.jpg"><img src="/images/workflows/query-sql.jpg" alt="The SQL editor with a query for daily inference counts grouped by model." width="2160" height="1325"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <figcaption>You can edit the example in the demo. Run it in your workspace to see results.</figcaption>
 </figure>
 
 ```sql
@@ -36,11 +36,11 @@ GROUP BY 1, 2
 ORDER BY 1, 2;
 ```
 
-[Open the SQL editor in the demo](https://wildedge.dev/demo/wildedge-demolabs/car-classifier/analytics?mode=sql&hours=168). You can edit SQL in the public demo. Run queries and save charts from your workspace.
+[Open the SQL editor in the demo](https://wildedge.dev/demo/wildedge-demolabs/car-classifier/analytics?mode=sql&hours=168).
 
 ## Query inference latency
 
-In your workspace, open **Analytics → SQL**, choose a time range, and run the query below. It returns p95 inference duration in milliseconds and the number of calls with a recorded duration for each model. Use the call count to see how much traffic each percentile represents.
+In the Analytics editor, select **SQL**, choose a time range, and run the query below. It returns p95 inference duration in milliseconds and the number of calls with a recorded duration for each model. Use the call count to see how much traffic each percentile represents.
 
 ```sql
 SELECT model_name,

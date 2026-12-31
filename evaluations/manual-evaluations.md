@@ -9,10 +9,10 @@ Use **Evaluate now** to check a response someone reported or to test a new rubri
 
 ## Evaluate a single event
 
-1. Open the project’s main [Events](/monitoring/events#find-an-event) page. Select an [eligible inference event](/evaluations/live-evals#what-gets-sampled) with captured input and output.
+1. Open [Observability → Events](/monitoring/events#find-an-event). Select an [eligible inference event](/evaluations/live-evals#what-gets-sampled) with captured input and output.
 2. In the event details, select **Evaluate now**. WildEdge queues all rubrics marked **Monitor in Live Evals** for that project. You can do this even at **0%** sampling.
 3. Look for **Evaluating** while the checks run. Select **View in Live Evals** to inspect the rubric scores, individual ratings, and explanations.
-4. To find the result again, open **Live Evals → Events** and choose a range that includes the original event’s timestamp. Look for **Manual evaluation**.
+4. To find the result again, open **Quality → Monitoring** and choose a range that includes the original event’s timestamp. Look for **Manual evaluation**.
 
 <figure class="workflow-shot">
   <a href="/images/workflows/eval-trigger.jpg"><img src="/images/workflows/eval-trigger.jpg" alt="The first Article Summarizer event selected in Events with Evaluate now in its details panel." width="1967" height="354" loading="lazy"><span class="workflow-shot-open">Open full-size screenshot</span></a>
@@ -32,7 +32,7 @@ LLM judges send the captured input and output to the configured provider. Each m
 
 - **Evaluate now is missing.** Only company admins can start evaluations. Check the [event requirements](/evaluations/live-evals#what-gets-sampled), including the captured text and event metadata.
 - **Evaluate now is disabled.** Follow **Configure manual evaluations**, select at least one rubric, and check that each LLM judge has an active integration. Leave the sampling rate at **0%** for manual use only. Select **Apply** and return to the event.
-- **The event already has a status.** Open the existing evaluation in Live Evals. The event keeps the rubrics used when it was first evaluated.
+- **The event already has a status.** Select **View in Live Evals** to open the result in Monitoring. The event keeps the rubrics used when it was first evaluated.
 
 ## Trigger an evaluation through MCP
 

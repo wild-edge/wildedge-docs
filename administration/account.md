@@ -10,7 +10,7 @@ description: Create a WildEdge account and set your personal time zone and displ
 [Explore Profile in the demo](https://wildedge.dev/demo/wildedge-demolabs/profile)
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/admin-account.jpg"><img src="/images/workflows/admin-account.jpg" alt="WildEdge Profile showing Appearance and Localization with time zone and language controls, followed by email notifications and MCP access." width="1536" height="1174"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/admin-account.jpg"><img src="/images/workflows/admin-account.jpg" alt="WildEdge Profile showing Appearance and Localization with time zone and language controls, followed by email notifications and MCP access." width="2160" height="1820"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>Set your personal time zone and interface language under Appearance &amp; Localization.</figcaption>
 </figure>
 

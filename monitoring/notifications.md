@@ -8,7 +8,7 @@ description: Review groups of failed model calls, inspect the events behind them
 Use Notifications to triage failed model calls in a project. Each failure group shows the model, error code, number of failed calls, and when the first and last failures occurred.
 
 <figure class="workflow-shot">
-  <a href="/images/workflows/notifications.jpg"><img src="/images/workflows/notifications.jpg" alt="The Car Classifier project has three unresolved groups, including a network timeout, three HTTP 503 failures, and an IllegalStateException." width="1536" height="580"><span class="workflow-shot-open">Open full-size screenshot</span></a>
+  <a href="/images/workflows/notifications.jpg"><img src="/images/workflows/notifications.jpg" alt="The Car Classifier project has three unresolved groups, including a network timeout, three HTTP 503 failures, and an IllegalStateException." width="2160" height="1182"><span class="workflow-shot-open">Open full-size screenshot</span></a>
   <figcaption>The unresolved queue groups failures so you can see which errors occurred more than once and how long they persisted.</figcaption>
 </figure>
 
